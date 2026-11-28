@@ -1,10 +1,10 @@
 {
- "total": 662,
- "manuais": 195,
- "codigo": 467,
+ "total": 659,
+ "manuais": 196,
+ "codigo": 463,
  "porArea": {
   "infraestrutura-e-deploy": {
-   "total": 497,
+   "total": 493,
    "manuais": 130
   },
   "lojas": {
@@ -50,6 +50,10 @@
   "termos-e-privacidade": {
    "total": 3,
    "manuais": 3
+  },
+  "projetos-e-floresta": {
+   "total": 1,
+   "manuais": 1
   }
  }
 }
