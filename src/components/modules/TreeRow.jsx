@@ -1,8 +1,10 @@
 import React from 'react';
-import { TableRow, TableCell, IconButton } from '@mui/material';
-import { Edit, Description, Image as ImageIcon, DeleteOutline, History, PictureAsPdf } from '@mui/icons-material';
+import { TableRow, TableCell, IconButton, Chip } from '@mui/material';
+import { Edit, Description, Image as ImageIcon, DeleteOutline, History, PictureAsPdf, PublishedWithChanges } from '@mui/icons-material';
+import { COR_DO_STATUS, ehStatusFinal, rotuloDoStatus, statusDaArvore } from '../../utils/arvoreStatus';
 
-const TreeRow = ({ tree, onOpenPhotos, onEdit, onDelete, onGenerateDocument, onGenerateOfficialDocument, onViewHistory }) => {
+const TreeRow = ({ tree, onOpenPhotos, onEdit, onDelete, onGenerateDocument, onGenerateOfficialDocument, onViewHistory, onUpdateStatus }) => {
+    const status = statusDaArvore(tree);
     return (
         <TableRow hover>
             <TableCell>{tree.id}</TableCell>
@@ -13,6 +15,9 @@ const TreeRow = ({ tree, onOpenPhotos, onEdit, onDelete, onGenerateDocument, onG
             <TableCell>{tree.dap ? parseFloat(tree.dap).toFixed(2) : '-'} cm</TableCell>
             <TableCell>{tree.volume ? parseFloat(tree.volume).toFixed(2) : '-'} m³</TableCell>
             <TableCell>{tree.height ? parseFloat(tree.height).toFixed(2) : '-'} m</TableCell>
+            <TableCell>
+                <Chip size="small" label={rotuloDoStatus(status)} color={COR_DO_STATUS[status] || 'default'} />
+            </TableCell>
             <TableCell align="center">
                 <IconButton
                     size="small"
@@ -30,6 +35,19 @@ const TreeRow = ({ tree, onOpenPhotos, onEdit, onDelete, onGenerateDocument, onG
                 >
                     <Edit fontSize="small" />
                 </IconButton>
+                {onUpdateStatus && (
+                    <span title={ehStatusFinal(status) ? 'Status final: não há próximos passos' : 'Atualizar status'}>
+                        <IconButton
+                            size="small"
+                            color="success"
+                            disabled={ehStatusFinal(status)}
+                            onClick={() => onUpdateStatus(tree)}
+                            aria-label="Atualizar status"
+                        >
+                            <PublishedWithChanges fontSize="small" />
+                        </IconButton>
+                    </span>
+                )}
                 <IconButton
                     size="small"
                     color="secondary"

@@ -11,6 +11,8 @@ import { useAdmin } from '../../contexts/AdminContext';
 import { generateDocument } from '../../services/gemini';
 import MDEditor from '@uiw/react-md-editor';
 import TreeRow from './TreeRow'; // Import TreeRow
+import { ArvoreStatusDialog } from './ArvoreStatusDialog';
+import { LISTA_DE_STATUS, filtrarPorStatus, rotuloDoStatus } from '../../utils/arvoreStatus';
 import TokenHistoryModal from '../TokenHistoryModal';
 import { api } from '../../services/api';
 
@@ -55,7 +57,8 @@ export const InventoryManager = ({ property, onClose }) => {
     volumeMin: '',
     volumeMax: '',
     heightMin: '',
-    heightMax: ''
+    heightMax: '',
+    status: ''
   });
   const {
     getInventoriesByPropertyId,
@@ -64,6 +67,9 @@ export const InventoryManager = ({ property, onClose }) => {
     createInventory,
     createTree,
     updateTree,
+    getTreeDetail,
+    changeTreeStatus,
+    getTreeStatusHistory,
     deleteTree,
     getTreePhotos,
     getTreeHistory,
@@ -168,6 +174,14 @@ export const InventoryManager = ({ property, onClose }) => {
     } else {
       window.alert('Não foi possível salvar a árvore. Tente novamente.');
     }
+  };
+
+  // Atualizar status (editar-arvore-inventario-com-status): o diálogo busca a árvore com os próximos passos no servidor.
+  const [statusTreeId, setStatusTreeId] = useState(null);
+  const handleUpdateStatus = React.useCallback((tree) => setStatusTreeId(tree.id), []);
+  // Função simples (não useCallback): `loadTrees` é declarada mais abaixo e só é lida quando o diálogo avisa a mudança.
+  const handleStatusChanged = async () => {
+    await loadTrees({ suppressCreatePrompt: true });
   };
 
   const handleEdit = React.useCallback((tree) => {
@@ -472,6 +486,7 @@ export const InventoryManager = ({ property, onClose }) => {
 
     if (filters.heightMin) result = result.filter(t => Number(t.height) >= Number(filters.heightMin));
     if (filters.heightMax) result = result.filter(t => Number(t.height) <= Number(filters.heightMax));
+    result = filtrarPorStatus(result, filters.status);
 
 
     // 2. Ordenação
@@ -547,7 +562,8 @@ export const InventoryManager = ({ property, onClose }) => {
       volumeMin: '',
       volumeMax: '',
       heightMin: '',
-      heightMax: ''
+      heightMax: '',
+      status: ''
     });
     setPage(0);
     // Needed to set state and then load, relying on separate effect or just calling loadTrees directly with cleared state?
@@ -582,6 +598,7 @@ export const InventoryManager = ({ property, onClose }) => {
             onCancel={() => setViewState("list")}
             propertyId={property.id}
             inventoryId={currentInventoryId}
+            onUpdateStatus={editingTree?.id ? () => { setViewState("list"); setStatusTreeId(editingTree.id); } : undefined}
           />
         </Paper>
       </Box>
@@ -788,6 +805,19 @@ export const InventoryManager = ({ property, onClose }) => {
                 <TextField label="Max" size="small" type="number" value={filters.heightMax} onChange={(e) => setFilters({ ...filters, heightMax: e.target.value })} sx={{ width: '50%' }} />
               </Box>
             </Grid>
+            <Grid item xs={12} sm={6} md={4}>
+              <TextField
+                select
+                label="Status"
+                size="small"
+                fullWidth
+                value={filters.status}
+                onChange={(e) => setFilters({ ...filters, status: e.target.value })}
+              >
+                <MenuItem value="">Todos</MenuItem>
+                {LISTA_DE_STATUS.map((st) => <MenuItem key={st} value={st}>{rotuloDoStatus(st)}</MenuItem>)}
+              </TextField>
+            </Grid>
             <Grid item xs={12} md={4} display="flex" gap={1} justifyContent="flex-end">
               <Button onClick={() => { clearFilters(); setTimeout(loadTrees, 100); }}>Limpar</Button>
               <Button variant="contained" onClick={applyFilters}>Filtrar</Button>
@@ -873,13 +903,14 @@ export const InventoryManager = ({ property, onClose }) => {
                   Altura (m)
                 </TableSortLabel>
               </TableCell>
+              <TableCell>Status</TableCell>
               <TableCell align="center">Ações</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {loadingTrees ? (
               <TableRow>
-                <TableCell colSpan={8} align="center" sx={{ py: 3 }}>
+                <TableCell colSpan={9} align="center" sx={{ py: 3 }}>
                   <CircularProgress size={30} />
                   <Typography color="textSecondary" mt={1}>
                     Carregando árvores...
@@ -888,7 +919,7 @@ export const InventoryManager = ({ property, onClose }) => {
               </TableRow>
             ) : paginatedTrees.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={8} align="center" sx={{ py: 3 }}>
+                <TableCell colSpan={9} align="center" sx={{ py: 3 }}>
                   <Typography color="textSecondary">
                     Nenhuma árvore cadastrada
                   </Typography>
@@ -905,6 +936,7 @@ export const InventoryManager = ({ property, onClose }) => {
                   onGenerateDocument={handleGenerateDocument}
                   onGenerateOfficialDocument={handleGenerateOfficialDocument}
                   onViewHistory={handleViewHistory}
+                  onUpdateStatus={handleUpdateStatus}
                 />
               ))
             )}
@@ -1003,6 +1035,16 @@ export const InventoryManager = ({ property, onClose }) => {
           tokenId={historyTreeId}
         />
       )}
+
+      <ArvoreStatusDialog
+        open={statusTreeId !== null}
+        treeId={statusTreeId}
+        onClose={() => setStatusTreeId(null)}
+        onChanged={handleStatusChanged}
+        carregar={getTreeDetail}
+        historico={getTreeStatusHistory}
+        mudar={changeTreeStatus}
+      />
 
       <Dialog open={openCreateInventory} onClose={() => setOpenCreateInventory(false)} fullWidth maxWidth="sm">
         <DialogTitle>Criar Inventário</DialogTitle>

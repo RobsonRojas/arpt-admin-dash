@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   Box, Grid, Typography, TextField, Button, MenuItem, Paper,
-  Avatar, IconButton, CircularProgress
+  Avatar, IconButton, CircularProgress, Chip
 } from '@mui/material';
 import { PhotoCamera, Close } from '@mui/icons-material';
 import { useAdmin } from '../../contexts/AdminContext';
+import { COR_DO_STATUS, ehStatusFinal, rotuloDoStatus, statusDaArvore } from '../../utils/arvoreStatus';
 
-export const TreeForm = ({ initialData, onSave, onCancel, propertyId, inventoryId }) => {
+export const TreeForm = ({ initialData, onSave, onCancel, propertyId, inventoryId, onUpdateStatus }) => {
   const { uploadTreePhoto, createTreePhoto, urlMidiasFiles } = useAdmin();
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
@@ -337,6 +338,17 @@ export const TreeForm = ({ initialData, onSave, onCancel, propertyId, inventoryI
           </Box>
         </Grid>
       </Grid>
+
+      {/* STATUS (somente leitura: muda pelo diálogo "Atualizar status", nunca por este formulário) */}
+      {initialData?.id && (
+        <Box display="flex" alignItems="center" gap={1} mt={2} flexWrap="wrap">
+          <Typography variant="body2">Status:</Typography>
+          <Chip size="small" label={rotuloDoStatus(statusDaArvore(initialData))} color={COR_DO_STATUS[statusDaArvore(initialData)] || 'default'} />
+          {onUpdateStatus && !ehStatusFinal(statusDaArvore(initialData)) && (
+            <Button size="small" onClick={onUpdateStatus}>Atualizar status</Button>
+          )}
+        </Box>
+      )}
 
       {/* BOTÕES AÇÃO */}
       <Box display="flex" justifyContent="flex-end" gap={2} mt={3}>

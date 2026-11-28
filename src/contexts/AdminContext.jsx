@@ -380,6 +380,24 @@ export const AdminProvider = ({ children }) => {
         }
     }
 
+    // editar-arvore-inventario-com-status (3.1). Diferente das outras, devolvem `{ ok, status, data }` mesmo no erro:
+    // a tela precisa do corpo de 409 e 422 (mensagem e campos) para mostrar o motivo sem perder o que foi digitado.
+    const chamarArvore = async (metodo, url, corpo) => {
+        try {
+            const token = await user?.getIdToken();
+            const config = { headers: { Authorization: `Bearer ${token}` } };
+            const response = metodo === 'get' ? await api.get(url, config) : await api.post(url, corpo, config);
+            return { ok: true, status: response.status, data: response.data };
+        } catch (error) {
+            return { ok: false, status: error?.response?.status ?? 0, data: error?.response?.data ?? null };
+        }
+    };
+    /** A árvore com `status`, `tipo` e `proximos_status` (cada um com os `campos` do passo). */
+    const getTreeDetail = (treeId) => chamarArvore('get', `/arvores/${treeId}`);
+    /** Muda o status: `{ de, para, motivo?, dados? }`. 409 STATUS_CHANGED = tela velha; 422 = dados do passo. */
+    const changeTreeStatus = (treeId, payload) => chamarArvore('post', `/arvores/${treeId}/status`, payload);
+    const getTreeStatusHistory = (treeId) => chamarArvore('get', `/arvores/${treeId}/status-history`);
+
     const deleteTree = async (treeId) => {
         try {
             const token = await user?.getIdToken();
@@ -1300,6 +1318,9 @@ export const AdminProvider = ({ children }) => {
         createInventory,
         createTree,
         updateTree,
+        getTreeDetail,
+        changeTreeStatus,
+        getTreeStatusHistory,
         deleteTree,
         uploadTreePhoto,
         createTreePhoto,
