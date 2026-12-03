@@ -8,6 +8,7 @@ import { GrowthIndicators } from './pages/GrowthIndicators';
 import { GrowthCampaigns } from './pages/GrowthCampaigns';
 import { Coupons } from './pages/Coupons';
 import { Customs } from './pages/Customs';
+import { GuiaBiofilico } from './pages/GuiaBiofilico';
 import { AgenteIA } from './pages/AgenteIA';
 import StorePanel from './modules/store-panel/StorePanel';
 import { useAdmin } from './contexts/AdminContext';
@@ -70,6 +71,7 @@ export default function App() {
                   <Route path="growth-campaigns" element={<GrowthCampaigns />} />
                   <Route path="coupons" element={<Coupons />} />
                   <Route path="customs" element={<Customs />} />
+                  <Route path="guia-biofilico" element={<GuiaBiofilico />} />
                   <Route path="agente-ia" element={<AgenteIA />} />
                   <Route path="projects" element={<Projects />} />
                   <Route path="properties" element={<Properties />} />

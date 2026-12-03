@@ -101,6 +101,86 @@
    "bloqueia": false
   },
   {
+   "id": "add-biophilic-weekly-guide#3.6.1",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "3.6.1",
+   "descricao": "Conferir SPF, DKIM e DMARC do domínio antes do primeiro envio em massa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#3.8",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "3.8",
+   "descricao": "`guia_evento` e janela de 30 dias com consentimento de rastreio; espelhar `visita` e `compartilhamento` em `arpt_growth_eventos` com a origem da loja",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.1",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.1",
+   "descricao": "Testes de unidade: validação da saída da IA, regra do CTA, estados, atribuição de 30 dias",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.2",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.2",
+   "descricao": "Testes de integração: migrations, rotas públicas, 404 de não publicada, isolamento entre lojas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.3",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.3",
+   "descricao": "Conferir com `curl` o HTML com metadados, `hreflang` e `canonical`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.4",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.4",
+   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por fora",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.5",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.5",
+   "descricao": "Curar as 6 primeiras edições e só então ligar o job automático",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-biophilic-weekly-guide#7.6",
+   "area": "crescimento",
+   "tipo": "codigo",
+   "origem": "add-biophilic-weekly-guide",
+   "tarefa": "7.6",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "add-digital-origin-passports-tracking#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -196,7 +276,27 @@
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
    "tarefa": "2.4",
-   "descricao": "Validação de pertinência ao polígono do manejo e de precisão do GPS, com os estados `outside_area`, `low_accuracy`",
+   "descricao": "Validação de pertinência ao polígono do manejo (origem MANEJO) ou à propriedade da licença (origem ARVORE_CAIDA) e de precisão do GPS, com os estados `outside_area`, `low_accuracy`, `license_missing`, `license_invalid`, `origin_type_missing`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#28",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2.4b Geometria de limite: hoje não existe polígono no sistema; o armazenamento, o desenho e a importação estão na seção 2a",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#29",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2.4a Campo explícito `tipo_origem` na árvore/peça e migração dos registros antigos (proposta automática de ARVORE_CAIDA pela classificação, confirmada por administrador)",
    "roteiro": null,
    "bloqueia": false
   },
@@ -227,6 +327,96 @@
    "origem": "add-digital-origin-passports-tracking",
    "tarefa": "2.7",
    "descricao": "Testes: assinatura válida/inválida, chave revogada, fora da área, repetição, correção",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#33",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.1 Migração `arpt_limites_geometria` (alvo, GeoJSON, origem, versão, autor, ativo) e referência da versão do limite no registro selado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#34",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.2 Rotas `GET/PUT /limites/:alvo/:id` com validação de geometria (auto-interseção, faixa de coordenadas), versionamento, aviso de divergência de `area_he` e permissão (dono, responsável ou administrador) com auditoria",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#35",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.3 `POST /limites/importar`: KML, KMZ, GeoJSON e Shapefile zipado, reprojeção para WGS84 pelo `.prj` (rejeitar sem `.prj`), escolha entre várias feições, limite de tamanho; devolve a prévia sem gravar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#36",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.4 Trocar a validação de área da 2.4 para o limite ativo, com o círculo equivalente como reserva `approximate`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#37",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.5 `manejo-app`: tela de limite com Leaflet + edição de vértices, área em hectares, importação com prévia e confirmação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#38",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.6 `arpt-admin-dash`: a mesma tela para administrador, por manejo e por propriedade",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#39",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.7 App Manejar: mapa (osmdroid), desenho por toque e por GPS, fila offline de arquivo importado e de limite desenhado, estado \"pendente\"",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#40",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.8 Textos nos três idiomas e testes: geometria inválida, reprojeção, arquivo grande, várias feições, permissão, troca de versão sem alterar registro selado, fila offline",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#41",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "",
+   "descricao": "2a.9 Reconstruir `manejo-api`, `manejo-app` e `arpt-admin-dash` e conferir as telas",
    "roteiro": null,
    "bloqueia": false
   },
@@ -597,6 +787,16 @@
    "origem": "add-digital-origin-passports-tracking",
    "tarefa": "9.4",
    "descricao": "Reconstruir o app e conferir as telas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-digital-origin-passports-tracking#10.0",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-digital-origin-passports-tracking",
+   "tarefa": "10.0",
+   "descricao": "Tela de cadastro com tipo de origem (manejo ou árvore caída), escolha da licença e data da queda, inclusive offline",
    "roteiro": null,
    "bloqueia": false
   },
@@ -1501,604 +1701,34 @@
    "bloqueia": false
   },
   {
-   "id": "add-international-taxes-and-customs#1.1",
+   "id": "add-international-store-checkout#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
+   "origem": "add-international-store-checkout",
    "tarefa": "1.1",
-   "descricao": "Confirmar com a DHL (contrato e versão da API) se há estimativa de tributos e taxas e qual o formato da resposta; registrar a conclusão em `design.md`",
+   "descricao": "(PENDENTE: o cotador já só aceita tarifa em BRL e descarta as demais; falta confirmar com a DHL real) Confirmar com uma chamada de teste à DHL em que moeda vêm as tarifas (`totalPrice`) e quais campos identificam a moeda; registrar o resultado e a decisão em `design.md`",
    "roteiro": null,
-   "bloqueia": false
+   "bloqueia": true
   },
   {
-   "id": "add-international-taxes-and-customs#1.2",
+   "id": "add-international-store-checkout#1.2",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
+   "origem": "add-international-store-checkout",
    "tarefa": "1.2",
-   "descricao": "Obter revisão fiscal e jurídica da exportação de produtos de madeira e definir a lista inicial de categorias restritas (antes de ligar em produção)",
+   "descricao": "Definir com o negócio a lista inicial de países permitidos (pode ficar vazia no código) e o teto de frete internacional",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "add-international-taxes-and-customs#1.3",
+   "id": "add-international-store-checkout#7.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "1.3",
-   "descricao": "Redigir o texto do aviso de tributos em PT e EN, com versão",
+   "origem": "add-international-store-checkout",
+   "tarefa": "7.3",
+   "descricao": "Ligar em produção somente depois de `add-international-taxes-and-customs` concluída, com a revisão fiscal e jurídica",
    "roteiro": null,
    "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#2.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "2.1",
-   "descricao": "Migration aditiva: `hs_code`, `pais_origem` e `descricao_aduaneira_en` em produtos",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#2.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "2.2",
-   "descricao": "Migration aditiva: colunas de modelo de tributos, tributos estimados, declaração aduaneira e aceite do aviso no pedido",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#2.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "2.3",
-   "descricao": "Migration aditiva: tabelas `restricao_pais_destino` e `restricao_categoria_exportacao`",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#2.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "2.4",
-   "descricao": "Aplicar as migrations pelo `docker-compose.migrations.yml` (serviço `migrations`, `--no-deps`, com `--build` se o script for novo)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.1",
-   "descricao": "Adicionar `CUSTOMS_ENABLED` e `DDP_MARGEM_PERCENTUAL` à configuração e ao `env.example`, ambos com padrão seguro",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.2",
-   "descricao": "Validar código HS (6 a 10 dígitos, pontos aceitos) no cadastro de produto",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.3",
-   "descricao": "Implementar a checagem de país bloqueado, categoria restrita e dados aduaneiros ausentes antes de chamar a transportadora, com resposta 422 sem frete fixo",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.4",
-   "descricao": "Enviar valor declarado, HS, origem e descrição na cotação DHL e ler a estimativa de tributos da resposta",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.5",
-   "descricao": "Decidir DAP ou DDP no servidor e devolver `modelo_tributos` e `tributos_estimados` na cotação",
-   "roteiro": null,
-   "bloqueia": true
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.6",
-   "descricao": "Exigir `aceite_aviso_tributos` em DAP no checkout e gravar versão e data do aceite",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.7",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.7",
-   "descricao": "Somar os tributos estimados ao total em DDP, fora da base de comissões e repasses, e refazer a estimativa quando expirada",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.8",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.8",
-   "descricao": "Gravar o instantâneo da declaração aduaneira no pedido internacional",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#3.9",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "3.9",
-   "descricao": "Rotas administrativas de restrições e de consulta da declaração",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#4.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "4.1",
-   "descricao": "Checkout: linha de tributos estimados, aviso e caixa de aceite em DAP, mensagens de destino ou produto não atendido, em PT e EN",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#4.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "4.2",
-   "descricao": "Painel admin: campos aduaneiros no formulário de produto e lista de produtos sem dados aduaneiros",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#4.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "4.3",
-   "descricao": "Painel admin: telas de países bloqueados e categorias restritas",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#4.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "4.4",
-   "descricao": "Painel admin: consulta da declaração no detalhe do pedido",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#5.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "5.1",
-   "descricao": "Testes de unidade: validação de HS, decisão DAP/DDP, soma em DDP e base de comissões",
-   "roteiro": null,
-   "bloqueia": true
-  },
-  {
-   "id": "add-international-taxes-and-customs#5.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "5.2",
-   "descricao": "Testes de integração do frete com DHL simulada: com e sem estimativa, país bloqueado, produto sem HS, contingência",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#5.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "5.3",
-   "descricao": "Teste de que, com `CUSTOMS_ENABLED=false`, as respostas de cotação e checkout são idênticas às anteriores",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#5.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "5.4",
-   "descricao": "Teste de que o destino `BR` nunca recebe dados aduaneiros nem restrições",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#6.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "6.1",
-   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` depois das mudanças",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#6.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "6.2",
-   "descricao": "Relatório de divergência entre tributos estimados e cobrados pela transportadora",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-international-taxes-and-customs#6.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-international-taxes-and-customs",
-   "tarefa": "6.3",
-   "descricao": "Ligar `CUSTOMS_ENABLED` em produção somente após 1.2 concluída",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#1.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "1.1",
-   "descricao": "Migration aditiva: tabela `fx_taxas` com índice por moeda e data da leitura",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#1.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "1.2",
-   "descricao": "Migration aditiva: colunas de moeda de cobrança, taxa, margem, valor cobrado e data da leitura no pedido e na compra",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#1.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "1.3",
-   "descricao": "Aplicar as migrations pelo `docker-compose.migrations.yml` (serviço `migrations`, `--no-deps`, com `--build` se o script for novo)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.1",
-   "descricao": "Adicionar as variáveis `FX_*` à configuração e ao `env.example` com padrões seguros",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.2",
-   "descricao": "Implementar o cliente da fonte principal (PTAX do Banco Central) e o da fonte de reserva (Frankfurter)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.3",
-   "descricao": "Implementar a validação das leituras (zero, negativa, variação máxima) com registro do motivo",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.4",
-   "descricao": "Criar o job de atualização na fila de manutenção, isolado dos demais jobs",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.5",
-   "descricao": "Implementar a regra de leitura vigente, contingência e idade máxima, com moeda indisponível sem leitura recente",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#2.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "2.6",
-   "descricao": "Criar a rota pública `GET /public/fx/taxas` com cache curto no Redis",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.1",
-   "descricao": "Converter o total em BRL para a moeda do comprador no servidor, com margem e arredondamento por moeda",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.2",
-   "descricao": "Criar a cotação travada (`cotacao_id`, `expira_em`) e responder 409 com o novo valor quando vencida",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.3",
-   "descricao": "Ajustar `StripeGateway` para as moedas disponíveis e para PIX somente em BRL",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.4",
-   "descricao": "Gravar moeda, taxa, margem, valor cobrado e data da leitura no pedido",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.5",
-   "descricao": "Garantir que a divisão de produtor, dropshipper e ARPT continue calculada em BRL",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.6",
-   "descricao": "Reembolso na moeda e no valor originalmente cobrados",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#3.7",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "3.7",
-   "descricao": "Ignorar taxa ou valor enviados pelo cliente no corpo do checkout",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.1",
-   "descricao": "Substituir a taxa fixa em `src/shared/lib/currency.ts` pela taxa da API, com fallback para BRL",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.2",
-   "descricao": "Implementar a ordem de escolha da moeda (cookie, país do endereço, idioma)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.3",
-   "descricao": "Criar o seletor de moeda na vitrine e nas lojas de dropshipper, com cookie escopado ao host",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.4",
-   "descricao": "Formatar e arredondar os valores por moeda e idioma",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.5",
-   "descricao": "Mostrar no checkout a cotação travada, a validade e o aviso de valor alterado",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.6",
-   "descricao": "Adicionar as traduções PT e EN do seletor e dos avisos",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#4.7",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "4.7",
-   "descricao": "Remover `NEXT_PUBLIC_USD_BRL_RATE` do `Dockerfile`, do `docker-compose.yml` e do `env.example`",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.1",
-   "descricao": "Testes de unidade: conversão e arredondamento, margem, validação de leitura, idade máxima",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.2",
-   "descricao": "Testes de integração: fonte principal fora do ar usa a reserva; ambas fora usam a última leitura; leitura velha remove a moeda",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.3",
-   "descricao": "Teste de que a divisão de repasses de um pedido em USD é igual à do mesmo pedido em BRL",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.4",
-   "descricao": "Teste de reembolso integral e parcial em moeda estrangeira",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.5",
-   "descricao": "Teste de interface: trocar idioma não troca moeda, e trocar moeda não troca idioma",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#5.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "5.6",
-   "descricao": "Teste de que `cotacao_id` vencida devolve 409 e não cria sessão no Stripe",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#6.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "6.1",
-   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` depois das mudanças",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#6.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "6.2",
-   "descricao": "Habilitar EUR somente depois de validar USD e BRL em produção",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#6.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "6.3",
-   "descricao": "Registrar em `docs/` a operação do câmbio (alertas de contingência, como forçar uma leitura)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-live-fx-and-buyer-currency#6.4",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "add-live-fx-and-buyer-currency",
-   "tarefa": "6.4",
-   "descricao": "Abrir a change do app móvel para seguir a moeda escolhida, se for decidido",
-   "roteiro": null,
-   "bloqueia": true
   },
   {
    "id": "add-manual-tls-issue-for-verified-domains#1.1",
@@ -2551,7 +2181,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-marketplace-channel-integrations#255",
+   "id": "add-marketplace-channel-integrations#218",
    "area": "dropshipping",
    "tipo": "codigo",
    "origem": "add-marketplace-channel-integrations",
@@ -2727,216 +2357,6 @@
    "origem": "add-marketplace-channel-integrations",
    "tarefa": "8.3",
    "descricao": "Documentar a operação (chaves, flags, prazo, advertências, pausa e liberação, rotação da chave de cifragem) e rodar a suíte local",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#0.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "0.1",
-   "descricao": "Com chave de TESTE do Stripe, criar sessões com parâmetros de branding e registrar: nome exato dos parâmetros, versão da API e do SDK que os aceitam, tipos aceitos para logo e ícone, `purpose` da Files API, formatos e tamanhos, lista de fontes aceitas e se campo omitido herda o padrão da conta",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#0.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "0.2",
-   "descricao": "Decidir entre subir o SDK e a `apiVersion` globalmente ou usar uma segunda instância do cliente só na criação de sessão de loja; checar o formato dos eventos do webhook em cada caso",
-   "roteiro": null,
-   "bloqueia": true
-  },
-  {
-   "id": "add-per-store-checkout-branding#0.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "0.3",
-   "descricao": "Se o recurso não existir para a conta: parar, registrar e rediscutir a alternativa (`show-seller-context-on-checkout-page`)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#1.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "1.1",
-   "descricao": "Migration aditiva: `dropshipper_loja_checkout_branding` e `arpt_checkout_abertos.stripe_session_id`",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#1.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "1.2",
-   "descricao": "Constante única da lista de fontes e schema Zod do branding (cores, `border_style`, fonte, nome higienizado)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#1.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "1.3",
-   "descricao": "Função que deriva os valores iniciais do tema da loja (mapeamento de estilo, fonte, logo e favicon)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#1.4",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "1.4",
-   "descricao": "Testes: cada validação, mapeamento do tema, tema alterado depois não muda o branding",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#2.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "2.1",
-   "descricao": "Upload de logo e ícone: validar tipo e tamanho, enviar pela Files API, gravar `file_id`; reutilizar a proteção contra SSRF ao usar a URL do tema",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#2.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "2.2",
-   "descricao": "Serviço de branding com cache por loja (TTL curto) e checagem de versão (`atualizado_em`) para várias instâncias; invalidar ao salvar e ao subir imagem",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#2.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "2.3",
-   "descricao": "Testes: upload válido, inválido, falha do Stripe sem alterar o registro, cache e invalidação, duas instâncias",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#3.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "3.1",
-   "descricao": "`StripeCheckoutSessionCreator` recebe `branding?` já resolvido no servidor pela loja da rota; enviar só os campos preenchidos",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#3.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "3.2",
-   "descricao": "Repetir uma vez sem branding se o Stripe recusar por causa dele, registrando o evento",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#3.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "3.3",
-   "descricao": "Gravar `stripe_session_id` e `loja_id` e logar na criação; alertar se a gravação falhar sem perder a venda",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#3.4",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "3.4",
-   "descricao": "Garantir que marketplace e financiamento coletivo não enviam branding",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#3.5",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "3.5",
-   "descricao": "Testes com Stripe simulado: duas lojas de estilos diferentes com sessões simultâneas, cada uma com o nome, o logo e as cores corretos; loja sem branding; corpo da requisição com outra loja ignorado; marketplace e crowdfunding sem branding; recusa do Stripe com nova tentativa; registro da loja em toda sessão",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#4.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "4.1",
-   "descricao": "Rotas do painel: ler, salvar, enviar imagem e \"usar o tema\", restritas a dono e editor",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#4.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "4.2",
-   "descricao": "Aba \"Checkout\" no painel da loja: formulário, upload, \"Usar o tema da loja\", preview aproximado com aviso, textos pt/en",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#4.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "4.3",
-   "descricao": "Testes: preview não salva, 403 para quem não é dono ou editor, validações no formulário",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#5.1",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "5.1",
-   "descricao": "Aplicar a migration pelo `docker-compose.migrations.yml` e reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps`",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#5.2",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "5.2",
-   "descricao": "Validar com duas lojas reais de teste em sessões simultâneas e conferir as duas páginas de pagamento no Stripe em modo de teste",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-per-store-checkout-branding#5.3",
-   "area": "lojas",
-   "tipo": "codigo",
-   "origem": "add-per-store-checkout-branding",
-   "tarefa": "5.3",
-   "descricao": "Definir revisão ou denúncia de nome e logo de loja que imite outra marca, no processo de suspensão existente",
    "roteiro": null,
    "bloqueia": false
   },
@@ -3631,142 +3051,206 @@
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#1.1",
+   "id": "estender-login-google-ao-app-manejar#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "1.1",
-   "descricao": "Migração aditiva: `arpt_arvore_inventario.especie_id` (nulo, FK, índice)",
+   "descricao": "Confirmar que as tarefas 1.1–1.4 da change arquivada `add-google-social-login-via-keycloak` (Google Cloud e provedor `google`) estão feitas; se não, concluí-las antes de ligar",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#1.2",
+   "id": "estender-login-google-ao-app-manejar#1.2",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "1.2",
-   "descricao": "Rotas de árvore e sincronização aceitam `especie_id`, validam espécie ativa e gravam `specieName`/`popularName` do cadastro",
-   "roteiro": null,
+   "descricao": "Criar o client público `arpt-app-manejar` (PKCE S256, redirect URI único `/auth/mobile/callback`) e documentar em `docs/KEYCLOAK_CLIENT_LOJA.md`; definir a rota do App Link e publicar `assetlinks.json` pelo nginx",
+   "roteiro": {
+    "secao": "login-social",
+    "ancora": "doc-keycloak-client-loja",
+    "titulo": "Client do Keycloak para o login das lojas"
+   },
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#1.3",
+   "id": "estender-login-google-ao-app-manejar#1.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "1.3",
-   "descricao": "Sem `especie_id`, casar o texto com o cadastro (hífen/espaço/acento, único e ativo) e vincular; reaproveitar a regra de `arvores.ts`",
+   "descricao": "Adicionar variáveis (`KEYCLOAK_APP_CLIENT_ID`, limites `MOBILE_SOCIAL_*_RATE_MAX`) ao `docker-compose.yml` e ao `env.example`",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#1.4",
+   "id": "estender-login-google-ao-app-manejar#2.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
-   "tarefa": "1.4",
-   "descricao": "`derivarDasArvores` usa `especie_id` direto, com o casamento por nome como reserva",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "especies-do-sistema-no-manejar#1.5",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
-   "tarefa": "1.5",
-   "descricao": "Script de correção das árvores existentes (simular por padrão, aplicar com flag, relatório dos não casados, auditoria do texto original)",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "especies-do-sistema-no-manejar#1.6",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
-   "tarefa": "1.6",
-   "descricao": "Testes de integração: com id, texto que casa, ambíguo, sem casamento, espécie inativa, app antigo",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "especies-do-sistema-no-manejar#2.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "2.1",
-   "descricao": "Guardar `especie_id` em `InventoryTree`/DTO (migração Room) e enviá-lo na sincronização",
+   "descricao": "Interruptor `social_login_google_app` (padrão desligado) em `estadoSocialLogin`, na rota pública `GET /public/social-login` (`{ site, lojas, app }`) e em `PUT /admin/social-login/app`, com auditoria",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#2.2",
+   "id": "estender-login-google-ao-app-manejar#2.2",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "2.2",
-   "descricao": "`SearchActivity` busca no pacote de espécies do sistema (`SpeciesSearch`), offline, devolvendo `especie_id` e nomes",
+   "descricao": "Itens de verificação do client do app em `routes/admin/socialLogin.ts` (existência, redirect URI, PKCE, sem Direct access grants) e confirmação manual do App Link",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#2.3",
+   "id": "estender-login-google-ao-app-manejar#2.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "2.3",
-   "descricao": "Download e atualização do pacote, com aviso (sem bloquear) quando faltar a lista",
+   "descricao": "`GET /auth/mobile/start` (desafio PKCE, `state`/`nonce`, cookie de navegador, `kc_idp_hint=google`, recusa com interruptor desligado) e `GET /auth/mobile/callback` (consome o `state`, troca o código, exige e-mail verificado, grava o bilhete em Redis com TTL 60 s e redireciona ao link do app com bilhete e `state`)",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#2.4",
+   "id": "estender-login-google-ao-app-manejar#2.4",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "2.4",
-   "descricao": "Espécie fora da lista: nome digitado, árvore sem vínculo e pedido de inclusão opcional",
+   "descricao": "`POST /auth/mobile/redeem` (`GETDEL` do bilhete, confere o verificador, localiza o usuário em `arpt_users`, 409 `CADASTRO_INCOMPLETO`, 403 inativo, emite par de tokens e papéis como o modo `refresh`)",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#2.5",
+   "id": "estender-login-google-ao-app-manejar#2.5",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "2.5",
-   "descricao": "Testes unitários da busca e do envio",
+   "descricao": "Limites de taxa, logs sem dados sensíveis e eventos de segurança nas três rotas",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#3.1",
+   "id": "estender-login-google-ao-app-manejar#2.6",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "2.6",
+   "descricao": "Testes: bilhete reutilizado/expirado, verificador errado, `state` inválido, e-mail não verificado, sem `arpt_users`, inativo, interruptor desligado, papéis só do Keycloak, 429",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "3.1",
-   "descricao": "Rodar testes da API e do app; conferir cadastro de árvore offline e a origem da madeira com a árvore nova",
+   "descricao": "Terceiro interruptor \"App Manejar\" na tela \"Login social\", com a lista de verificação e a confirmação manual do App Link, textos pt/en",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#3.2",
+   "id": "estender-login-google-ao-app-manejar#3.2",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
+   "origem": "estender-login-google-ao-app-manejar",
    "tarefa": "3.2",
-   "descricao": "Simular o script no banco real, revisar a lista e aplicar",
+   "descricao": "Testes da tela com o novo interruptor",
    "roteiro": null,
    "bloqueia": false
   },
   {
-   "id": "especies-do-sistema-no-manejar#3.3",
+   "id": "estender-login-google-ao-app-manejar#4.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "especies-do-sistema-no-manejar",
-   "tarefa": "3.3",
-   "descricao": "Arquivar e sincronizar as specs `mobile-inventory` e `wood-species-registry`",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.1",
+   "descricao": "Adicionar `androidx.browser` e o intent-filter do App Link (e do esquema de contingência) em `AndroidManifest.xml`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.2",
+   "descricao": "Cliente do fluxo: gerar `verificador`/`desafio`, abrir Custom Tabs em `/auth/mobile/start`, receber o link de retorno, chamar `/auth/mobile/redeem` e gravar a sessão pelo caminho existente (token cifrado, renovação, papéis)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.3",
+   "descricao": "`LoginActivity`: botão \"Continuar com Google\" visível conforme `GET /public/social-login`, ativo só com internet (desabilitado com aviso sem rede), sem alterar o login por senha nem o login local offline",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.4",
+   "descricao": "Mensagens pt/en: cancelado, expirado, sem internet, cadastro incompleto (concluir no arpt.site), usuário inativo, sem navegador",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.5",
+   "descricao": "Sessão expirada sem rede em conta só-Google: orientar a conectar-se, sem apagar dados locais",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#4.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "4.6",
+   "descricao": "Testes unitários (PKCE, tratamento do retorno, estados do botão) e subir a versão do app",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "5.1",
+   "descricao": "Atualizar a política de privacidade se o texto atual citar só site e lojas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "5.2",
+   "descricao": "Reconstruir `manejo-api` e `arpt-admin-dash` (`up -d --build --no-deps`), migrações pelo compose se houver, interruptor do app desligado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estender-login-google-ao-app-manejar#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estender-login-google-ao-app-manejar",
+   "tarefa": "5.3",
+   "descricao": "Testar em aparelho real: primeiro acesso, acesso seguinte, cancelamento, sem internet, e-mail já cadastrado por senha, conta sem cadastro completo, usuário inativo; depois ligar o interruptor pelo painel",
    "roteiro": null,
    "bloqueia": false
   },
@@ -6461,6 +5945,56 @@
    "bloqueia": false
   },
   {
+   "id": "especies-do-sistema-no-manejar#3.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "manual",
+   "origem": "especies-do-sistema-no-manejar",
+   "tarefa": "3.8",
+   "descricao": "Criar o usuário de teste no Keycloak de produção (ou usar um produtor real), entrar no app, apagar a árvore de teste do aparelho (`especie_id` 90001 é de um pacote falso), cadastrar outra com uma espécie da lista real, sincronizar e conferir no servidor `especie_id`, `specieName` e `popularName` do cadastro; conferir que `GET /api/v1/producer/wood/species/package/version` responde (a rota nova foi ao ar em 2026-12-01).",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "especies-do-sistema-no-manejar#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "manual",
+   "origem": "especies-do-sistema-no-manejar",
+   "tarefa": "3.4",
+   "descricao": "Atualizar um app já instalado com árvores antigas (Room 2→3) e abrir o cadastro sem travar; conferir o `logcat` sem `IllegalStateException`/`Migration`.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "pendencias-manuais-de-producao#44.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "manual",
+   "origem": "pendencias-manuais-de-producao",
+   "tarefa": "44.3",
+   "descricao": "44.3 [especies-do-sistema-no-manejar 3.6, 3.7] Instalação limpa, sem rede e sem login: a busca lista as espécies embarcadas; espécie fora da lista (nome digitado, árvore sem `especie_id`, pedido de inclusão com rede).",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "especies-do-sistema-no-manejar#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "manual",
+   "origem": "especies-do-sistema-no-manejar",
+   "tarefa": "4.2",
+   "descricao": "No servidor, simular `scripts/corrigir-especie-arvores.ts` no banco real (`docker compose -f docker-compose.migrations.yml run --rm --no-deps --build migrations npx tsx scripts/corrigir-especie-arvores.ts`), revisar a lista dos não casados e só então rodar com `--aplicar`.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "pendencias-manuais-de-producao#44.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "manual",
+   "origem": "pendencias-manuais-de-producao",
+   "tarefa": "44.5",
+   "descricao": "44.5 [pacote-inicial-de-especies-embarcado-no-manejar] Regenerar `assets/wood/species_package.gzbin` (`scripts/exportar-pacote-especies.ts`) quando o catálogo mudar de forma relevante, antes de publicar uma versão do app. Publicar o app com o pacote embarcado junto da versão nova (5.4).",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "redis-incident-followup#1.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -6607,6 +6141,16 @@
    "origem": "redis-incident-followup",
    "tarefa": "6.1",
    "descricao": "Revisar `harden-redis-auth-and-exposure`: marcar o que o commit `0859e50` já cumpre, ajustar a premissa de senha opcional e manter só o que falta (documento de operação, healthcheck, `docker-compose.integration.yml`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas",
+   "tarefa": "5.1",
+   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por `curl` a loja em PT e EN (título) e o card de recompensa em EN",
    "roteiro": null,
    "bloqueia": false
   }

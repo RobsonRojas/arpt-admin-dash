@@ -135,7 +135,8 @@
    "resumo": "Atribuição, campanhas de crescimento, indicações e recompensas por indicação, recuperação de carrinho, consentimento de marketing e materiais de divulgação.",
    "rotas": [
     "/growth",
-    "/growth-campaigns"
+    "/growth-campaigns",
+    "/guia-biofilico"
    ],
    "specs": [
     "admin-growth-console",
@@ -266,6 +267,8 @@
    "specs": [
     "admin-product-dimensions",
     "admin-product-form-languages",
+    "buyer-currency-selection",
+    "exchange-rates",
     "localized-currency-display",
     "made-to-order-purchase",
     "product-description-resize",
@@ -473,8 +476,10 @@
     "dropshipper-store-templates",
     "dropshipper-store-theme",
     "dropshipper-stores",
+    "international-customs-duties",
     "store-address-availability",
     "store-cep-address-autofill",
+    "store-checkout-branding",
     "store-checkout-guards",
     "store-content-languages",
     "store-custom-domains",
@@ -692,11 +697,14 @@
     "language-toggle",
     "mobile-auth",
     "mobile-auth-token-handling",
+    "mobile-form-keyboard",
     "mobile-i18n-headers",
     "mobile-inventory",
+    "mobile-inventory-form-layout",
     "mobile-manejo",
     "mobile-order-fulfillment",
     "mobile-session-lifecycle",
+    "mobile-shipping-cubage",
     "mobile-sync",
     "mobile-sync-credential-protection",
     "pwa-installation",
@@ -783,6 +791,7 @@
   "/exit-survey": "pesquisa-de-saida",
   "/growth": "crescimento",
   "/growth-campaigns": "crescimento",
+  "/guia-biofilico": "crescimento",
   "/projects": "projetos-e-floresta",
   "/adoptions": "projetos-e-floresta",
   "/properties": "projetos-e-floresta",

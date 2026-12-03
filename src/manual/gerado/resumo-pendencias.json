@@ -1,14 +1,18 @@
 {
- "total": 659,
- "manuais": 196,
- "codigo": 463,
+ "total": 613,
+ "manuais": 201,
+ "codigo": 412,
  "porArea": {
   "infraestrutura-e-deploy": {
-   "total": 493,
-   "manuais": 130
+   "total": 460,
+   "manuais": 135
+  },
+  "crescimento": {
+   "total": 14,
+   "manuais": 6
   },
   "lojas": {
-   "total": 48,
+   "total": 27,
    "manuais": 10
   },
   "dropshipping": {
@@ -22,10 +26,6 @@
   "monitoramento": {
    "total": 4,
    "manuais": 4
-  },
-  "crescimento": {
-   "total": 6,
-   "manuais": 6
   },
   "pedidos-e-frete": {
    "total": 7,
