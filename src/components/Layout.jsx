@@ -69,6 +69,7 @@ export const Layout = ({ children }) => {
     { id: 'growth', label: 'Indicadores de crescimento', icon: <AutoGraph />, path: '/growth' },
     { id: 'growth-campaigns', label: 'Campanhas de crescimento', icon: <AutoGraph />, path: '/growth-campaigns' },
     { id: 'coupons', label: 'Cupons de desconto', icon: <LocalOffer />, path: '/coupons' },
+    { id: 'customs', label: 'Aduana e exportação', icon: <Payment />, path: '/customs' },
     { id: 'necromassa', label: 'Necromassa', icon: <Forest />, path: '/necromassa' },
     { id: 'projects', label: 'Gestão Projetos', icon: <FolderOpen />, path: '/projects' },
     { id: 'adoptions', label: 'Gestão de Adoções', icon: <Forest />, path: '/adoptions' },

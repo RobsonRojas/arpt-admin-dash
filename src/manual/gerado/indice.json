@@ -457,7 +457,8 @@
    "rotas": [
     "/loja",
     "/store-customers",
-    "/coupons"
+    "/coupons",
+    "/customs"
    ],
    "specs": [
     "admin-store-customers",
@@ -808,6 +809,7 @@
   "/loja": "lojas",
   "/store-customers": "lojas",
   "/coupons": "lojas",
+  "/customs": "lojas",
   "/dropshipping-admin": "dropshipping",
   "/orders-admin": "dropshipping",
   "/dropshipping": "dropshipping",
