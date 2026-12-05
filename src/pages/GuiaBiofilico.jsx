@@ -11,8 +11,28 @@ export const ESTADOS = ['rascunho_ia', 'em_revisao', 'aprovada', 'publicada', 'a
 export const ROTULO_ESTADO = { rascunho_ia: 'Rascunho da IA', em_revisao: 'Em revisão', aprovada: 'Aprovada', publicada: 'Publicada', arquivada: 'Arquivada' };
 export const erroDe = (err, padrao) => {
   const d = err?.response?.data;
-  return d?.error || d?.message || padrao;
+  return d?.error || d?.message || (err?.daTarefa ? err.message : null) || padrao;
 };
+
+/** corrigir-geracao-do-guia-biofilico-com-timeout: a IA roda em segundo plano; o painel consulta o estado da tarefa a cada 3 s, com limite. */
+export const INTERVALO_TAREFA_MS = 3000;
+export const LIMITE_TAREFA_MS = 6 * 60 * 1000;
+export async function aguardarTarefa(id, { intervalo = INTERVALO_TAREFA_MS, limite = LIMITE_TAREFA_MS, continuar = () => true } = {}) {
+  const inicio = Date.now();
+  const falha = (msg) => Object.assign(new Error(msg), { daTarefa: true });
+  while (continuar()) {
+    try {
+      const t = (await api.get(`${BASE}/tarefas/${id}`)).data;
+      if (t.estado === 'concluida') return t;
+      if (t.estado === 'falhou') throw falha(t.erro || 'A geração falhou.');
+    } catch (e) {
+      if (e?.daTarefa || e?.response?.status === 404) throw e; // erro de rede numa consulta não derruba o acompanhamento
+    }
+    if (Date.now() - inicio > limite) throw falha('A geração está demorando mais que o normal. Reabra esta tela em instantes: se terminou, o resultado já está na lista.');
+    await new Promise((r) => setTimeout(r, intervalo));
+  }
+  return null;
+}
 const quando = (v) => (v ? new Date(v).toLocaleString('pt-BR') : '—');
 /** Uma linha por item: o texto do editor vira lista (linhas em branco somem) e volta. */
 export const linhas = (txt) => String(txt ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
@@ -113,6 +133,7 @@ function Editor({ id, onFechar, onMudou }) {
   const [comodos, setComodos] = useState([]);
   const [agenda, setAgenda] = useState('');
   const [ocupado, setOcupado] = useState(false);
+  const [progresso, setProgresso] = useState('');
 
   const aplicar = useCallback((dados) => {
     setD(dados);
@@ -128,8 +149,27 @@ function Editor({ id, onFechar, onMudou }) {
 
   const rodar = async (fn, msg) => {
     setOcupado(true); setErro(''); setOk('');
-    try { const r = await fn(); if (r?.data?.edicao) aplicar(r.data); else await carregar(); if (msg) setOk(msg); onMudou(); } catch (e) { setErro(erroDe(e, 'Não foi possível concluir.')); } finally { setOcupado(false); }
+    try {
+      const r = await fn();
+      if (r?.data?.tarefa) { setProgresso('A IA está trabalhando… (pode levar até 1 minuto)'); await aguardarTarefa(r.data.tarefa.id); await carregar(); }
+      else if (r?.data?.edicao) aplicar(r.data); else await carregar();
+      if (msg) setOk(msg); onMudou();
+    } catch (e) { setErro(erroDe(e, 'Não foi possível concluir.')); } finally { setOcupado(false); setProgresso(''); }
   };
+  /** Ao abrir a edição, retoma uma tradução que ainda esteja rodando (o curador pode ter saído da tela). */
+  useEffect(() => {
+    let vivo = true;
+    (async () => {
+      try {
+        const t = (await api.get(`${BASE}/tarefas/ativa`, { params: { tipo: 'traduzir', alvo_id: id } })).data?.tarefa;
+        if (!t || !vivo) return;
+        setOcupado(true); setProgresso('Tradução em andamento… (pode levar até 1 minuto)');
+        await aguardarTarefa(t.id, { continuar: () => vivo });
+        if (vivo) { await carregar(); setOk('Tradução gerada. Revise e aprove.'); onMudou(); }
+      } catch (e) { if (vivo) setErro(erroDe(e, 'A tradução falhou.')); } finally { if (vivo) { setOcupado(false); setProgresso(''); } }
+    })();
+    return () => { vivo = false; };
+  }, [id]);
   const corpoLocale = (x) => ({ titulo: x.titulo, subtitulo: x.subtitulo, corpo: x.corpo, dicas: linhas(x.dicas), checklist: linhas(x.checklist), seo_titulo: x.seo_titulo, seo_descricao: x.seo_descricao });
   const salvar = () => rodar(() => api.patch(`${BASE}/edicoes/${id}`, {
     trilha: meta.trilha || null, comodo_id: meta.comodo_id === '' ? null : Number(meta.comodo_id), especie_ids: meta.especie_ids,
@@ -158,6 +198,7 @@ function Editor({ id, onFechar, onMudou }) {
       <DialogContent dividers>
         {!d && !erro && <CircularProgress />}
         {erro && <Alert severity="error" sx={{ mb: 2 }}>{erro}</Alert>}
+        {progresso && <Alert severity="info" icon={<CircularProgress size={18} />} sx={{ mb: 2 }}>{progresso}</Alert>}
         {ok && <Alert severity="success" sx={{ mb: 2 }}>{ok}</Alert>}
         {d && (
           <>
@@ -181,7 +222,7 @@ function Editor({ id, onFechar, onMudou }) {
               <Box sx={{ mt: 2 }}><Typography sx={{ mb: 1 }}>Não há versão em inglês. Sem ela, a edição é publicada só em português.</Typography>
                 <Button variant="outlined" disabled={desabilitado} onClick={() => rodar(() => api.post(`${BASE}/edicoes/${id}/traduzir`), 'Tradução gerada. Revise e aprove.')}>Gerar EN com IA</Button></Box>
             ))}
-            {aba === 1 && d.en && <Button sx={{ mt: 1 }} disabled={desabilitado} onClick={() => rodar(() => api.post(`${BASE}/edicoes/${id}/traduzir`), 'Tradução refeita. Revise e aprove.')}>Refazer EN com IA (substitui o texto atual)</Button>}
+            {aba === 1 && d.en && <Button sx={{ mt: 1 }} disabled={desabilitado} onClick={() => { if (window.confirm('O texto em inglês atual (inclusive o que você editou) será substituído pela nova tradução. Continuar?')) rodar(() => api.post(`${BASE}/edicoes/${id}/traduzir`), 'Tradução refeita. Revise e aprove.'); }}>Refazer EN com IA (substitui o texto atual)</Button>}
             {aba === 2 && (
               <Stack spacing={2} sx={{ mt: 1 }}>
                 <SeletorEspecies valor={meta.especie_ids} onChange={(v) => setMeta({ ...meta, especie_ids: v })} nomesIniciais={d.especies} />
@@ -255,19 +296,30 @@ function Fila() {
     try { setDados((await api.get(`${BASE}/edicoes`, { params: filtro ? { estado: filtro } : {} })).data); setErro(''); } catch (e) { setErro(erroDe(e, 'Não foi possível carregar as edições.')); }
   }, [filtro]);
   useEffect(() => { carregar(); }, [carregar]);
+  const acompanhar = async (id, continuar) => {
+    setGerando(true); setErro('');
+    try { const t = await aguardarTarefa(id, { continuar }); if (t) { await carregar(); setAberta(t.resultado?.edicaoId ?? null); } } catch (e) { setErro(erroDe(e, 'A geração falhou.')); } finally { if (continuar()) setGerando(false); }
+  };
   const gerar = async () => {
     setGerando(true); setErro('');
-    try { const r = await api.post(`${BASE}/edicoes/gerar`); await carregar(); setAberta(r.data.edicaoId); } catch (e) { setErro(erroDe(e, 'A geração falhou.')); } finally { setGerando(false); }
+    try { const r = await api.post(`${BASE}/edicoes/gerar`); await acompanhar(r.data.tarefa.id, () => true); } catch (e) { setErro(erroDe(e, 'A geração falhou.')); setGerando(false); }
   };
+  /** Ao abrir a tela, retoma a geração que ainda esteja rodando. */
+  useEffect(() => {
+    let vivo = true;
+    api.get(`${BASE}/tarefas/ativa`, { params: { tipo: 'gerar_edicao' } }).then((r) => { const t = r.data?.tarefa; if (t && vivo) acompanhar(t.id, () => vivo); }).catch(() => {});
+    return () => { vivo = false; };
+  }, []);
   return (
     <Box>
       <Estoque estoque={dados?.estoque} />
+      {gerando && <Alert severity="info" icon={<CircularProgress size={18} />} sx={{ mb: 2 }}>A IA está gerando a edição. Pode levar até 1 minuto; não precisa clicar de novo. Se sair da tela, a geração continua.</Alert>}
       {erro && <Alert severity="error" sx={{ mb: 2 }}>{erro}</Alert>}
       <Stack direction="row" spacing={1} sx={{ mb: 2 }} alignItems="center" flexWrap="wrap" useFlexGap>
         <Chip label={`Todas${dados ? '' : ''}`} color={filtro === '' ? 'primary' : 'default'} onClick={() => setFiltro('')} />
         {ESTADOS.map((e) => <Chip key={e} label={`${ROTULO_ESTADO[e]} (${dados?.por_estado?.[e] ?? 0})`} color={filtro === e ? 'primary' : 'default'} onClick={() => setFiltro(e)} />)}
         <Box sx={{ flex: 1 }} />
-        <Button variant="contained" disabled={gerando} onClick={gerar}>{gerando ? 'Gerando…' : 'Gerar edição agora'}</Button>
+        <Button variant="contained" disabled={gerando} onClick={gerar}>{gerando ? 'Gerando… (até 1 minuto)' : 'Gerar edição agora'}</Button>
       </Stack>
       {!dados && !erro && <CircularProgress size={24} />}
       {dados?.itens.length === 0 && <Typography color="text.secondary">Nenhuma edição neste estado.</Typography>}

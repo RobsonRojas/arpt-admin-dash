@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { api } from '../services/api';
-import { GuiaBiofilico, daLista, erroDe, linhas, paraIso } from './GuiaBiofilico';
+import { GuiaBiofilico, aguardarTarefa, daLista, erroDe, linhas, paraIso } from './GuiaBiofilico';
 
 vi.mock('../services/api', () => ({ api: { get: vi.fn(), put: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn(), defaults: {} } }));
 
@@ -26,6 +26,23 @@ describe('utilitários', () => {
     expect(erroDe({}, 'padrão')).toBe('padrão');
     expect(paraIso('')).toBeNull();
     expect(paraIso('2026-12-10T08:00')).toMatch(/^2026-12-10T/);
+  });
+});
+
+describe('aguardarTarefa', () => {
+  it('consulta até concluir e tolera erro de rede numa consulta', async () => {
+    api.get.mockRejectedValueOnce(new Error('rede')).mockResolvedValueOnce({ data: { estado: 'em_andamento' } }).mockResolvedValueOnce({ data: { estado: 'concluida', resultado: { edicaoId: 3 } } });
+    const t = await aguardarTarefa(1, { intervalo: 1 });
+    expect(t.resultado.edicaoId).toBe(3);
+    expect(api.get).toHaveBeenCalledTimes(3);
+  });
+  it('falha da tarefa vira erro legível', async () => {
+    api.get.mockResolvedValue({ data: { estado: 'falhou', erro: 'Saída inválida' } });
+    await expect(aguardarTarefa(1, { intervalo: 1 })).rejects.toMatchObject({ message: 'Saída inválida', daTarefa: true });
+  });
+  it('desiste ao passar do limite', async () => {
+    api.get.mockResolvedValue({ data: { estado: 'em_andamento' } });
+    await expect(aguardarTarefa(1, { intervalo: 5, limite: 20 })).rejects.toThrow(/demorando/);
   });
 });
 
@@ -61,6 +78,31 @@ describe('GuiaBiofilico', () => {
     await userEvent.click(screen.getByText('Gerar edição agora'));
     expect(await screen.findByText('Provedor de IA não configurado')).toBeTruthy();
     expect(api.post).toHaveBeenCalledWith('/admin/guia/edicoes/gerar');
+  });
+
+  it('geração em segundo plano: botão fica desabilitado, mostra progresso e a falha explicada', async () => {
+    api.get.mockImplementation((url) => {
+      if (url === '/admin/guia/tarefas/5') return Promise.resolve({ data: { id: 5, estado: 'falhou', erro: 'O provedor de IA está indisponível.' } });
+      return Promise.resolve(lista());
+    });
+    api.post.mockResolvedValue({ data: { tarefa: { id: 5, estado: 'em_andamento' }, ja_em_andamento: false } });
+    render(<GuiaBiofilico />);
+    await screen.findByText('Luz na sala');
+    await userEvent.click(screen.getByText('Gerar edição agora'));
+    expect(await screen.findByText('O provedor de IA está indisponível.')).toBeTruthy();
+    expect(screen.queryByText(/não precisa clicar de novo/)).toBeNull();
+    expect(screen.getByText('Gerar edição agora').closest('button').disabled).toBe(false);
+  });
+
+  it('ao reabrir a tela, retoma a geração em andamento', async () => {
+    api.get.mockImplementation((url) => {
+      if (url === '/admin/guia/tarefas/ativa') return Promise.resolve({ data: { tarefa: { id: 9, estado: 'em_andamento' } } });
+      if (url === '/admin/guia/tarefas/9') return Promise.resolve({ data: { id: 9, estado: 'concluida', resultado: { edicaoId: 7 } } });
+      if (url === '/admin/guia/edicoes/7') return Promise.resolve({ data: null });
+      return Promise.resolve(lista());
+    });
+    render(<GuiaBiofilico />);
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/admin/guia/tarefas/9'));
   });
 
   it('comentários denunciados: oculta pelo endpoint certo', async () => {
