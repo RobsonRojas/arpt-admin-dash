@@ -322,18 +322,27 @@ function Fila() {
         <Button variant="contained" disabled={gerando} onClick={gerar}>{gerando ? 'Gerando… (até 1 minuto)' : 'Gerar edição agora'}</Button>
       </Stack>
       {!dados && !erro && <CircularProgress size={24} />}
-      {dados?.itens.length === 0 && <Typography color="text.secondary">Nenhuma edição neste estado.</Typography>}
-      {dados?.itens.length > 0 && (
+      {dados?.itens.length === 0 && !gerando && <Typography color="text.secondary">Nenhuma edição neste estado.</Typography>}
+      {(dados?.itens.length > 0 || (dados && gerando)) && (
         <TableContainer component={Paper}>
           <Table size="small">
             <TableHead><TableRow><TableCell>Nº</TableCell><TableCell>Título</TableCell><TableCell>Cômodo</TableCell><TableCell>Estado</TableCell><TableCell>Agendada</TableCell><TableCell>Publicada</TableCell><TableCell align="right">Ações</TableCell></TableRow></TableHead>
-            <TableBody>{dados.itens.map((i) => (
+            <TableBody>
+              {gerando && (
+                <TableRow data-testid="linha-gerando" sx={{ bgcolor: 'action.hover' }}>
+                  <TableCell><CircularProgress size={16} /></TableCell><TableCell>Gerando edição com IA…</TableCell><TableCell>—</TableCell>
+                  <TableCell><Chip size="small" color="info" label="Gerando…" /></TableCell><TableCell>—</TableCell><TableCell>—</TableCell>
+                  <TableCell align="right"><Typography variant="caption" color="text.secondary">Pode levar até 1 minuto</Typography></TableCell>
+                </TableRow>
+              )}
+              {dados.itens.map((i) => (
               <TableRow key={i.id} hover>
                 <TableCell>{i.numero}</TableCell><TableCell>{i.titulo || '—'}</TableCell><TableCell>{i.comodo || '—'}</TableCell>
                 <TableCell><Chip size="small" label={ROTULO_ESTADO[i.estado]} /></TableCell><TableCell>{quando(i.agendada_para)}</TableCell><TableCell>{quando(i.publicada_em)}</TableCell>
                 <TableCell align="right"><Button size="small" onClick={() => setAberta(i.id)}>Abrir</Button></TableCell>
               </TableRow>
-            ))}</TableBody>
+              ))}
+            </TableBody>
           </Table>
         </TableContainer>
       )}

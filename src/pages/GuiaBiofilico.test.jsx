@@ -94,6 +94,23 @@ describe('GuiaBiofilico', () => {
     expect(screen.getByText('Gerar edição agora').closest('button').disabled).toBe(false);
   });
 
+  it('enquanto a tarefa roda, a lista mostra uma linha "Gerando…" e ela some ao terminar', async () => {
+    let estado = 'em_andamento';
+    api.get.mockImplementation((url) => {
+      if (url === '/admin/guia/tarefas/5') return Promise.resolve({ data: { id: 5, estado, resultado: { edicaoId: 7 } } });
+      if (url === '/admin/guia/edicoes/7') return Promise.resolve({ data: null });
+      return Promise.resolve(lista());
+    });
+    api.post.mockResolvedValue({ data: { tarefa: { id: 5, estado: 'em_andamento' }, ja_em_andamento: false } });
+    render(<GuiaBiofilico />);
+    await screen.findByText('Luz na sala');
+    await userEvent.click(screen.getByText(/^Gerar edição agora/));
+    expect(await screen.findByTestId('linha-gerando')).toBeTruthy();
+    expect(screen.getByText('Luz na sala')).toBeTruthy();
+    estado = 'falhou';
+    await waitFor(() => expect(screen.queryByTestId('linha-gerando')).toBeNull(), { timeout: 5000 });
+  });
+
   it('ao reabrir a tela, retoma a geração em andamento', async () => {
     api.get.mockImplementation((url) => {
       if (url === '/admin/guia/tarefas/ativa') return Promise.resolve({ data: { tarefa: { id: 9, estado: 'em_andamento' } } });
