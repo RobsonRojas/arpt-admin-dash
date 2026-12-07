@@ -33,6 +33,14 @@ export async function aguardarTarefa(id, { intervalo = INTERVALO_TAREFA_MS, limi
   }
   return null;
 }
+/** add-amazon-trees-guide: a mesma tela atende os dois guias. Sem `guia`, é o biofílico, e as chamadas dele não mudam. */
+export const GUIAS = { biofilico: 'Guia de design biofílico', arvores_amazonia: 'Árvores da Amazônia' };
+export const ehArvores = (guia) => guia === 'arvores_amazonia';
+const paramGuia = (guia) => (ehArvores(guia) ? { guia } : {});
+/** Conteúdo de um idioma como a API aceita: o guia de árvores não tem dicas nem checklist (a API recusa lista vazia). */
+export const corpoDoLocale = (x, arvores) => (arvores
+  ? { titulo: x.titulo, subtitulo: x.subtitulo, corpo: x.corpo, seo_titulo: x.seo_titulo, seo_descricao: x.seo_descricao }
+  : { titulo: x.titulo, subtitulo: x.subtitulo, corpo: x.corpo, dicas: linhas(x.dicas), checklist: linhas(x.checklist), seo_titulo: x.seo_titulo, seo_descricao: x.seo_descricao });
 const quando = (v) => (v ? new Date(v).toLocaleString('pt-BR') : '—');
 /** Uma linha por item: o texto do editor vira lista (linhas em branco somem) e volta. */
 export const linhas = (txt) => String(txt ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
@@ -50,13 +58,13 @@ function Estoque({ estoque }) {
   );
 }
 
-function SeletorEspecies({ valor, onChange, nomesIniciais }) {
+function SeletorEspecies({ valor, onChange, nomesIniciais, arvores = false }) {
   const [opcoes, setOpcoes] = useState([]);
   const [busca, setBusca] = useState('');
   useEffect(() => {
     if (busca.trim().length < 2) return undefined;
     const t = setTimeout(async () => {
-      try { setOpcoes((await api.get('/api/v1/admin/wood/species', { params: { q: busca, ativo: 'true', por_pagina: 20 } })).data.especies.filter((e) => e.situacao !== 'BLOQUEADA')); } catch { setOpcoes([]); }
+      try { setOpcoes((await api.get('/api/v1/admin/wood/species', { params: { q: busca, ativo: 'true', por_pagina: 20, ...(arvores ? { amazonia: 'true' } : {}) } })).data.especies.filter((e) => e.situacao !== 'BLOQUEADA')); } catch { setOpcoes([]); }
     }, 300);
     return () => clearTimeout(t);
   }, [busca]);
@@ -64,8 +72,8 @@ function SeletorEspecies({ valor, onChange, nomesIniciais }) {
   return (
     <Autocomplete multiple options={todas} value={todas.filter((e) => valor.includes(e.id))} getOptionLabel={(e) => `${e.nome_principal_pt} (${e.nome_cientifico})`}
       isOptionEqualToValue={(a, b) => a.id === b.id} filterOptions={(x) => x} onInputChange={(_, v) => setBusca(v)}
-      onChange={(_, v) => onChange(v.slice(0, 4).map((e) => e.id))}
-      renderInput={(p) => <TextField {...p} label="Espécies da edição (até 4)" size="small" helperText="Busque pelo nome. Espécie bloqueada não aparece." />} />
+      onChange={(_, v) => onChange((arvores ? v.slice(-1) : v.slice(0, 4)).map((e) => e.id))}
+      renderInput={(p) => <TextField {...p} label={arvores ? 'Espécie da edição (uma)' : 'Espécies da edição (até 4)'} size="small" helperText={arvores ? 'Só aparecem espécies marcadas como da Amazônia, ativas e não bloqueadas.' : 'Busque pelo nome. Espécie bloqueada não aparece.'} />} />
   );
 }
 
@@ -108,8 +116,10 @@ function Previa({ d }) {
       <Typography variant="h5">{pt.titulo}</Typography>
       <Typography color="text.secondary">{pt.subtitulo}</Typography>
       <Typography sx={{ whiteSpace: 'pre-wrap', my: 2 }}>{pt.corpo}</Typography>
-      <Typography variant="subtitle2">Madeiras</Typography>
+      <Typography variant="subtitle2">{ehArvores(d.edicao.guia) ? 'Espécie' : 'Madeiras'}</Typography>
       <Typography sx={{ mb: 1 }}>{d.especies.map((e) => `${e.nome_principal_pt} (${e.nome_cientifico})`).join(', ') || '—'}</Typography>
+      {ehArvores(d.edicao.guia) && <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>Nome científico, situação, produtos e árvores manejadas vêm do cadastro a cada leitura; a foto só aparece se estiver conferida e com licença.</Typography>}
+      {!ehArvores(d.edicao.guia) && <>
       <Typography variant="subtitle2">Dicas</Typography>
       <ul>{(pt.dicas || []).map((x, i) => <li key={i}>{x}</li>)}</ul>
       <Typography variant="subtitle2">Checklist</Typography>
@@ -118,6 +128,7 @@ function Previa({ d }) {
       {d.propostas.map((p) => (
         <Box key={p.id} sx={{ mb: 1 }}><strong>{p.tipo_peca}</strong> — {p.argumento_pt} <Chip size="small" label={p.cta_preview?.comprar ? 'Com botão de compra' : 'Inspiração'} /></Box>
       ))}
+      </>}
     </Box>
   );
 }
@@ -170,13 +181,16 @@ function Editor({ id, onFechar, onMudou }) {
     })();
     return () => { vivo = false; };
   }, [id]);
-  const corpoLocale = (x) => ({ titulo: x.titulo, subtitulo: x.subtitulo, corpo: x.corpo, dicas: linhas(x.dicas), checklist: linhas(x.checklist), seo_titulo: x.seo_titulo, seo_descricao: x.seo_descricao });
+  const arvores = ehArvores(d?.edicao.guia);
+  const corpoLocale = (x) => corpoDoLocale(x, arvores);
   const salvar = () => rodar(() => api.patch(`${BASE}/edicoes/${id}`, {
-    trilha: meta.trilha || null, comodo_id: meta.comodo_id === '' ? null : Number(meta.comodo_id), especie_ids: meta.especie_ids,
+    ...(arvores ? {} : { trilha: meta.trilha || null, comodo_id: meta.comodo_id === '' ? null : Number(meta.comodo_id) }), especie_ids: meta.especie_ids,
     pt: corpoLocale(pt), ...(d?.en ? { en: { ...corpoLocale(en), aprovada: en.aprovada } } : {}),
   }), 'Salvo.');
   const estado = d?.edicao.estado;
   const bloqueantes = (d?.alertas || []).filter((a) => a.bloqueante);
+  const semBase = (d?.alertas || []).filter((a) => a.tipo === 'afirmacao_sem_base');
+  const outrosAlertas = (d?.alertas || []).filter((a) => a.tipo !== 'afirmacao_sem_base');
   const desabilitado = ocupado || estado === 'arquivada';
 
   const campo = (estadoLocal, set, k, rotulo, extra = {}) => <TextField size="small" label={rotulo} value={estadoLocal[k] ?? ''} onChange={(e) => set({ ...estadoLocal, [k]: e.target.value })} fullWidth {...extra} />;
@@ -185,8 +199,8 @@ function Editor({ id, onFechar, onMudou }) {
       {campo(x, set, 'titulo', 'Título', { inputProps: { maxLength: 200 } })}
       {campo(x, set, 'subtitulo', 'Subtítulo', { inputProps: { maxLength: 300 } })}
       {campo(x, set, 'corpo', 'Texto (Markdown simples)', { multiline: true, minRows: 8 })}
-      {campo(x, set, 'dicas', 'Dicas (uma por linha)', { multiline: true, minRows: 3 })}
-      {campo(x, set, 'checklist', 'Checklist (um item por linha, de 3 a 12)', { multiline: true, minRows: 4 })}
+      {!arvores && campo(x, set, 'dicas', 'Dicas (uma por linha)', { multiline: true, minRows: 3 })}
+      {!arvores && campo(x, set, 'checklist', 'Checklist (um item por linha, de 3 a 12)', { multiline: true, minRows: 4 })}
       {campo(x, set, 'seo_titulo', 'Título para busca (SEO)', { inputProps: { maxLength: 120 } })}
       {campo(x, set, 'seo_descricao', 'Descrição para busca (SEO)', { inputProps: { maxLength: 300 } })}
     </Stack>
@@ -202,15 +216,26 @@ function Editor({ id, onFechar, onMudou }) {
         {ok && <Alert severity="success" sx={{ mb: 2 }}>{ok}</Alert>}
         {d && (
           <>
-            {d.especies_impedidas.length > 0 && <Alert severity="error" sx={{ mb: 2 }}>Há espécie bloqueada ou inativa nesta edição. Troque a espécie para aprovar ou publicar.</Alert>}
-            {d.alertas.length > 0 && (
+            {d.especies_impedidas.length > 0 && <Alert severity="error" sx={{ mb: 2 }}>{arvores ? 'A espécie desta edição está bloqueada, inativa ou deixou de ser marcada como da Amazônia. Troque a espécie para aprovar ou publicar.' : 'Há espécie bloqueada ou inativa nesta edição. Troque a espécie para aprovar ou publicar.'}</Alert>}
+            {arvores && d.especies.length > 0 && (
+              <Alert severity="info" sx={{ mb: 2 }} data-testid="fonte-da-marcacao">
+                {d.especies.map((e) => <div key={e.id}><strong>{e.nome_principal_pt}</strong> está marcada como da Amazônia. Fonte: {e.amazonia_fonte ? e.amazonia_fonte : <em>sem fonte registrada</em>}.</div>)}
+              </Alert>
+            )}
+            {outrosAlertas.length > 0 && (
               <Alert severity={bloqueantes.length ? 'error' : 'warning'} sx={{ mb: 2 }}>
                 <strong>{bloqueantes.length ? 'Bloqueiam a aprovação:' : 'Atenção:'}</strong>
-                <ul style={{ margin: 0 }}>{d.alertas.map((a, i) => <li key={i}>{a.bloqueante ? '⛔ ' : ''}{a.onde}: {a.detalhe}</li>)}</ul>
+                <ul style={{ margin: 0 }}>{outrosAlertas.map((a, i) => <li key={i}>{a.bloqueante ? '⛔ ' : ''}{a.onde}: {a.detalhe}</li>)}</ul>
+              </Alert>
+            )}
+            {semBase.length > 0 && (
+              <Alert severity="warning" sx={{ mb: 2 }} data-testid="alertas-sem-base">
+                <strong>Afirmações sem base no cadastro ({semBase.length}):</strong> confira cada uma numa fonte ou remova do texto. Ao aprovar você confirma que revisou.
+                <ul style={{ margin: 0 }}>{semBase.map((a, i) => <li key={i}>{a.onde}: {a.detalhe}</li>)}</ul>
               </Alert>
             )}
             <Tabs value={aba} onChange={(_, v) => setAba(v)} sx={{ mb: 1 }}>
-              <Tab label="Português" /><Tab label="English" /><Tab label="Espécies e cômodo" /><Tab label={`Propostas (${d.propostas.length})`} /><Tab label="Prévia" /><Tab label="Histórico" />
+              <Tab label="Português" /><Tab label="English" /><Tab label={arvores ? 'Espécie' : 'Espécies e cômodo'} /><Tab label={arvores ? 'Propostas (não se aplica)' : `Propostas (${d.propostas.length})`} disabled={arvores} /><Tab label="Prévia" /><Tab label="Histórico" />
             </Tabs>
             {aba === 0 && bloco(pt, setPt)}
             {aba === 1 && (d.en ? (
@@ -225,11 +250,13 @@ function Editor({ id, onFechar, onMudou }) {
             {aba === 1 && d.en && <Button sx={{ mt: 1 }} disabled={desabilitado} onClick={() => { if (window.confirm('O texto em inglês atual (inclusive o que você editou) será substituído pela nova tradução. Continuar?')) rodar(() => api.post(`${BASE}/edicoes/${id}/traduzir`), 'Tradução refeita. Revise e aprove.'); }}>Refazer EN com IA (substitui o texto atual)</Button>}
             {aba === 2 && (
               <Stack spacing={2} sx={{ mt: 1 }}>
-                <SeletorEspecies valor={meta.especie_ids} onChange={(v) => setMeta({ ...meta, especie_ids: v })} nomesIniciais={d.especies} />
+                <SeletorEspecies arvores={arvores} valor={meta.especie_ids} onChange={(v) => setMeta({ ...meta, especie_ids: v })} nomesIniciais={d.especies} />
+                {!arvores && <>
                 <TextField select SelectProps={{ native: true }} size="small" label="Cômodo" value={meta.comodo_id} onChange={(e) => setMeta({ ...meta, comodo_id: e.target.value })}>
                   <option value="">—</option>{comodos.filter((c) => c.ativo || c.id === meta.comodo_id).map((c) => <option key={c.id} value={c.id}>{c.nome_pt}{c.ativo ? '' : ' (inativo)'}</option>)}
                 </TextField>
                 <TextField size="small" label="Trilha (opcional)" value={meta.trilha} onChange={(e) => setMeta({ ...meta, trilha: e.target.value })} inputProps={{ maxLength: 80 }} />
+                </>}
               </Stack>
             )}
             {aba === 3 && (
@@ -267,7 +294,7 @@ function Editor({ id, onFechar, onMudou }) {
             {estado === 'em_revisao' && (
               <>
                 <TextField size="small" type="datetime-local" label="Publicar em (opcional)" InputLabelProps={{ shrink: true }} value={agenda} onChange={(e) => setAgenda(e.target.value)} />
-                <Button color="success" variant="contained" disabled={ocupado || bloqueantes.length > 0} onClick={() => rodar(() => api.post(`${BASE}/edicoes/${id}/aprovar`, { agendada_para: paraIso(agenda) }), 'Aprovada.')}>Aprovar</Button>
+                <Button color="success" variant="contained" disabled={ocupado || bloqueantes.length > 0} onClick={() => { if (semBase.length > 0 && !window.confirm(`Há ${semBase.length} afirmação(ões) sem base no cadastro (família, conservação, medida ou ocorrência). Você conferiu cada uma numa fonte ou removeu do texto? Aprovar confirma isso.`)) return; rodar(() => api.post(`${BASE}/edicoes/${id}/aprovar`, { agendada_para: paraIso(agenda) }), 'Aprovada.'); }}>Aprovar</Button>
               </>
             )}
             {estado === 'aprovada' && (
@@ -286,15 +313,17 @@ function Editor({ id, onFechar, onMudou }) {
   );
 }
 
-function Fila() {
+function Fila({ guia = 'biofilico' }) {
   const [dados, setDados] = useState(null);
   const [filtro, setFiltro] = useState('');
   const [erro, setErro] = useState('');
   const [aberta, setAberta] = useState(null);
   const [gerando, setGerando] = useState(false);
+  const [especieEscolhida, setEspecieEscolhida] = useState(null);
+  const arvores = ehArvores(guia);
   const carregar = useCallback(async () => {
-    try { setDados((await api.get(`${BASE}/edicoes`, { params: filtro ? { estado: filtro } : {} })).data); setErro(''); } catch (e) { setErro(erroDe(e, 'Não foi possível carregar as edições.')); }
-  }, [filtro]);
+    try { setDados((await api.get(`${BASE}/edicoes`, { params: { ...(filtro ? { estado: filtro } : {}), ...paramGuia(guia) } })).data); setErro(''); } catch (e) { setErro(erroDe(e, 'Não foi possível carregar as edições.')); }
+  }, [filtro, guia]);
   useEffect(() => { carregar(); }, [carregar]);
   const acompanhar = async (id, continuar) => {
     setGerando(true); setErro('');
@@ -302,14 +331,18 @@ function Fila() {
   };
   const gerar = async () => {
     setGerando(true); setErro('');
-    try { const r = await api.post(`${BASE}/edicoes/gerar`); await acompanhar(r.data.tarefa.id, () => true); } catch (e) { setErro(erroDe(e, 'A geração falhou.')); setGerando(false); }
+    try {
+      // Biofílico: a chamada é a de sempre. Árvores: tipo de guia na URL e, se o curador escolheu, a espécie no corpo (senão o servidor sorteia).
+      const r = arvores ? await api.post(`${BASE}/edicoes/gerar`, especieEscolhida ? { especie_id: especieEscolhida } : {}, { params: { guia } }) : await api.post(`${BASE}/edicoes/gerar`);
+      await acompanhar(r.data.tarefa.id, () => true);
+    } catch (e) { setErro(erroDe(e, 'A geração falhou.')); setGerando(false); }
   };
   /** Ao abrir a tela, retoma a geração que ainda esteja rodando. */
   useEffect(() => {
     let vivo = true;
-    api.get(`${BASE}/tarefas/ativa`, { params: { tipo: 'gerar_edicao' } }).then((r) => { const t = r.data?.tarefa; if (t && vivo) acompanhar(t.id, () => vivo); }).catch(() => {});
+    api.get(`${BASE}/tarefas/ativa`, { params: { tipo: 'gerar_edicao', ...paramGuia(guia) } }).then((r) => { const t = r.data?.tarefa; if (t && vivo) acompanhar(t.id, () => vivo); }).catch(() => {});
     return () => { vivo = false; };
-  }, []);
+  }, [guia]);
   return (
     <Box>
       <Estoque estoque={dados?.estoque} />
@@ -319,14 +352,19 @@ function Fila() {
         <Chip label={`Todas${dados ? '' : ''}`} color={filtro === '' ? 'primary' : 'default'} onClick={() => setFiltro('')} />
         {ESTADOS.map((e) => <Chip key={e} label={`${ROTULO_ESTADO[e]} (${dados?.por_estado?.[e] ?? 0})`} color={filtro === e ? 'primary' : 'default'} onClick={() => setFiltro(e)} />)}
         <Box sx={{ flex: 1 }} />
-        <Button variant="contained" disabled={gerando} onClick={gerar}>{gerando ? 'Gerando… (até 1 minuto)' : 'Gerar edição agora'}</Button>
+        {arvores && (
+          <Box sx={{ minWidth: 300 }}>
+            <SeletorEspecies arvores valor={especieEscolhida ? [especieEscolhida] : []} nomesIniciais={[]} onChange={(v) => setEspecieEscolhida(v[0] ?? null)} />
+          </Box>
+        )}
+        <Button variant="contained" disabled={gerando} onClick={gerar}>{gerando ? 'Gerando… (até 1 minuto)' : arvores && !especieEscolhida ? 'Gerar edição (espécie sorteada)' : 'Gerar edição agora'}</Button>
       </Stack>
       {!dados && !erro && <CircularProgress size={24} />}
       {dados?.itens.length === 0 && !gerando && <Typography color="text.secondary">Nenhuma edição neste estado.</Typography>}
       {(dados?.itens.length > 0 || (dados && gerando)) && (
         <TableContainer component={Paper}>
           <Table size="small">
-            <TableHead><TableRow><TableCell>Nº</TableCell><TableCell>Título</TableCell><TableCell>Cômodo</TableCell><TableCell>Estado</TableCell><TableCell>Agendada</TableCell><TableCell>Publicada</TableCell><TableCell align="right">Ações</TableCell></TableRow></TableHead>
+            <TableHead><TableRow><TableCell>Nº</TableCell><TableCell>Título</TableCell><TableCell>{arvores ? 'Espécie' : 'Cômodo'}</TableCell><TableCell>Estado</TableCell><TableCell>Agendada</TableCell><TableCell>Publicada</TableCell><TableCell align="right">Ações</TableCell></TableRow></TableHead>
             <TableBody>
               {gerando && (
                 <TableRow data-testid="linha-gerando" sx={{ bgcolor: 'action.hover' }}>
@@ -337,7 +375,7 @@ function Fila() {
               )}
               {dados.itens.map((i) => (
               <TableRow key={i.id} hover>
-                <TableCell>{i.numero}</TableCell><TableCell>{i.titulo || '—'}</TableCell><TableCell>{i.comodo || '—'}</TableCell>
+                <TableCell>{i.numero}</TableCell><TableCell>{i.titulo || '—'}</TableCell><TableCell>{(arvores ? i.especie : i.comodo) || '—'}</TableCell>
                 <TableCell><Chip size="small" label={ROTULO_ESTADO[i.estado]} /></TableCell><TableCell>{quando(i.agendada_para)}</TableCell><TableCell>{quando(i.publicada_em)}</TableCell>
                 <TableCell align="right"><Button size="small" onClick={() => setAberta(i.id)}>Abrir</Button></TableCell>
               </TableRow>
@@ -378,10 +416,21 @@ function Comentarios() {
   );
 }
 
-function Funil() {
+/** Rótulo legível da origem do funil: loja, campanha, e-mail ou direta. Só o tipo; o identificador público da loja é abreviado. */
+export const rotuloOrigem = (o) => {
+  if (!o || o === 'direta') return 'Direta (sem origem)';
+  if (/^guia-[0-9a-f]{16}$/.test(o)) return `Loja ${o.slice(5, 11)}…`;
+  if (o === 'guia-email') return 'E-mail do guia';
+  if (/^camp-\d+$/.test(o)) return `Campanha ${o.slice(5)}`;
+  return o;
+};
+
+function Funil({ guia = 'biofilico' }) {
+  const arvores = ehArvores(guia);
   const [d, setD] = useState(null);
   const [erro, setErro] = useState('');
-  useEffect(() => { api.get(`${BASE}/funil`).then((r) => setD(r.data)).catch((e) => setErro(erroDe(e, 'Não foi possível carregar.'))); }, []);
+  // Biofílico: a chamada é a de sempre. Árvores: tipo de guia na consulta.
+  useEffect(() => { (arvores ? api.get(`${BASE}/funil`, { params: { guia } }) : api.get(`${BASE}/funil`)).then((r) => setD(r.data)).catch((e) => setErro(erroDe(e, 'Não foi possível carregar.'))); }, [guia, arvores]);
   return (
     <Box>
       {erro && <Alert severity="error" sx={{ mb: 2 }}>{erro}</Alert>}
@@ -391,10 +440,23 @@ function Funil() {
           <Typography variant="h6" sx={{ mb: 1 }}>Funil por edição</Typography>
           {d.edicoes.length === 0 ? <Typography color="text.secondary">Sem eventos ainda.</Typography> : (
             <TableContainer component={Paper}><Table size="small">
-              <TableHead><TableRow><TableCell>Edição</TableCell><TableCell>Visitas</TableCell><TableCell>Cliques na proposta</TableCell><TableCell>Cadastros</TableCell><TableCell>Compras</TableCell><TableCell>Compartilhamentos</TableCell></TableRow></TableHead>
+              <TableHead><TableRow><TableCell>Edição</TableCell><TableCell>Visitas</TableCell><TableCell>{arvores ? 'Cliques em produto' : 'Cliques na proposta'}</TableCell><TableCell>Cadastros</TableCell><TableCell>Compras</TableCell><TableCell>Compartilhamentos</TableCell></TableRow></TableHead>
               <TableBody>{d.edicoes.map((e) => <TableRow key={e.numero}><TableCell>{e.numero}</TableCell><TableCell>{e.visita}</TableCell><TableCell>{e.clique_proposta}</TableCell><TableCell>{e.cadastro}</TableCell><TableCell>{e.compra}</TableCell><TableCell>{e.compartilhamento}</TableCell></TableRow>)}</TableBody>
             </Table></TableContainer>
           )}
+          {arvores && (
+            <>
+              <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>Por edição e origem</Typography>
+              {(d.origens || []).length === 0 ? <Typography color="text.secondary">Sem eventos ainda.</Typography> : (
+                <TableContainer component={Paper}><Table size="small" aria-label="Funil por edição e origem">
+                  <TableHead><TableRow><TableCell>Edição</TableCell><TableCell>Origem</TableCell><TableCell>Visitas</TableCell><TableCell>Compartilhamentos</TableCell><TableCell>Cliques em produto</TableCell><TableCell>Cadastros</TableCell><TableCell>Compras</TableCell></TableRow></TableHead>
+                  <TableBody>{d.origens.map((o) => <TableRow key={`${o.edicao}-${o.origem}`}><TableCell>{o.edicao}</TableCell><TableCell title={o.origem}>{rotuloOrigem(o.origem)}</TableCell><TableCell>{o.visita}</TableCell><TableCell>{o.compartilhamento}</TableCell><TableCell>{o.clique_proposta}</TableCell><TableCell>{o.cadastro}</TableCell><TableCell>{o.compra}</TableCell></TableRow>)}</TableBody>
+                </Table></TableContainer>
+              )}
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>Só números por edição e origem, sem dado pessoal. Cadastros e compras só entram para quem deu consentimento de rastreio.</Typography>
+            </>
+          )}
+          {!arvores && <>
           <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>Demanda do "Avise-me" por proposta</Typography>
           {d.avise_me.length === 0 ? <Typography color="text.secondary">Nenhum pedido ainda.</Typography> : (
             <TableContainer component={Paper}><Table size="small">
@@ -402,6 +464,7 @@ function Funil() {
               <TableBody>{d.avise_me.map((a) => <TableRow key={a.proposta_id}><TableCell>{a.edicao}</TableCell><TableCell>{a.tipo_peca}</TableCell><TableCell>{a.pedidos}</TableCell></TableRow>)}</TableBody>
             </Table></TableContainer>
           )}
+          </>}
         </>
       )}
     </Box>
@@ -439,17 +502,27 @@ function Comodos() {
 }
 
 export function GuiaBiofilico() {
+  const [guia, setGuia] = useState('biofilico');
   const [aba, setAba] = useState(0);
+  const arvores = ehArvores(guia);
+  // Comentários e cômodos são do guia biofílico; o guia de árvores tem a fila de edições e o funil por edição e origem.
+  const trocar = (g) => { setGuia(g); setAba(0); };
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h4" sx={{ mb: 2 }}>Guia de design biofílico</Typography>
-      <Tabs value={aba} onChange={(_, v) => setAba(v)} sx={{ mb: 2 }}>
-        <Tab label="Edições" /><Tab label="Comentários denunciados" /><Tab label="Funil e demanda" /><Tab label="Cômodos" />
+      <Typography variant="h4" sx={{ mb: 2 }}>{arvores ? 'Guia de árvores da Amazônia' : 'Guia de design biofílico'}</Typography>
+      <Tabs value={guia} onChange={(_, v) => trocar(v)} sx={{ mb: 1 }} aria-label="Guia">
+        {Object.entries(GUIAS).map(([k, r]) => <Tab key={k} value={k} label={r} />)}
       </Tabs>
-      {aba === 0 && <Fila />}
-      {aba === 1 && <Comentarios />}
-      {aba === 2 && <Funil />}
-      {aba === 3 && <Comodos />}
+      <Tabs value={aba} onChange={(_, v) => setAba(v)} sx={{ mb: 2 }}>
+        <Tab label="Edições" />
+        {!arvores && <Tab label="Comentários denunciados" />}
+        <Tab label={arvores ? 'Funil' : 'Funil e demanda'} />
+        {!arvores && <Tab label="Cômodos" />}
+      </Tabs>
+      {aba === 0 && <Fila key={guia} guia={guia} />}
+      {!arvores && aba === 1 && <Comentarios />}
+      {((!arvores && aba === 2) || (arvores && aba === 1)) && <Funil key={guia} guia={guia} />}
+      {!arvores && aba === 3 && <Comodos />}
     </Box>
   );
 }

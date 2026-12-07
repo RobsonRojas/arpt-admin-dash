@@ -4,6 +4,7 @@ import { api } from '../../services/api';
 import { BASE, SITUACAO_ESPECIE, mensagemErro } from '../../utils/wood';
 import { ReasonDialog } from './ReasonDialog';
 import { EspeciePicker } from './EspeciePicker';
+import { DesmarcarAmazoniaDialog, LoteAmazoniaDialog, MarcarAmazoniaDialog } from './AmazoniaDialogs';
 
 const VAZIA = { nome_cientifico: '', nome_principal_pt: '', nome_principal_en: '', nomes_populares: [''], descricao_pt: '', descricao_en: '', foto_url: '', foto_autor: '', foto_licenca: '', foto_fonte_url: '', foto_conferida: false, situacao: 'PERMITIDA', nota_exportacao: '', motivo_bloqueio: '', ativo: true };
 export const AVISO_BLOQUEIO = 'Bloquear esta espécie tira de venda, agora, os produtos aprovados que a usam, e o produtor é avisado. Confirme só se for isso mesmo.';
@@ -134,9 +135,14 @@ export function WoodSpecies() {
     const [porPagina, setPorPagina] = useState(50);
     const [busca, setBusca] = useState('');
     const [termo, setTermo] = useState('');
+    // Marca "da Amazônia" (add-amazon-trees-guide): filtro, marcar/desmarcar com fonte e lote por lista.
+    const [filtroAmazonia, setFiltroAmazonia] = useState('');
+    const [marcando, setMarcando] = useState(null);
+    const [desmarcando, setDesmarcando] = useState(null);
+    const [lote, setLote] = useState(false);
     useEffect(() => { const t = setTimeout(() => { setTermo(busca.trim()); setPagina(0); }, 350); return () => clearTimeout(t); }, [busca]);
-    const carregar = useCallback(() => api.get(`${BASE}/species`, { params: { q: termo || undefined, pagina: pagina + 1, por_pagina: porPagina } })
-        .then((r) => { setLista(r.data); setErro(null); }).catch((e) => setErro(mensagemErro(e, 'Não foi possível carregar as espécies.'))), [termo, pagina, porPagina]);
+    const carregar = useCallback(() => api.get(`${BASE}/species`, { params: { q: termo || undefined, pagina: pagina + 1, por_pagina: porPagina, ...(filtroAmazonia ? { amazonia: filtroAmazonia } : {}) } })
+        .then((r) => { setLista(r.data); setErro(null); }).catch((e) => setErro(mensagemErro(e, 'Não foi possível carregar as espécies.'))), [termo, pagina, porPagina, filtroAmazonia]);
     useEffect(() => { carregar(); }, [carregar]);
     const especies = lista?.especies ?? [];
     return (
@@ -149,14 +155,23 @@ export function WoodSpecies() {
             <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
                 <Button variant="contained" onClick={() => setEditando({})}>Nova espécie</Button>
                 <TextField size="small" label="Buscar espécie" placeholder="nome popular ou científico" value={busca} onChange={(e) => setBusca(e.target.value)} sx={{ minWidth: 280 }} />
-                {lista && <Typography variant="body2" color="text.secondary">{lista.total ?? especies.length} espécie(s){lista.ativas !== undefined ? ` · ${lista.ativas} ativa(s) no total` : ''}</Typography>}
+                <FormControl size="small" sx={{ minWidth: 170 }}>
+                    <InputLabel id="filtro-amazonia">Amazônia</InputLabel>
+                    <Select labelId="filtro-amazonia" label="Amazônia" value={filtroAmazonia} onChange={(e) => { setFiltroAmazonia(e.target.value); setPagina(0); }}>
+                        <MenuItem value="">Todas</MenuItem>
+                        <MenuItem value="true">Da Amazônia</MenuItem>
+                        <MenuItem value="false">Não marcadas</MenuItem>
+                    </Select>
+                </FormControl>
+                <Button variant="outlined" onClick={() => setLote(true)}>Marcar da Amazônia em lote</Button>
+                {lista && <Typography variant="body2" color="text.secondary">{lista.total ?? especies.length} espécie(s){lista.ativas !== undefined ? ` · ${lista.ativas} ativa(s) no total` : ''}{lista.amazonia !== undefined ? ` · ${lista.amazonia} da Amazônia` : ''}</Typography>}
             </Stack>
             {erro && <Alert severity="error" sx={{ mb: 2 }}>{erro}</Alert>}
             {!lista && !erro && <CircularProgress size={22} />}
             {lista && (
                 <>
                 <Table size="small">
-                    <TableHead><TableRow><TableCell>Nome</TableCell><TableCell>Científico</TableCell><TableCell>Nomes populares</TableCell><TableCell>Situação</TableCell><TableCell>Foto</TableCell><TableCell /></TableRow></TableHead>
+                    <TableHead><TableRow><TableCell>Nome</TableCell><TableCell>Científico</TableCell><TableCell>Nomes populares</TableCell><TableCell>Situação</TableCell><TableCell>Amazônia</TableCell><TableCell>Foto</TableCell><TableCell /></TableRow></TableHead>
                     <TableBody>
                         {especies.map((e) => (
                             <TableRow key={e.id}>
@@ -164,13 +179,23 @@ export function WoodSpecies() {
                                 <TableCell><i>{e.nome_cientifico}</i></TableCell>
                                 <TableCell>{(e.nomes_populares ?? []).join(', ')}</TableCell>
                                 <TableCell><Chip size="small" color={e.situacao === 'BLOQUEADA' ? 'error' : e.situacao === 'EXIGE_CITES' ? 'warning' : 'default'} label={SITUACAO_ESPECIE[e.situacao]} /></TableCell>
+                                <TableCell data-testid={`amazonia-${e.id}`}>
+                                    {e.ocorre_amazonia
+                                        ? <Box><Chip size="small" color="success" label="da Amazônia" /><Typography variant="caption" display="block" color="text.secondary" title={e.amazonia_fonte}>{e.amazonia_fonte}</Typography></Box>
+                                        : <Chip size="small" label="não marcada" />}
+                                </TableCell>
                                 <TableCell data-testid={`foto-${e.id}`}>
                                     {!e.foto_url ? <Chip size="small" label="sem foto" /> : e.foto_conferida ? <Chip size="small" color="success" label="conferida" /> : <Chip size="small" color="warning" label="a conferir" />}
                                 </TableCell>
-                                <TableCell><Button size="small" onClick={() => setEditando(e)}>Editar</Button></TableCell>
+                                <TableCell>
+                                    <Button size="small" onClick={() => setEditando(e)}>Editar</Button>
+                                    {e.ocorre_amazonia
+                                        ? <><Button size="small" aria-label={`Alterar fonte de ${e.nome_principal_pt}`} onClick={() => setMarcando(e)}>Fonte</Button><Button size="small" color="error" aria-label={`Desmarcar ${e.nome_principal_pt} da Amazônia`} onClick={() => setDesmarcando(e)}>Desmarcar</Button></>
+                                        : <Button size="small" aria-label={`Marcar ${e.nome_principal_pt} como da Amazônia`} onClick={() => setMarcando(e)}>Marcar Amazônia</Button>}
+                                </TableCell>
                             </TableRow>
                         ))}
-                        {especies.length === 0 && <TableRow><TableCell colSpan={6}><Typography color="text.secondary">{termo ? 'Nenhuma espécie encontrada para essa busca.' : 'Nenhuma espécie cadastrada.'}</Typography></TableCell></TableRow>}
+                        {especies.length === 0 && <TableRow><TableCell colSpan={7}><Typography color="text.secondary">{termo ? 'Nenhuma espécie encontrada para essa busca.' : 'Nenhuma espécie cadastrada.'}</Typography></TableCell></TableRow>}
                     </TableBody>
                 </Table>
                 <TablePagination component="div" count={lista.total ?? especies.length} page={pagina} rowsPerPage={porPagina} rowsPerPageOptions={[25, 50, 100]}
@@ -178,6 +203,9 @@ export function WoodSpecies() {
                 </>
             )}
             {editando && <SpeciesForm inicial={editando.id ? editando : undefined} onClose={() => setEditando(null)} onSaved={() => { setEditando(null); carregar(); }} />}
+            {marcando && <MarcarAmazoniaDialog especie={marcando} onClose={() => setMarcando(null)} onDone={() => { setMarcando(null); carregar(); }} />}
+            {desmarcando && <DesmarcarAmazoniaDialog especie={desmarcando} onClose={() => setDesmarcando(null)} onDone={() => { setDesmarcando(null); carregar(); }} />}
+            {lote && <LoteAmazoniaDialog onClose={() => setLote(false)} onDone={() => { setLote(false); carregar(); }} />}
             <Pedidos />
         </Box>
     );
