@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert, Box, Button, Card, CardActions, CardContent, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel,
   MenuItem, Paper, Radio, RadioGroup, Select, Typography,
@@ -6,6 +6,7 @@ import {
 import { api } from '../../../services/api';
 import { useLang } from '../LangContext';
 import { BASE, usePanel } from '../PanelContext';
+import BlockList from './BlockList';
 import { applyBody, combination, filterTemplates, inLang, paletteReadable, SAMPLE_PRODUCTS, storeLanguages } from '../templates';
 
 const TEMPLATES_URL = '/api/v1/dropshipping/storefront/templates';
@@ -55,10 +56,66 @@ export function TemplatePreview({ config, lang }) {
   );
 }
 
+/** Edição do conteúdo da página inicial para lojas sem template associado. Grava no rascunho; o publicado não muda. */
+function ConteudoDaLoja() {
+  const { t, err } = useLang();
+  const { store, config, reload, notify } = usePanel();
+  const [blocos, setBlocos] = useState([]);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { setBlocos(JSON.parse(JSON.stringify(config?.rascunho?.blocos ?? []))); }, [config]);
+  const salvar = async () => {
+    setBusy(true);
+    try { await api.put(`${BASE(store.id)}/storefront/draft`, { blocos }); notify('success', t('saved_draft')); await reload(); }
+    catch (e) { notify('error', err(e)); } finally { setBusy(false); }
+  };
+  return (
+    <Box sx={{ display: 'grid', gap: 2 }} data-testid="store-content">
+      <Box>
+        <Typography variant="h6">{t('content_title')}</Typography>
+        <Typography variant="body2" color="text.secondary">{t('content_intro')}</Typography>
+      </Box>
+      <BlockList blocos={blocos} setBlocos={setBlocos} editable>
+        <Button variant="contained" onClick={salvar} disabled={busy} data-testid="save-content">{t('save')}</Button>
+      </BlockList>
+    </Box>
+  );
+}
+
+/** Template associado à loja, em destaque no topo. Sem as peças no catálogo (template removido), mostra o que foi registrado. */
+function TemplateAtual({ associado, catalogo, lang, somenteLeitura, onPreview, onTrocar }) {
+  const { t } = useLang();
+  const tpl = associado.template ? catalogo.templates.find((x) => x.id === associado.template) : null;
+  const nomeDe = (lista, id) => inLang(lista?.find((x) => x.id === id)?.nome, lang) || id;
+  const cores = catalogo.paletas.find((p) => p.id === associado.paleta)?.cores;
+  const nome = tpl ? inLang(tpl.nome, lang) : (associado.template || t('current_combo'));
+  const quando = associado.aplicado_em ? new Date(associado.aplicado_em).toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR') : '';
+  return (
+    <Card variant="outlined" sx={{ borderColor: 'primary.main', borderWidth: 2 }} data-testid="current-template">
+      <CardContent sx={{ pb: 1 }}>
+        <Chip size="small" color="primary" label={t('current_template')} sx={{ mb: 1 }} />
+        <Typography variant="h6" data-testid="current-template-name">{nome}</Typography>
+        {tpl && <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>{inLang(tpl.descricao, lang)}</Typography>}
+        <Swatches cores={cores} />
+        <Typography variant="caption" color="text.secondary" display="block">
+          {nomeDe(catalogo.layouts, associado.layout)} · {nomeDe(catalogo.paletas, associado.paleta)} · {nomeDe(catalogo.estilos, associado.estilo)}
+        </Typography>
+        <Typography variant="caption" color="text.secondary" display="block">
+          {t(`scope_${associado.escopo}`)}{quando ? ` · ${t('applied_on', { date: quando })}` : ''}
+        </Typography>
+      </CardContent>
+      <CardActions>
+        <Button size="small" onClick={onPreview} data-testid="current-preview">{t('gallery_preview')}</Button>
+        {!somenteLeitura && <Button size="small" onClick={onTrocar} data-testid="current-change">{t('change_template')}</Button>}
+      </CardActions>
+    </Card>
+  );
+}
+
 /** Galeria de templates: filtro, pré-visualização, aplicar com escopo e idiomas, desfazer e trocar paleta ou estilo. */
-export default function TemplateGallery() {
+export default function TemplateGallery({ readOnly = false }) {
   const { t, err, lang } = useLang();
   const { store, config, reload, notify } = usePanel();
+  const grade = useRef(null);
   const [catalogo, setCatalogo] = useState(null);
   const [categoria, setCategoria] = useState(''); const [estilo, setEstilo] = useState('');
   const [livre, setLivre] = useState(false);
@@ -74,7 +131,8 @@ export default function TemplateGallery() {
   useEffect(() => { api.get(TEMPLATES_URL).then((r) => setCatalogo(r.data)).catch(() => setCatalogo({ templates: [], categorias: [], layouts: [], paletas: [], estilos: [] })); }, []);
   useEffect(() => { setIdiomas(storeLanguages(config?.rascunho)); }, [config?.rascunho?.idiomas]);
 
-  const lista = useMemo(() => filterTemplates(catalogo?.templates, { categoria, estilo }), [catalogo, categoria, estilo]);
+  const associado = config?.template_associado ?? null;
+  const lista = useMemo(() => filterTemplates(catalogo?.templates, { categoria, estilo }).filter((x) => !associado?.template || x.id !== associado.template), [catalogo, categoria, estilo, associado?.template]);
   const comb = combination(livre ? { layout: escolha.layout, paleta: escolha.paleta, estilo: escolha.estilo } : { template: escolha.template });
   const body = applyBody(comb, escopo, idiomas);
   const paletas = catalogo?.paletas ?? [];
@@ -108,9 +166,27 @@ export default function TemplateGallery() {
   const nomeDe = (lista2, id) => inLang(lista2?.find((x) => x.id === id)?.nome, lang);
 
   if (!catalogo) return null;
+  const atual = associado && (
+    <TemplateAtual associado={associado} catalogo={catalogo} lang={lang} somenteLeitura={readOnly}
+      onPreview={() => verPrevia(associado.template ? { template: associado.template } : { layout: associado.layout, paleta: associado.paleta, estilo: associado.estilo })}
+      onTrocar={() => grade.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })} />
+  );
+  if (readOnly) {
+    return atual ? (
+      <Paper sx={{ p: 2, display: 'grid', gap: 2 }} data-testid="template-gallery">
+        {atual}
+        <Dialog open={!!preview} onClose={() => setPreview(null)} maxWidth="md" fullWidth>
+          <DialogTitle>{t('gallery_preview')}</DialogTitle>
+          <DialogContent><TemplatePreview config={preview} lang={lang} /></DialogContent>
+          <DialogActions><Button onClick={() => setPreview(null)}>{t('close')}</Button></DialogActions>
+        </Dialog>
+      </Paper>
+    ) : null;
+  }
   return (
     <Paper sx={{ p: 2, display: 'grid', gap: 2 }} data-testid="template-gallery">
-      <Box>
+      {atual || <ConteudoDaLoja />}
+      <Box ref={grade}>
         <Typography variant="h6">{t('gallery')}</Typography>
         <Typography variant="body2" color="text.secondary">{t('gallery_intro')}</Typography>
       </Box>

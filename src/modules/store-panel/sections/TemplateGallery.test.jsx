@@ -34,8 +34,8 @@ const COMPOSTO = {
 const reload = vi.fn(async () => undefined);
 const notify = vi.fn();
 
-const abrir = (rascunho = { idiomas: ['pt'] }) => render(
-    <PanelProvider value={{ store: { id: 9 }, config: { rascunho }, reload, notify }}><TemplateGallery /></PanelProvider>,
+const abrir = (rascunho = { idiomas: ['pt'] }, extra = {}, props = {}) => render(
+    <PanelProvider value={{ store: { id: 9 }, config: { rascunho, ...extra }, reload, notify }}><TemplateGallery {...props} /></PanelProvider>,
 );
 
 beforeEach(() => {
@@ -128,5 +128,55 @@ describe('pré-visualização', () => {
     it('não tem imagem nem link externo', () => {
         const { container } = render(<TemplatePreview config={COMPOSTO} lang="pt" />);
         expect(container.querySelectorAll('img, a, script, iframe')).toHaveLength(0);
+    });
+});
+
+describe('template associado em destaque (template-escolhido-em-destaque-no-painel)', () => {
+    const ASSOC = { template: 'galeria', layout: 'classico', paleta: 'floresta', estilo: 'classico', escopo: 'tudo', aplicado_em: '2026-12-08T12:00:00.000Z' };
+
+    it('com template: aparece no topo em destaque e sai da grade; a edição de conteúdo não aparece', async () => {
+        abrir({ idiomas: ['pt'] }, { template_associado: ASSOC });
+        expect(await screen.findByTestId('current-template-name')).toHaveTextContent('Galeria');
+        expect(screen.getByTestId('current-template')).toHaveTextContent('Template atual');
+        expect(screen.queryByTestId('tpl-galeria')).not.toBeInTheDocument();
+        expect(screen.getByTestId('tpl-mimos')).toBeInTheDocument();
+        expect(screen.queryByTestId('store-content')).not.toBeInTheDocument();
+        const galeria = screen.getByTestId('template-gallery');
+        expect(galeria.firstChild).toBe(screen.getByTestId('current-template'));
+    });
+
+    it('sem template: mostra a edição do conteúdo no topo e a galeria abaixo; salva só no rascunho', async () => {
+        abrir({ idiomas: ['pt'], blocos: [{ id: 'sobre', tipo: 'texto', html: 'Olá' }] });
+        expect(await screen.findByTestId('store-content')).toBeInTheDocument();
+        expect(screen.queryByTestId('current-template')).not.toBeInTheDocument();
+        expect(screen.getByTestId('tpl-galeria')).toBeInTheDocument();
+        await userEvent.click(screen.getByTestId('save-content'));
+        await waitFor(() => expect(api.put).toHaveBeenCalledWith('/api/v1/dropshipping/stores/9/storefront/draft', { blocos: [{ id: 'sobre', tipo: 'texto', html: 'Olá' }] }));
+        expect(api.post).not.toHaveBeenCalled();
+    });
+
+    it('template removido do catálogo: mostra o identificador registrado', async () => {
+        abrir({ idiomas: ['pt'] }, { template_associado: { ...ASSOC, template: 'antigo' } });
+        expect(await screen.findByTestId('current-template-name')).toHaveTextContent('antigo');
+    });
+
+    it('combinação livre: mostra as peças, sem id de template', async () => {
+        abrir({ idiomas: ['pt'] }, { template_associado: { layout: 'classico', paleta: 'floresta', estilo: 'moderno', escopo: 'tema', aplicado_em: ASSOC.aplicado_em } });
+        expect(await screen.findByTestId('current-template-name')).toHaveTextContent('Combinação de peças');
+        expect(screen.getByTestId('current-template')).toHaveTextContent('Floresta');
+    });
+
+    it('somente leitura: destaque sem trocar, sem galeria e sem edição', async () => {
+        abrir({ idiomas: ['pt'] }, { template_associado: ASSOC }, { readOnly: true });
+        expect(await screen.findByTestId('current-template-name')).toHaveTextContent('Galeria');
+        expect(screen.queryByTestId('current-change')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('tpl-mimos')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('apply-template')).not.toBeInTheDocument();
+    });
+
+    it('pré-visualizar o template atual usa o id do template', async () => {
+        abrir({ idiomas: ['pt'] }, { template_associado: ASSOC });
+        await userEvent.click(await screen.findByTestId('current-preview'));
+        await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('/compose'), { params: expect.objectContaining({ template: 'galeria' }) }));
     });
 });

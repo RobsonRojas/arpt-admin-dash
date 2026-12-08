@@ -49,7 +49,7 @@ export default function Appearance() {
     <Box sx={{ display: 'grid', gap: 2 }}>
       {editable && <AiAssistant />}
       {editable && <AiAdvisor />}
-      {editable && <TemplateGallery />}
+      <TemplateGallery readOnly={!editable} />
       <Paper sx={{ p: 2, display: 'grid', gap: 2 }}>
         <Typography variant="h6">{t('menu_appearance')}</Typography>
         {text('logo_url', t('logo_url'))}{text('favicon_url', t('favicon_url'))}{text('banner_url', t('banner_url'))}

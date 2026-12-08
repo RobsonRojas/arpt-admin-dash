@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, IconButton, MenuItem, Paper, Select, TextField, Typography } from '@mui/material';
-import { ArrowDownward, ArrowUpward, Delete } from '@mui/icons-material';
+import { Box, Button, MenuItem, Paper, Select, TextField, Typography } from '@mui/material';
 import { api } from '../../../services/api';
 import { useLang } from '../LangContext';
 import { BASE, usePanel } from '../PanelContext';
-import { addBlock, addPage, BLOCK_FIELDS, EDITABLE_TYPES, moveBlock, removeBlock, removePage, setBlockField, validatePageSlug } from '../blocks';
+import { addPage, removePage, validatePageSlug } from '../blocks';
+import BlockList from './BlockList';
 import { fieldErrors } from '../errors';
 
 const HOME = '__home__';
@@ -15,7 +15,7 @@ export default function Pages() {
   const { store, config, access, reload, notify } = usePanel();
   const [home, setHome] = useState([]); const [paginas, setPaginas] = useState({});
   const [current, setCurrent] = useState(HOME); const [newSlug, setNewSlug] = useState(''); const [newTitle, setNewTitle] = useState('');
-  const [busy, setBusy] = useState(false); const [serverErrors, setServerErrors] = useState({}); const [newType, setNewType] = useState('texto');
+  const [busy, setBusy] = useState(false); const [serverErrors, setServerErrors] = useState({});
   const editable = access === 'edit';
   useEffect(() => {
     setHome(JSON.parse(JSON.stringify(config?.rascunho?.blocos ?? []))); setPaginas(JSON.parse(JSON.stringify(config?.rascunho?.paginas ?? {})));
@@ -48,35 +48,9 @@ export default function Pages() {
         </>}
       </Paper>
 
-      {blocos.map((b, i) => (
-        <Paper key={b.id} sx={{ p: 2, display: 'grid', gap: 1 }} data-testid={`block-${b.id}`}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography variant="subtitle2" sx={{ flex: 1 }}>{t(`block_${b.tipo}`)}</Typography>
-            {editable && <>
-              <IconButton size="small" disabled={i === 0} onClick={() => setBlocos(moveBlock(blocos, b.id, -1))} aria-label={t('move_up')} data-testid={`up-${b.id}`}><ArrowUpward fontSize="small" /></IconButton>
-              <IconButton size="small" disabled={i === blocos.length - 1} onClick={() => setBlocos(moveBlock(blocos, b.id, 1))} aria-label={t('move_down')} data-testid={`down-${b.id}`}><ArrowDownward fontSize="small" /></IconButton>
-              <IconButton size="small" onClick={() => setBlocos(removeBlock(blocos, b.id))} aria-label={t('remove')} data-testid={`remove-${b.id}`}><Delete fontSize="small" /></IconButton>
-            </>}
-          </Box>
-          {EDITABLE_TYPES.includes(b.tipo)
-            ? BLOCK_FIELDS[b.tipo].map(([key, kind]) => (
-              <TextField key={key} size="small" fullWidth label={t(`field_${key}`)} value={b[key] ?? ''} disabled={!editable} type={kind === 'number' ? 'number' : 'text'}
-                multiline={kind === 'long'} minRows={kind === 'long' ? 3 : undefined} onChange={(e) => setBlocos(setBlockField(blocos, b.id, key, e.target.value, kind))} inputProps={{ 'data-testid': `${b.id}-${key}` }} />
-            ))
-            : <Typography variant="body2" color="text.secondary">{t('advanced_block')}</Typography>}
-        </Paper>
-      ))}
-      {!blocos.length && <Typography color="text.secondary" data-testid="no-blocks">{t('no_blocks')}</Typography>}
-      {editable && (
-        <Paper sx={{ p: 2, display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-          <Select size="small" value={newType} onChange={(e) => setNewType(e.target.value)} data-testid="new-block-type">
-            {EDITABLE_TYPES.map((x) => <MenuItem key={x} value={x}>{t(`block_${x}`)}</MenuItem>)}
-          </Select>
-          <Button onClick={() => setBlocos(addBlock(blocos, newType))} data-testid="add-block">{t('add_block')}</Button>
-          <Box sx={{ flex: 1 }} />
-          <Button variant="contained" onClick={save} disabled={busy} data-testid="save-pages">{t('save')}</Button>
-        </Paper>
-      )}
+      <BlockList blocos={blocos} setBlocos={setBlocos} editable={editable}>
+        <Button variant="contained" onClick={save} disabled={busy} data-testid="save-pages">{t('save')}</Button>
+      </BlockList>
       {Object.keys(serverErrors).length > 0 && <Typography color="error" variant="body2">{Object.values(serverErrors).join(' · ')}</Typography>}
       {!editable && <Typography variant="body2" color="text.secondary">{t('read_only')}</Typography>}
     </Box>
