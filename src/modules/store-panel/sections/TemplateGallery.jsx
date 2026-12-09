@@ -7,10 +7,14 @@ import { api } from '../../../services/api';
 import { useLang } from '../LangContext';
 import { BASE, usePanel } from '../PanelContext';
 import BlockList from './BlockList';
+import TemplateTexts from './TemplateTexts';
+import { parseSimpleHtml } from '../textos';
 import { applyBody, combination, filterTemplates, inLang, paletteReadable, SAMPLE_PRODUCTS, storeLanguages } from '../templates';
 
 const TEMPLATES_URL = '/api/v1/dropshipping/storefront/templates';
 const SCOPES = ['tudo', 'tema', 'blocos'];
+/** Título e parágrafo de um bloco de texto, separados; HTML mais rico vira só o texto corrido. */
+const textoDoBloco = (html) => parseSimpleHtml(html) ?? { titulo: '', corpo: String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() };
 
 /** Faixa de cores de uma paleta (só para ver; o contraste é garantido pelo servidor). */
 const Swatches = ({ cores }) => (
@@ -45,7 +49,15 @@ export function TemplatePreview({ config, lang }) {
             </Box>
           </Box>
         );
-        if (b.tipo === 'texto') return <Box key={b.id} sx={{ mb: 2 }}>{exemplo}<Typography variant="body2" component="div">{String(b.html ?? '').replace(/<[^>]*>/g, ' ').trim()}</Typography></Box>;
+        if (b.tipo === 'texto') {
+          const partes = textoDoBloco(b.html);
+          return (
+            <Box key={b.id} sx={{ mb: 2 }} data-testid={`preview-text-${b.id}`}>
+              {partes.titulo && <Typography component="h3" sx={{ fontWeight: 700, fontSize: '1.05rem', m: 0 }}>{partes.titulo}</Typography>}{exemplo}
+              {partes.corpo && <Typography variant="body2" component="p" sx={{ m: 0 }}>{partes.corpo}</Typography>}
+            </Box>
+          );
+        }
         if (b.tipo === 'faq') return <Box key={b.id} sx={{ mb: 2 }}>{exemplo}{(b.itens ?? []).map((i, k) => <Typography key={k} variant="body2"><strong>{i.pergunta}</strong></Typography>)}</Box>;
         if (b.tipo === 'depoimentos') return <Box key={b.id} sx={{ mb: 2 }}>{exemplo}{(b.itens ?? []).map((i, k) => <Typography key={k} variant="body2">“{i.texto}” — {i.nome}</Typography>)}</Box>;
         if (b.tipo === 'newsletter') return <Box key={b.id} sx={{ mb: 2, p: 1, border: `1px solid ${c.secundaria}`, borderRadius: 1 }}><strong>{b.titulo}</strong>{exemplo}{b.texto && <p style={{ margin: 0 }}>{b.texto}</p>}</Box>;
@@ -175,6 +187,7 @@ export default function TemplateGallery({ readOnly = false }) {
     return atual ? (
       <Paper sx={{ p: 2, display: 'grid', gap: 2 }} data-testid="template-gallery">
         {atual}
+        <TemplateTexts readOnly />
         <Dialog open={!!preview} onClose={() => setPreview(null)} maxWidth="md" fullWidth>
           <DialogTitle>{t('gallery_preview')}</DialogTitle>
           <DialogContent><TemplatePreview config={preview} lang={lang} /></DialogContent>
@@ -186,6 +199,7 @@ export default function TemplateGallery({ readOnly = false }) {
   return (
     <Paper sx={{ p: 2, display: 'grid', gap: 2 }} data-testid="template-gallery">
       {atual || <ConteudoDaLoja />}
+      <TemplateTexts />
       <Box ref={grade}>
         <Typography variant="h6">{t('gallery')}</Typography>
         <Typography variant="body2" color="text.secondary">{t('gallery_intro')}</Typography>

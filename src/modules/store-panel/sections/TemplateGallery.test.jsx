@@ -180,3 +180,13 @@ describe('template associado em destaque (template-escolhido-em-destaque-no-pain
         await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('/compose'), { params: expect.objectContaining({ template: 'galeria' }) }));
     });
 });
+
+describe('pré-visualização: título e parágrafo separados (personalizar-textos-do-template-da-loja)', () => {
+    it('bloco de texto mostra o título e o parágrafo em elementos distintos', async () => {
+        render(<TemplatePreview lang="pt" config={{ tema: { cores: CATALOGO.paletas[0].cores }, blocos: [{ id: 'origem', tipo: 'texto', html: '<h2>De onde vem</h2><p>Descreva aqui a origem.</p>', exemplo: true }] }} />);
+        const bloco = screen.getByTestId('preview-text-origem');
+        expect(within(bloco).getByRole('heading', { name: 'De onde vem' })).toBeInTheDocument();
+        expect(bloco.querySelector('p')).toHaveTextContent('Descreva aqui a origem.');
+        expect(bloco).not.toHaveTextContent('De onde vemDescreva');
+    });
+});
