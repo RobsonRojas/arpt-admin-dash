@@ -144,3 +144,139 @@ describe('GuiaBiofilico', () => {
     expect(screen.getByText('Banco baixo')).toBeTruthy();
   });
 });
+
+describe('fotos das espécies na edição (3.3)', () => {
+  const edicao = (especies) => ({ data: {
+    edicao: { id: 7, numero: 4, estado: 'em_revisao', guia: 'biofilico', trilha: null, comodo_id: null }, pt: { titulo: 'Luz', corpo: 'x', dicas: [], checklist: [] }, en: null,
+    especies, propostas: [], alertas: [], especies_impedidas: [],
+  } });
+  const FOTO = { url: 'https://inat.test/a.jpg', autor: 'Ana', licenca: 'CC BY 4.0', fonte_url: 'https://www.gbif.org/occurrence/1', qualidade: 'campo', conferida: false, aparece_no_guia: true };
+  const abrir = async (especies) => {
+    api.get.mockImplementation((url) => {
+      if (url === '/admin/guia/edicoes/7') return Promise.resolve(edicao(especies));
+      if (url === '/admin/guia/comodos') return Promise.resolve({ data: [] });
+      if (url.includes('wood/species')) return Promise.resolve({ data: { especies: [] } });
+      return Promise.resolve(lista());
+    });
+    render(<GuiaBiofilico />);
+    await screen.findByText('Luz na sala');
+    await userEvent.click(screen.getByText('Abrir'));
+    await userEvent.click(await screen.findByRole('tab', { name: /Espécies e cômodo/ }));
+  };
+
+  it('mostra a foto com crédito, classe e se aparece na página', async () => {
+    await abrir([{ id: 1, nome_principal_pt: 'Jatobá', nome_cientifico: 'Hymenaea courbaril', situacao: 'PERMITIDA', ativo: true, foto: FOTO }, { id: 2, nome_principal_pt: 'Ipê', nome_cientifico: 'Handroanthus sp', situacao: 'PERMITIDA', ativo: true, foto: { ...FOTO, qualidade: 'exsicata', aparece_no_guia: false } }]);
+    expect(await screen.findByText(/Foto: Ana · CC BY 4\.0 · foto de campo/)).toBeTruthy();
+    expect(screen.getByText('Aparece na página')).toBeTruthy();
+    expect(screen.getByText('Não aparece na página')).toBeTruthy();
+    expect(screen.getAllByText('origem')[0].getAttribute('href')).toBe('https://www.gbif.org/occurrence/1');
+  });
+
+  it('"Recusar foto" pede confirmação, chama a rota e recarrega a edição', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    api.post.mockResolvedValue({ status: 204 });
+    await abrir([{ id: 1, nome_principal_pt: 'Jatobá', nome_cientifico: 'Hymenaea courbaril', situacao: 'PERMITIDA', ativo: true, foto: FOTO }]);
+    await userEvent.click(await screen.findByText('Recusar foto'));
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/admin/guia/especies/1/foto/recusar'));
+    expect(await screen.findByText('Foto recusada.')).toBeTruthy();
+  });
+
+  it('sem confirmar, não recusa; sem foto, explica', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await abrir([{ id: 1, nome_principal_pt: 'Jatobá', nome_cientifico: 'Hymenaea courbaril', situacao: 'PERMITIDA', ativo: true, foto: FOTO }]);
+    await userEvent.click(await screen.findByText('Recusar foto'));
+    expect(api.post).not.toHaveBeenCalled();
+    cleanup();
+    await abrir([{ id: 1, nome_principal_pt: 'Jatobá', nome_cientifico: 'Hymenaea courbaril', situacao: 'PERMITIDA', ativo: true, foto: null }]);
+    expect(await screen.findByText(/Nenhuma espécie desta edição tem foto registrada/)).toBeTruthy();
+  });
+});
+
+describe('imagens da edição (5.4)', () => {
+  const IMG = (papel) => ({ papel, url: `https://arpt.site/api/midias/files/guia/7/${papel}.webp`, largura: 1600, altura: 800 });
+  const edicao = (imagens) => ({ data: {
+    edicao: { id: 7, numero: 4, estado: 'em_revisao', guia: 'biofilico', trilha: null, comodo_id: null }, pt: { titulo: 'Luz', corpo: 'x', dicas: [], checklist: [] }, en: null,
+    especies: [], propostas: [], alertas: [], especies_impedidas: [], imagens,
+  } });
+  const abrir = async (imagens, extra = {}) => {
+    api.get.mockImplementation((url) => {
+      if (extra[url]) return extra[url]();
+      if (url === '/admin/guia/edicoes/7') return Promise.resolve(edicao(imagens));
+      if (url === '/admin/guia/comodos') return Promise.resolve({ data: [] });
+      return Promise.resolve(lista());
+    });
+    render(<GuiaBiofilico />);
+    await screen.findByText('Luz na sala');
+    await userEvent.click(screen.getByText('Abrir'));
+    return screen.findByTestId('bloco-imagens');
+  };
+
+  it('mostra as miniaturas com "Remover" e o botão "Gerar imagens"', async () => {
+    const bloco = await abrir([IMG('capa'), IMG('ambiente')]);
+    expect(bloco.querySelectorAll('img')).toHaveLength(2);
+    expect(screen.getAllByText('Remover')).toHaveLength(2);
+    expect(screen.getByText('Gerar imagens')).toBeTruthy();
+  });
+
+  it('sem imagens, explica que a IA só gera quando se clica', async () => {
+    await abrir([]);
+    expect(screen.getByText(/só gera imagens quando você clica/)).toBeTruthy();
+  });
+
+  it('"Remover" pede confirmação e chama o DELETE do papel certo', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    api.delete.mockResolvedValue({ status: 204 });
+    await abrir([IMG('capa')]);
+    await userEvent.click(screen.getByText('Remover'));
+    await waitFor(() => expect(api.delete).toHaveBeenCalledWith('/admin/guia/edicoes/7/imagens/capa'));
+    expect(await screen.findByText('Imagem removida.')).toBeTruthy();
+  });
+
+  it('sem confirmar, não remove', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await abrir([IMG('capa')]);
+    await userEvent.click(screen.getByText('Remover'));
+    expect(api.delete).not.toHaveBeenCalled();
+  });
+
+  it('"Gerar imagens" fica desabilitado durante a tarefa e reabilita ao terminar', async () => {
+    let liberar;
+    const espera = new Promise((r) => { liberar = r; });
+    api.post.mockResolvedValue({ data: { tarefa: { id: 11, estado: 'em_andamento' } } });
+    await abrir([], { '/admin/guia/tarefas/11': () => espera.then(() => ({ data: { id: 11, estado: 'concluida', resultado: { edicaoId: 7, imagens: { gerou: 2, falhou: 0 } } } })) });
+    await userEvent.click(screen.getByText('Gerar imagens'));
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/admin/guia/edicoes/7/imagens/gerar'));
+    const durante = await screen.findByText('Gerando imagens…');
+    expect(durante.closest('button').disabled).toBe(true);
+    liberar();
+    await waitFor(() => expect(screen.getByText('Gerar imagens').closest('button').disabled).toBe(false));
+  });
+
+  it('mostra o aviso de falha da ilustração (o texto da edição não é afetado)', async () => {
+    api.post.mockResolvedValue({ data: { tarefa: { id: 12, estado: 'em_andamento' } } });
+    await abrir([], { '/admin/guia/tarefas/12': () => Promise.resolve({ data: { id: 12, estado: 'concluida', resultado: { edicaoId: 7, imagens: { gerou: 0, falhou: 1, motivo: 'Falha do provedor de imagem: limite do provedor atingido.' } } } }) });
+    await userEvent.click(screen.getByText('Gerar imagens'));
+    expect((await screen.findByTestId('aviso-imagens')).textContent).toMatch(/limite do provedor/);
+  });
+
+  it('recurso desligado (503): mostra a mensagem do servidor', async () => {
+    api.post.mockRejectedValue({ response: { data: { error: 'As ilustrações por IA estão desligadas neste ambiente.' } } });
+    await abrir([]);
+    await userEvent.click(screen.getByText('Gerar imagens'));
+    expect(await screen.findByText(/desligadas neste ambiente/)).toBeTruthy();
+  });
+
+  it('na fila, a geração manual avisa quando a edição saiu sem ilustrações', async () => {
+    api.get.mockImplementation((url) => {
+      if (url === '/admin/guia/tarefas/5') return Promise.resolve({ data: { id: 5, estado: 'concluida', resultado: { edicaoId: 7, imagens: { gerou: 0, falhou: 1, motivo: 'Limite diário de imagens atingido. Tente amanhã.' } } } });
+      if (url === '/admin/guia/edicoes/7') return Promise.resolve(edicao([]));
+      if (url === '/admin/guia/comodos') return Promise.resolve({ data: [] });
+      return Promise.resolve(lista());
+    });
+    api.post.mockResolvedValue({ data: { tarefa: { id: 5, estado: 'em_andamento' }, ja_em_andamento: false } });
+    render(<GuiaBiofilico />);
+    await screen.findByText('Luz na sala');
+    await userEvent.click(screen.getByText('Gerar edição agora'));
+    expect((await screen.findByTestId('aviso-imagens-geracao')).textContent).toMatch(/Limite diário/);
+  });
+});

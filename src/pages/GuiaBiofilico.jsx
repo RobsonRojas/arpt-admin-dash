@@ -107,6 +107,60 @@ function Proposta({ p, onSalvar, onRegenerar, onRemover, desabilitado }) {
   );
 }
 
+/** corrigir-estilo-e-gerar-imagens-no-guia-biofilico, 3.3: fotos registradas das espécies da edição, com crédito e a recusa da que estiver errada. */
+export const ROTULO_QUALIDADE = { campo: 'foto de campo', exsicata: 'herbário (não aparece no guia)' };
+export function FotosDasEspecies({ especies, onRecusar, desabilitado }) {
+  const comFoto = especies.filter((e) => e.foto);
+  return (
+    <Box data-testid="fotos-das-especies">
+      <Typography variant="subtitle2">Fotos das espécies</Typography>
+      {comFoto.length === 0 && <Typography variant="body2" color="text.secondary">Nenhuma espécie desta edição tem foto registrada. Elas aparecem na página só quando há foto de campo com licença aberta.</Typography>}
+      <Stack spacing={1} sx={{ mt: 1 }}>
+        {comFoto.map((e) => (
+          <Stack key={e.id} direction="row" spacing={2} alignItems="center">
+            <img src={e.foto.url} alt={`${e.nome_principal_pt} (${e.nome_cientifico})`} loading="lazy" style={{ width: 96, height: 72, objectFit: 'cover', borderRadius: 4 }} />
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2"><strong>{e.nome_principal_pt}</strong> <em>{e.nome_cientifico}</em></Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                Foto: {e.foto.autor ? `${e.foto.autor} · ` : ''}{e.foto.licenca} · {ROTULO_QUALIDADE[e.foto.qualidade] ?? 'sem classe'}
+                {e.foto.fonte_url && <> · <a href={e.foto.fonte_url} target="_blank" rel="noopener noreferrer">origem</a></>}
+              </Typography>
+              <Chip size="small" color={e.foto.aparece_no_guia ? 'success' : 'default'} label={e.foto.aparece_no_guia ? 'Aparece na página' : 'Não aparece na página'} />
+            </Box>
+            <Button size="small" color="error" variant="outlined" disabled={desabilitado} onClick={() => onRecusar(e)}>Recusar foto</Button>
+          </Stack>
+        ))}
+      </Stack>
+    </Box>
+  );
+}
+
+/** corrigir-estilo-e-gerar-imagens-no-guia-biofilico, 5.4: ilustrações por IA da edição (capa e ambientação), geradas só quando o curador pede. */
+export const ROTULO_PAPEL = { capa: 'Capa', ambiente: 'Ambientação' };
+export function BlocoImagens({ imagens, ocupado, aviso, onGerar, onRemover }) {
+  return (
+    <Paper variant="outlined" sx={{ p: 2, mb: 2 }} data-testid="bloco-imagens">
+      <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+        <Typography variant="subtitle2" sx={{ flex: 1 }}>Imagens</Typography>
+        <Button size="small" variant="outlined" disabled={ocupado} onClick={onGerar}>{ocupado ? 'Gerando imagens…' : 'Gerar imagens'}</Button>
+      </Stack>
+      {aviso && <Alert severity="warning" sx={{ mb: 1 }} data-testid="aviso-imagens">{aviso}</Alert>}
+      {imagens.length === 0 && <Typography variant="body2" color="text.secondary">Sem ilustrações. A IA só gera imagens quando você clica em "Gerar imagens".</Typography>}
+      <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap>
+        {imagens.map((i) => (
+          <Box key={i.papel} sx={{ width: 200 }}>
+            <img src={i.url} alt={`${ROTULO_PAPEL[i.papel] ?? i.papel} da edição`} loading="lazy" style={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: 4 }} />
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography variant="caption">{ROTULO_PAPEL[i.papel] ?? i.papel} · ilustração por IA</Typography>
+              <Button size="small" color="error" disabled={ocupado} onClick={() => onRemover(i)}>Remover</Button>
+            </Stack>
+          </Box>
+        ))}
+      </Stack>
+    </Paper>
+  );
+}
+
 function Previa({ d }) {
   const pt = d.pt;
   if (!pt) return <Typography>Sem versão PT.</Typography>;
@@ -145,6 +199,8 @@ function Editor({ id, onFechar, onMudou }) {
   const [agenda, setAgenda] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [progresso, setProgresso] = useState('');
+  const [gerandoImagens, setGerandoImagens] = useState(false);
+  const [avisoImagens, setAvisoImagens] = useState('');
 
   const aplicar = useCallback((dados) => {
     setD(dados);
@@ -182,6 +238,22 @@ function Editor({ id, onFechar, onMudou }) {
     return () => { vivo = false; };
   }, [id]);
   const arvores = ehArvores(d?.edicao.guia);
+  /** "Gerar imagens": tarefa em segundo plano; o aviso de falha da ilustração vem do resultado da tarefa (o texto da edição nunca é afetado). */
+  const gerarImagens = async () => {
+    setGerandoImagens(true); setErro(''); setOk(''); setAvisoImagens('');
+    try {
+      const r = await api.post(`${BASE}/edicoes/${id}/imagens/gerar`);
+      const t = await aguardarTarefa(r.data.tarefa.id);
+      const res = t?.resultado?.imagens;
+      if (res?.motivo) setAvisoImagens(res.motivo);
+      else if (res && res.gerou === 0 && res.falhou === 0) setOk('A edição já tem as ilustrações.');
+      await carregar(); onMudou();
+    } catch (e) { setErro(erroDe(e, 'Não foi possível gerar as imagens.')); } finally { setGerandoImagens(false); }
+  };
+  const removerImagem = (img) => {
+    if (!window.confirm(`Remover a imagem de ${ROTULO_PAPEL[img.papel] ?? img.papel}? O arquivo é apagado.`)) return;
+    rodar(() => api.delete(`${BASE}/edicoes/${id}/imagens/${img.papel}`), 'Imagem removida.');
+  };
   const corpoLocale = (x) => corpoDoLocale(x, arvores);
   const salvar = () => rodar(() => api.patch(`${BASE}/edicoes/${id}`, {
     ...(arvores ? {} : { trilha: meta.trilha || null, comodo_id: meta.comodo_id === '' ? null : Number(meta.comodo_id) }), especie_ids: meta.especie_ids,
@@ -234,6 +306,7 @@ function Editor({ id, onFechar, onMudou }) {
                 <ul style={{ margin: 0 }}>{semBase.map((a, i) => <li key={i}>{a.onde}: {a.detalhe}</li>)}</ul>
               </Alert>
             )}
+            {!arvores && <BlocoImagens imagens={d.imagens || []} ocupado={ocupado || gerandoImagens} aviso={avisoImagens} onGerar={gerarImagens} onRemover={removerImagem} />}
             <Tabs value={aba} onChange={(_, v) => setAba(v)} sx={{ mb: 1 }}>
               <Tab label="Português" /><Tab label="English" /><Tab label={arvores ? 'Espécie' : 'Espécies e cômodo'} /><Tab label={arvores ? 'Propostas (não se aplica)' : `Propostas (${d.propostas.length})`} disabled={arvores} /><Tab label="Prévia" /><Tab label="Histórico" />
             </Tabs>
@@ -251,6 +324,7 @@ function Editor({ id, onFechar, onMudou }) {
             {aba === 2 && (
               <Stack spacing={2} sx={{ mt: 1 }}>
                 <SeletorEspecies arvores={arvores} valor={meta.especie_ids} onChange={(v) => setMeta({ ...meta, especie_ids: v })} nomesIniciais={d.especies} />
+                {!arvores && <FotosDasEspecies especies={d.especies} desabilitado={desabilitado} onRecusar={(e) => { if (window.confirm(`Recusar a foto de ${e.nome_principal_pt}? Ela não será registrada de novo pela pesquisa de fotos.`)) rodar(() => api.post(`${BASE}/especies/${e.id}/foto/recusar`), 'Foto recusada.'); }} />}
                 {!arvores && <>
                 <TextField select SelectProps={{ native: true }} size="small" label="Cômodo" value={meta.comodo_id} onChange={(e) => setMeta({ ...meta, comodo_id: e.target.value })}>
                   <option value="">—</option>{comodos.filter((c) => c.ativo || c.id === meta.comodo_id).map((c) => <option key={c.id} value={c.id}>{c.nome_pt}{c.ativo ? '' : ' (inativo)'}</option>)}
@@ -325,9 +399,10 @@ function Fila({ guia = 'biofilico' }) {
     try { setDados((await api.get(`${BASE}/edicoes`, { params: { ...(filtro ? { estado: filtro } : {}), ...paramGuia(guia) } })).data); setErro(''); } catch (e) { setErro(erroDe(e, 'Não foi possível carregar as edições.')); }
   }, [filtro, guia]);
   useEffect(() => { carregar(); }, [carregar]);
+  const [avisoImagens, setAvisoImagens] = useState('');
   const acompanhar = async (id, continuar) => {
     setGerando(true); setErro('');
-    try { const t = await aguardarTarefa(id, { continuar }); if (t) { await carregar(); setAberta(t.resultado?.edicaoId ?? null); } } catch (e) { setErro(erroDe(e, 'A geração falhou.')); } finally { if (continuar()) setGerando(false); }
+    try { const t = await aguardarTarefa(id, { continuar }); if (t) { setAvisoImagens(t.resultado?.imagens?.motivo || ''); await carregar(); setAberta(t.resultado?.edicaoId ?? null); } } catch (e) { setErro(erroDe(e, 'A geração falhou.')); } finally { if (continuar()) setGerando(false); }
   };
   const gerar = async () => {
     setGerando(true); setErro('');
@@ -348,6 +423,7 @@ function Fila({ guia = 'biofilico' }) {
       <Estoque estoque={dados?.estoque} />
       {gerando && <Alert severity="info" icon={<CircularProgress size={18} />} sx={{ mb: 2 }}>A IA está gerando a edição. Pode levar até 1 minuto; não precisa clicar de novo. Se sair da tela, a geração continua.</Alert>}
       {erro && <Alert severity="error" sx={{ mb: 2 }}>{erro}</Alert>}
+      {avisoImagens && <Alert severity="warning" sx={{ mb: 2 }} onClose={() => setAvisoImagens('')} data-testid="aviso-imagens-geracao">A edição foi criada, mas as ilustrações não: {avisoImagens}</Alert>}
       <Stack direction="row" spacing={1} sx={{ mb: 2 }} alignItems="center" flexWrap="wrap" useFlexGap>
         <Chip label={`Todas${dados ? '' : ''}`} color={filtro === '' ? 'primary' : 'default'} onClick={() => setFiltro('')} />
         {ESTADOS.map((e) => <Chip key={e} label={`${ROTULO_ESTADO[e]} (${dados?.por_estado?.[e] ?? 0})`} color={filtro === e ? 'primary' : 'default'} onClick={() => setFiltro(e)} />)}
