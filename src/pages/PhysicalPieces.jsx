@@ -424,6 +424,9 @@ export const PhysicalPieces = () => {
                                 <Box p={2} borderRadius={2} sx={{ bgcolor: 'action.hover', mb: 2 }}>
                                     <Typography variant="body2"><strong>Slug:</strong> {pieceDetails.slug}</Typography>
                                     <Typography variant="body2"><strong>Código de barras:</strong> {pieceDetails.barcode_number}</Typography>
+                                    {pieceDetails.etiqueta_barcode && (
+                                        <Typography variant="body2"><strong>Etiqueta vinculada:</strong> {pieceDetails.etiqueta_barcode}</Typography>
+                                    )}
                                     <Typography variant="body2" sx={{ wordBreak: 'break-all' }}>
                                         <strong>URL pública:</strong> {pieceDetails.url}
                                     </Typography>
