@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { arvoresDaPeca, rotuloArvores } from '../utils/arvoresDaPeca';
 import {
     Box, Typography, Button, Table, TableContainer, TableHead,
     TableRow, TableCell, TableBody, Paper, IconButton, Chip,
@@ -247,7 +248,7 @@ export const PhysicalPieces = () => {
                                         <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>{piece.barcode_number}</Typography>
                                     </TableCell>
                                     <TableCell>{piece.produto_nome || products.find(p => p.id === piece.id_produto)?.nome || piece.id_produto}</TableCell>
-                                    <TableCell>Árvore #{piece.arvore_numero || piece.id_arvore}</TableCell>
+                                    <TableCell>{rotuloArvores(piece)}</TableCell>
                                     <TableCell>
                                         <Chip
                                             label={STATUS_OPTIONS.find(s => s.value === piece.status)?.label || piece.status}
@@ -502,25 +503,31 @@ export const PhysicalPieces = () => {
                                         <Typography variant="body2">Nenhum evento de produção registrado ainda.</Typography>
                                     </Box>
                                 )}
-                                {pieceDetails.arvore_especie && (
+                                {arvoresDaPeca(pieceDetails).length > 0 && (
                                     <>
                                         <Divider sx={{ my: 2 }} />
-                                        <Typography variant="subtitle2" fontWeight="bold" gutterBottom>Origem Biológica</Typography>
-                                        <Box display="flex" alignItems="center" gap={1}>
-                                            <QrCode2 color="success" fontSize="small" />
-                                            <Typography variant="body2">
-                                                {pieceDetails.arvore_nome_popular || pieceDetails.arvore_especie} #{pieceDetails.arvore_numero}
-                                            </Typography>
-                                        </Box>
-                                        <Typography variant="caption" color="textSecondary" display="block">
-                                            DAP: {pieceDetails.arvore_dap} cm • Altura: {pieceDetails.arvore_altura} m
+                                        <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
+                                            {arvoresDaPeca(pieceDetails).length > 1 ? 'Origem Biológica (árvores de origem)' : 'Origem Biológica'}
                                         </Typography>
-                                        <Box display="flex" alignItems="center" gap={1} mt={1}>
-                                            <LocalShipping color="success" fontSize="small" />
-                                            <Typography variant="caption" color="textSecondary">
-                                                {pieceDetails.arvore_latitude}, {pieceDetails.arvore_longitude}
-                                            </Typography>
-                                        </Box>
+                                        {arvoresDaPeca(pieceDetails).map((a, i) => (
+                                            <Box key={a.id ?? i} data-testid="arvore-origem" sx={i > 0 ? { mt: 2 } : undefined}>
+                                                <Box display="flex" alignItems="center" gap={1}>
+                                                    <QrCode2 color="success" fontSize="small" />
+                                                    <Typography variant="body2">
+                                                        {a.popularName || a.specieName} #{a.number}
+                                                    </Typography>
+                                                </Box>
+                                                <Typography variant="caption" color="textSecondary" display="block">
+                                                    DAP: {a.dap} cm • Altura: {a.height} m
+                                                </Typography>
+                                                <Box display="flex" alignItems="center" gap={1} mt={1}>
+                                                    <LocalShipping color="success" fontSize="small" />
+                                                    <Typography variant="caption" color="textSecondary">
+                                                        {a.latitude}, {a.longitude}
+                                                    </Typography>
+                                                </Box>
+                                            </Box>
+                                        ))}
                                     </>
                                 )}
                             </Grid>
