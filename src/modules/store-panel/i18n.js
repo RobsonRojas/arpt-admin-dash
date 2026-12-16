@@ -5,6 +5,19 @@ export const LANGS = ['pt', 'en'];
 export const DEFAULT_LANG = 'pt';
 
 const pt = {
+  desc_title: 'Descrição da loja', desc_intro: 'Descreva a loja uma vez. A IA usa esse texto para sugerir os textos da vitrine; nada vai para a loja sem a sua revisão.',
+  desc_field: 'Descrição da loja', desc_help: '{n}/{max} caracteres. Texto puro, sem HTML.', desc_version: 'Versão {v}', desc_save: 'Salvar descrição', desc_saved: 'Descrição salva.',
+  desc_conflict: 'A descrição foi alterada em outro lugar. Mostramos a versão mais recente; revise e salve de novo.', desc_readonly: 'Você só pode ver a descrição.',
+  desc_generate: 'Gerar textos a partir da descrição', desc_generating: 'Gerando...', desc_save_first: 'Salve a descrição antes de gerar os textos.', desc_need_description: 'Descreva a loja primeiro para gerar os textos.',
+  desc_off: 'A geração de textos por IA está desligada.', desc_no_key: 'A IA está indisponível agora. Os textos continuam editáveis à mão.', desc_unavailable: 'A IA está indisponível agora. Escreva à mão por enquanto.',
+  desc_limit: 'Limite de gerações atingido. Libera em {quando}.', desc_limit_no_time: 'Limite de gerações atingido. Tente mais tarde.', desc_failed: 'Não foi possível gerar textos válidos. Tente de novo.', desc_remaining: 'Restam {h} geração(ões) nesta hora.',
+  desc_proposal: 'Proposta da IA: revise antes de aplicar', desc_proposal_help: 'Nada foi gravado. Marque o que quer levar ao rascunho; a loja publicada só muda quando você publicar.',
+  desc_suggestion: 'Sugestão de IA', desc_current: 'Atual', desc_empty: '(vazio)', desc_kept: 'Já tem texto seu: a sugestão fica ao lado e só entra se você marcar.',
+  desc_tick_all: 'Marcar tudo', desc_untick_all: 'Desmarcar tudo', desc_apply: 'Aplicar ao rascunho', desc_confirm: 'Confirmar e aplicar', desc_back: 'Voltar', desc_discard: 'Descartar proposta', desc_none: 'Marque ao menos um item.',
+  desc_confirm_text: 'Aplicar {n} item(ns) ao rascunho? A loja publicada não muda.', desc_applied: '{n} item(ns) aplicado(s) ao rascunho. Publique para a vitrine mostrar.', desc_discarded: 'Proposta descartada. O rascunho não mudou.',
+  desc_outdated: 'A descrição mudou depois desta proposta. Gere de novo para revisar com a descrição atual.', desc_expired: 'A proposta expirou. Gere de novo.',
+  desc_section_blocos: 'Blocos da página inicial', desc_section_sobre: 'Sobre a loja', desc_section_paginas: 'Páginas', desc_section_menu: 'Menu', desc_section_rodape: 'Rodapé', desc_section_seo: 'SEO (buscadores)', desc_section_rotulo: 'Rótulos e botões', desc_section_aviso_cookies: 'Aviso de cookies',
+  api_DESCRIPTION_VERSION_CONFLICT: 'A descrição foi alterada em outro lugar. Recarregue e tente de novo.', api_DESCRIPTION_REQUIRED: 'Descreva a loja antes de gerar os textos.',
   camp_title: 'Campanhas para você', camp_empty: 'Nenhuma campanha ativa para o seu perfil no momento.', camp_valid_until: 'Vale até {data}',
   camp_participating: 'Você participa', camp_see: 'Ver condições', camp_hide: 'Dispensar', camp_join: 'Quero participar', camp_leave: 'Deixar de participar',
   camp_bonus: 'Cada indicado que criar uma loja soma {passo} ponto(s) percentual(is) na sua comissão, até o teto de {teto}% de comissão total. Cada passo vale por {meses} mês(es).',
@@ -184,6 +197,19 @@ const pt = {
 };
 
 const en = {
+  desc_title: 'Store description', desc_intro: 'Describe the store once. AI uses it to suggest the storefront texts; nothing goes to the store without your review.',
+  desc_field: 'Store description', desc_help: '{n}/{max} characters. Plain text, no HTML.', desc_version: 'Version {v}', desc_save: 'Save description', desc_saved: 'Description saved.',
+  desc_conflict: 'The description was changed elsewhere. Showing the latest version; review and save again.', desc_readonly: 'You can only view the description.',
+  desc_generate: 'Generate texts from the description', desc_generating: 'Generating...', desc_save_first: 'Save the description before generating texts.', desc_need_description: 'Describe the store first to generate texts.',
+  desc_off: 'AI text generation is turned off.', desc_no_key: 'AI is unavailable right now. You can still edit the texts by hand.', desc_unavailable: 'AI is unavailable right now. Write it yourself for now.',
+  desc_limit: 'Generation limit reached. Available again at {quando}.', desc_limit_no_time: 'Generation limit reached. Try again later.', desc_failed: 'Could not generate valid texts. Try again.', desc_remaining: '{h} generation(s) left this hour.',
+  desc_proposal: 'AI proposal: review before applying', desc_proposal_help: 'Nothing was saved. Tick what you want in the draft; the published store only changes when you publish.',
+  desc_suggestion: 'AI suggestion', desc_current: 'Current', desc_empty: '(empty)', desc_kept: 'You already wrote this: the suggestion stays beside it and only applies if you tick it.',
+  desc_tick_all: 'Tick all', desc_untick_all: 'Untick all', desc_apply: 'Apply to draft', desc_confirm: 'Confirm and apply', desc_back: 'Back', desc_discard: 'Discard proposal', desc_none: 'Tick at least one item.',
+  desc_confirm_text: 'Apply {n} item(s) to the draft? The published store does not change.', desc_applied: '{n} item(s) applied to the draft. Publish for the store to show them.', desc_discarded: 'Proposal discarded. The draft did not change.',
+  desc_outdated: 'The description changed after this proposal. Generate again to review it against the current description.', desc_expired: 'The proposal expired. Generate again.',
+  desc_section_blocos: 'Home page blocks', desc_section_sobre: 'About the store', desc_section_paginas: 'Pages', desc_section_menu: 'Menu', desc_section_rodape: 'Footer', desc_section_seo: 'SEO (search engines)', desc_section_rotulo: 'Labels and buttons', desc_section_aviso_cookies: 'Cookie notice',
+  api_DESCRIPTION_VERSION_CONFLICT: 'The description was changed elsewhere. Reload and try again.', api_DESCRIPTION_REQUIRED: 'Describe the store before generating texts.',
   camp_title: 'Campaigns for you', camp_empty: 'No active campaign for your profile right now.', camp_valid_until: 'Valid until {data}',
   camp_participating: 'You are taking part', camp_see: 'See conditions', camp_hide: 'Dismiss', camp_join: 'I want to take part', camp_leave: 'Stop taking part',
   camp_bonus: 'Each referral who creates a store adds {passo} percentage point(s) to your commission, up to a {teto}% total commission cap. Each step lasts {meses} month(s).',
@@ -226,7 +252,7 @@ const en = {
   apply_palette: 'Apply palette', apply_style: 'Apply style', parts_applied: 'Theme updated in the draft.',
   preview_sample: 'Preview with sample products. Nothing is saved.', example_mark: 'Sample text',
   tx_title: 'Store texts', tx_intro: 'Replace the template texts with your own. Plain text, no HTML. Changes go to the draft; the published store only changes when you publish.',
-  tx_example_count: '{n} block(s) still with sample text', tx_no_examples: 'No sample text left.',
+  tx_example_count: '{n} block(s) still with sample text', tx_no_examples: 'The template texts are ready to use. Edit whatever you like.',
   tx_section_inicio: 'Home page', tx_section_page: 'Page: {slug}', tx_section_menu: 'Menu', tx_section_rodape: 'Footer', tx_section_seo: 'SEO (search engines)',
   tx_field_titulo: 'Title', tx_field_subtitulo: 'Subtitle', tx_field_botao_texto: 'Button text', tx_field_corpo: 'Paragraph', tx_field_texto: 'Text',
   tx_field_pergunta: 'Question', tx_field_resposta: 'Answer', tx_field_nome: 'Name', tx_field_rotulo: 'Label', tx_field_descricao: 'Description', tx_field_html: 'Content',

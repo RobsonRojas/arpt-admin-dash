@@ -8,6 +8,7 @@ import { fieldErrors } from '../errors';
 import TemplateGallery from './TemplateGallery';
 import AiAssistant from './AiAssistant';
 import AiAdvisor from './AiAdvisor';
+import StoreDescription from './StoreDescription';
 
 const COLORS = ['primaria', 'secundaria', 'fundo', 'texto', 'destaque'];
 const FONTS = ['sistema', 'serifada', 'moderna', 'arredondada', 'monoespacada'];
@@ -47,6 +48,7 @@ export default function Appearance() {
   );
   return (
     <Box sx={{ display: 'grid', gap: 2 }}>
+      <StoreDescription readOnly={!editable} />
       {editable && <AiAssistant />}
       {editable && <AiAdvisor />}
       <TemplateGallery readOnly={!editable} />
