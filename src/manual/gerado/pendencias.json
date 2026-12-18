@@ -8248,12 +8248,8 @@
    "tipo": "manual",
    "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
    "tarefa": "5.4",
-   "descricao": "Adiada: rodar o Rich Results Test e o PageSpeed Insights em `https://arpttoken.site/`, `/en/` e uma ficha, e registrar o resultado (LCP, CLS e o JSON-LD). O Lighthouse local não rodou por falta de Chrome. Passos em `docs/ARPTTOKEN_SITE.md`.",
-   "roteiro": {
-    "secao": "token-e-blockchain",
-    "ancora": "doc-arpttoken-site",
-    "titulo": "arpttoken.site: site e API de tokens na blockchain"
-   },
+   "descricao": "Adiada: rodar o Rich Results Test (`https://search.google.com/test/rich-results`) em `https://arpttoken.site/`, `/en/` e uma ficha de árvore, e registrar se o JSON-LD (`Taxon`, sem preço nem oferta) é válido e sem avisos. A parte do PageSpeed está no 45.8.",
+   "roteiro": null,
    "bloqueia": false
   },
   {
@@ -8293,6 +8289,16 @@
    "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
    "tarefa": "6.4",
    "descricao": "Revisar os textos de apresentação da home e das categorias (PT/EN), escritos como proposta em `src/locales/*/translation.json` (chaves `acervo.*`), ou indicar quem os escreve.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#5.4.1",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "5.4.1",
+   "descricao": "Adiada: rodar o PageSpeed Insights (`https://pagespeed.web.dev/`) em `https://arpttoken.site/`, `/en/` e uma ficha, em celular e desktop, e registrar as notas e as métricas. Metas da spec `amazon-collection-performance` (celular, 4G): LCP até 2,5 s, CLS até 0,1 e TBT até 300 ms; sem deslocamento de layout quando o React assume o HTML. Em 2026-12-18 a API pública respondeu 429 (cota diária sem chave) e a máquina não tem Chrome para o Lighthouse local; fazer pelo navegador ou com uma chave de API do Google. Referência já medida: `main.js` da home de 709 KB para 182 KB gzip.",
    "roteiro": null,
    "bloqueia": false
   },

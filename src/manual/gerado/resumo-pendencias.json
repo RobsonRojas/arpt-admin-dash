@@ -1,6 +1,6 @@
 {
- "total": 928,
- "manuais": 208,
+ "total": 929,
+ "manuais": 209,
  "codigo": 720,
  "porArea": {
   "infraestrutura-e-deploy": {
@@ -56,8 +56,8 @@
    "manuais": 1
   },
   "token-e-blockchain": {
-   "total": 7,
-   "manuais": 7
+   "total": 8,
+   "manuais": 8
   }
  }
 }
