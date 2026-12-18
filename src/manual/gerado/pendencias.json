@@ -8283,16 +8283,6 @@
    "bloqueia": false
   },
   {
-   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#6.4",
-   "area": "token-e-blockchain",
-   "tipo": "manual",
-   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
-   "tarefa": "6.4",
-   "descricao": "Revisar os textos de apresentação da home e das categorias (PT/EN), escritos como proposta em `src/locales/*/translation.json` (chaves `acervo.*`), ou indicar quem os escreve.",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
    "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#5.4.1",
    "area": "token-e-blockchain",
    "tipo": "manual",
