@@ -60,7 +60,7 @@ const pt = {
   apply_palette: 'Aplicar paleta', apply_style: 'Aplicar estilo', parts_applied: 'Tema atualizado no rascunho.',
   preview_sample: 'Pré-visualização com produtos de exemplo. Nada é gravado.', example_mark: 'Texto de exemplo',
   tx_title: 'Textos da loja', tx_intro: 'Troque os textos do template pelos seus. Texto puro, sem HTML. As alterações vão para o rascunho; a loja publicada só muda quando você publicar.',
-  tx_example_count: '{n} bloco(s) ainda com texto de exemplo', tx_no_examples: 'Nenhum texto de exemplo restante.',
+  tx_example_count: '{n} bloco(s) ainda com texto de exemplo', tx_no_examples: 'Os textos do template já estão prontos para uso. Edite o que quiser.',
   tx_section_inicio: 'Página inicial', tx_section_page: 'Página: {slug}', tx_section_menu: 'Menu', tx_section_rodape: 'Rodapé', tx_section_seo: 'SEO (buscadores)',
   tx_field_titulo: 'Título', tx_field_subtitulo: 'Subtítulo', tx_field_botao_texto: 'Texto do botão', tx_field_corpo: 'Parágrafo', tx_field_texto: 'Texto',
   tx_field_pergunta: 'Pergunta', tx_field_resposta: 'Resposta', tx_field_nome: 'Nome', tx_field_rotulo: 'Rótulo', tx_field_descricao: 'Descrição', tx_field_html: 'Conteúdo',

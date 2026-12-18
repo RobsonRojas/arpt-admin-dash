@@ -44,6 +44,14 @@ describe('editor de textos', () => {
     expect(reload).toHaveBeenCalled();
   });
 
+  it('conteúdo novo, com texto pronto e sem marca: nenhum selo de exemplo e aviso de que está pronto', async () => {
+    const pronto = { blocos: [{ id: 'hero', tipo: 'hero', titulo: 'Produtos', subtitulo: 'Conheça a nossa seleção.' }], menu: [], rodape: { texto: 'Obrigado.' } };
+    api.get.mockResolvedValue({ data: { disponivel: true, textos: pronto } });
+    abrir({ idiomas: ['pt'], ...pronto });
+    expect(await screen.findByTestId('texts-example-count')).toHaveTextContent('prontos para uso');
+    expect(screen.queryByTestId('example-blocos:hero:subtitulo')).not.toBeInTheDocument();
+  });
+
   it('restaura um campo ao texto original do template', async () => {
     abrir({ idiomas: ['pt'], ...conteudo('Meu rodapé', 'Conte aqui') });
     expect(api.get).toHaveBeenCalledWith('/api/v1/dropshipping/stores/9/storefront/template/texts', { params: { idioma: 'pt' } });

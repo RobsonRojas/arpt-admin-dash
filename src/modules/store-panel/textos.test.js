@@ -53,4 +53,13 @@ describe('textos', () => {
     expect(draftPatch(cfg, 'en', en).traducoes.en.rodape.texto).toBe('X');
     expect(draftPatch(cfg, 'pt', contentOf(cfg, 'pt')).traducoes).toBeUndefined();
   });
+
+  it('restaurar um bloco de loja antiga (com a marca) para o texto pronto do template remove a marca', () => {
+    const antigo = { blocos: [{ id: 'hero', tipo: 'hero', titulo: 'Produtos', subtitulo: 'Escreva aqui uma frase.', exemplo: true }], menu: [] };
+    const pronto = { blocos: [{ id: 'hero', tipo: 'hero', titulo: 'Produtos', subtitulo: 'Conheça a nossa seleção.' }], menu: [] };
+    const r = restore(antigo, pronto, null);
+    expect(r.blocos[0].subtitulo).toBe('Conheça a nossa seleção.');
+    expect(r.blocos[0].exemplo).toBeUndefined();
+    expect(exampleCount(r)).toBe(0);
+  });
 });

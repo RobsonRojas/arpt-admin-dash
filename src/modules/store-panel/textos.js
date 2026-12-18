@@ -97,8 +97,9 @@ export function exampleCount(content) {
 }
 
 /**
- * Restaura os campos `keys` (ou todos) ao texto do conteúdo original. O bloco cujos campos ficam todos iguais ao original volta a
- * levar a marca de exemplo.
+ * Restaura os campos `keys` (ou todos) ao texto do conteúdo original. O bloco cujos campos ficam todos iguais ao original passa a ter
+ * a marca de exemplo do original: os templates atuais têm texto pronto e não levam a marca, então restaurar um bloco de uma loja
+ * antiga (que ainda tinha a marca) a remove.
  */
 export function restore(content, original, keys) {
   const orig = new Map(flatten(original).map((f) => [f.key, f]));
@@ -118,7 +119,10 @@ export function restore(content, original, keys) {
   for (const [bloco, ok] of iguais) {
     if (bloco.endsWith('#ref')) continue;
     const ref = iguais.get(`${bloco}#ref`);
-    if (ok && ref && origMarcado.has(bloco)) ref.exemplo = true;
+    if (ok && ref) {
+      if (origMarcado.has(bloco)) ref.exemplo = true;
+      else delete ref.exemplo;
+    }
   }
   return next;
 }
