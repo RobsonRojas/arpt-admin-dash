@@ -8957,16 +8957,6 @@
    "bloqueia": false
   },
   {
-   "id": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas#5.1",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas",
-   "tarefa": "5.1",
-   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por `curl` a loja em PT e EN (título) e o card de recompensa em EN",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
    "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",

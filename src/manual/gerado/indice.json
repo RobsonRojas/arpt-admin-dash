@@ -505,6 +505,7 @@
     "store-theme-customization",
     "storefront-content-editing",
     "storefront-freight-consistency",
+    "storefront-localized-products",
     "storefront-tenancy"
    ],
    "docs": [
