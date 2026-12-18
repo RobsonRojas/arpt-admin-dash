@@ -1,6 +1,606 @@
 {
  "itens": [
   {
+   "id": "add-amazon-communities-guide#0.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "0.1",
+   "descricao": "Parecer jurídico do termo de autorização, do uso de nome e imagem e do tratamento de povos indígenas e comunidades tradicionais",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "add-amazon-communities-guide#0.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "0.2",
+   "descricao": "Definir as primeiras comunidades, quem faz o contato e quem entrega o texto-fonte",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#0.3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "0.3.1",
+   "descricao": "Confirmar a licença da FUNAI, os termos do IBGE e (se for usar) a licença do ISA",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#0.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "0.4",
+   "descricao": "Decidir as perguntas abertas do design (povos indígenas na fase 1, retorno à comunidade, nome público)",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "add-amazon-communities-guide#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "1.1",
+   "descricao": "Migration aditiva: `guia_localidade` (nome, tipo com CHECK, `municipio_id`, `autodenominacao`, ativa)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "1.2",
+   "descricao": "Migration aditiva: `guia_localidade_autorizacao` (representante, função, forma de verificação, referência do documento, data, escopo por item, vigência, revogação com autor, data e motivo)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "1.3",
+   "descricao": "Migration aditiva: `guia_localidade_consentimento` (pessoa ou responsável, escopo, data) e `guia_localidade_vinculo` (localidade, produtor, produto, espécie)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "1.4",
+   "descricao": "Colunas da edição: texto-fonte, conferência (quem, quando, hash do texto) e tipo de guia `comunidades_amazonia` (coluna criada por `add-amazon-trees-guide`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "1.5",
+   "descricao": "Aplicar pelo `docker-compose.migrations.yml` com `--build` e conferir que o guia biofílico segue igual",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.1",
+   "descricao": "Confirmar licença e termos de cada fonte (FUNAI, IBGE, ICMBio/CNUC; ISA só com confirmação) e registrar em `guia_ref_fonte`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.2",
+   "descricao": "Migrations aditivas: `guia_ref_fonte`, `guia_ref_importacao`, `guia_ref_localidade`, `guia_ref_povo` e a tabela de municípios da Amazônia Legal com versão",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.3",
+   "descricao": "Carregar a lista oficial de municípios da Amazônia Legal (IBGE) por código",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.4",
+   "descricao": "Script de importação idempotente em `scripts/`, com `--dry-run` que mostra a diferença e uma fonte por vez",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.5",
+   "descricao": "Adaptador do IBGE: localidades indígenas e quilombolas do Censo 2022 (só município e UF; descartar geometria)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.6",
+   "descricao": "Adaptador da FUNAI: terras indígenas e identificador (só município e UF; descartar geometria e registro restrito)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.7",
+   "descricao": "Adaptador do ICMBio/CNUC: reservas extrativistas e unidades de uso sustentável da Amazônia Legal",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.8",
+   "descricao": "Registro ausente da fonte vira \"ausente\", nunca apagado; reimportar o mesmo arquivo não duplica",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.9",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.9",
+   "descricao": "Inclusão manual com endereço da fonte obrigatório e marca de \"manual\"",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.10",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.10",
+   "descricao": "Sugestão de correspondência por semelhança de nome, sem aplicar sozinha",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.11",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.11",
+   "descricao": "Consulta de panorama agregado (tipo, UF, município) com fonte, data e licença",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#2.12",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "2.12",
+   "descricao": "Testes: idempotência, descarte de geometria, recorte pela lista oficial, registro restrito descartado, licença não confirmada recusa a importação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.1",
+   "descricao": "Serviço e rotas de admin: registrar, consultar e revogar autorização, com escopo por item",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.2",
+   "descricao": "Regra no servidor: aprovar e publicar exigem autorização vigente que cubra o que a edição usa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.3",
+   "descricao": "Gancho de revogação: edição volta a `em_revisao`, invalida PDF e cartão, sai do sitemap e do kit",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.4",
+   "descricao": "Revalidar a autorização na publicação agendada e a cada leitura pública (cache curto)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.5",
+   "descricao": "Registro de consentimento por pessoa e por imagem, e bloqueio de aprovação sem ele",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#3.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "3.6",
+   "descricao": "Arquivo do documento de autorização guardado fora do acesso público",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.0",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.0",
+   "descricao": "Chamar a IA só por `provedorDoGuia()` (`services/guia/provedor.ts`, Gemini por padrão; ver `usar-gemini-na-geracao-dos-guias`), nunca por `provedorDoAgente()` nem direto por SDK",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.1",
+   "descricao": "Desativar a geração livre para este tipo; exigir texto-fonte para qualquer uso da IA",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.2",
+   "descricao": "Prompt de organização, resumo e tradução que proíbe acrescentar fato, nome, número ou data",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.3",
+   "descricao": "Guardar o texto-fonte e o texto da IA; alerta de frase do resultado que não consta no texto-fonte",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.4",
+   "descricao": "Conferência pela comunidade com hash do texto; alterar o texto invalida a conferência; aprovar exige conferência vigente",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.5",
+   "descricao": "Autodenominação só editável por pessoa, nunca pela IA",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#4.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "4.6",
+   "descricao": "Roteiro de revisão na curadoria (denominação, imprecisão, estereótipo, exposição)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "5.1",
+   "descricao": "Rotas públicas por idioma: edição, acervo e sitemap, com 404 sem autorização vigente",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "5.2",
+   "descricao": "Resposta sem coordenada, ponto de colheita, endereço nem dado pessoal; só município, estado e tipo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "5.3",
+   "descricao": "Ligação com produtos pelo vínculo do administrador, dentro do escopo, com a regra de compra do servidor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#5.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "5.4",
+   "descricao": "Contagem agregada de espécies manejadas na região, sem localização",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#5.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "5.5",
+   "descricao": "PDF por idioma, sem preço, invalidado na revogação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#6.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "6.1",
+   "descricao": "`guia_evento`, atribuição de 30 dias e espelho de `visita` e `compartilhamento` em `arpt_growth_eventos` atendendo o tipo de guia",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#6.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "6.2",
+   "descricao": "Botão Compartilhar só por ação da pessoa, com `ref` e link canônico, e cartão de pré-visualização só com imagem autorizada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#6.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "6.3",
+   "descricao": "Kit do dropshipper: edição só se o escopo cobre terceiros; texto da comunidade somente leitura; chamada editável PT/EN; loja ativa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#6.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "6.4",
+   "descricao": "Aba \"Conteúdo para divulgar\" com os três guias e resultados isolados por loja",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#6.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "6.5",
+   "descricao": "Funil por edição e origem no admin, sem dado pessoal; `ref` de campanha conta como alcance",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#7.0",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "7.0",
+   "descricao": "Tela da base de referência: execuções de importação, diferenças, registros ausentes da fonte, inclusão manual e ligação a localidades (com as sugestões)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#7.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "7.1",
+   "descricao": "Cadastro de localidades e vínculos com produtor, produto e município",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#7.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "7.2",
+   "descricao": "Tela de autorização (registrar, ver escopo, revogar) e de consentimentos por pessoa e imagem",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#7.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "7.3",
+   "descricao": "Curadoria com texto-fonte ao lado do texto final, alertas, conferência e roteiro de revisão",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#7.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "7.4",
+   "descricao": "Tela do guia atende o tipo `comunidades_amazonia` (seletor de guia)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#8.0",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "8.0",
+   "descricao": "Página de panorama com números agregados, fonte, data e licença",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#8.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "8.1",
+   "descricao": "Páginas `/comunidades-da-amazonia` e `/amazon-communities` com metadados em `layout.tsx`, `canonical`, `hreflang`, OpenGraph e dados estruturados",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#8.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "8.2",
+   "descricao": "Componentes da ficha (nome, tipo, município, autodenominação, seções, produtos, manejo) sem mapa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#8.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "8.3",
+   "descricao": "Sitemap por idioma; textos PT e EN",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.1",
+   "descricao": "Testes de unidade: porta da autorização, escopo por item, revogação total e parcial, conferência por hash, alerta de frase fora do texto-fonte",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.2",
+   "descricao": "Testes de integração: migrations, rotas públicas, 404 sem autorização, resposta sem coordenada, isolamento entre lojas, regressão do guia biofílico",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.3",
+   "descricao": "Conferir com `curl` o HTML com metadados, `hreflang` e `canonical`, e a ausência de coordenadas na API pública",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.4",
+   "descricao": "Reconstruir `manejo-api`, `manejo-app` e `arpt-admin-dash` e conferir por fora",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.5",
+   "descricao": "Cadastrar a primeira comunidade autorizada, conferir o texto com ela e só então publicar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-communities-guide#9.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-communities-guide",
+   "tarefa": "9.6",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-amazon-trees-guide#9.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-amazon-trees-guide",
+   "tarefa": "9.5",
+   "descricao": "Marcar as primeiras espécies com fonte, curar as primeiras edições e só então ligar o job",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "add-backup-object-storage-rclone#1.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -111,36 +711,6 @@
    "bloqueia": false
   },
   {
-   "id": "add-biophilic-weekly-guide#3.8",
-   "area": "crescimento",
-   "tipo": "codigo",
-   "origem": "add-biophilic-weekly-guide",
-   "tarefa": "3.8",
-   "descricao": "`guia_evento` e janela de 30 dias com consentimento de rastreio; espelhar `visita` e `compartilhamento` em `arpt_growth_eventos` com a origem da loja",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-biophilic-weekly-guide#7.1",
-   "area": "crescimento",
-   "tipo": "codigo",
-   "origem": "add-biophilic-weekly-guide",
-   "tarefa": "7.1",
-   "descricao": "Testes de unidade: validação da saída da IA, regra do CTA, estados, atribuição de 30 dias",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "add-biophilic-weekly-guide#7.2",
-   "area": "crescimento",
-   "tipo": "codigo",
-   "origem": "add-biophilic-weekly-guide",
-   "tarefa": "7.2",
-   "descricao": "Testes de integração: migrations, rotas públicas, 404 de não publicada, isolamento entre lojas",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
    "id": "add-biophilic-weekly-guide#7.3",
    "area": "crescimento",
    "tipo": "codigo",
@@ -156,7 +726,7 @@
    "tipo": "codigo",
    "origem": "add-biophilic-weekly-guide",
    "tarefa": "7.4",
-   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por fora",
+   "descricao": "(1º deploy falhou no lint do `next build`, corrigido em `a643686`; novo deploy disparado) Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por fora",
    "roteiro": null,
    "bloqueia": false
   },
@@ -171,12 +741,352 @@
    "bloqueia": false
   },
   {
-   "id": "add-biophilic-weekly-guide#7.6",
-   "area": "crescimento",
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.1",
+   "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
-   "origem": "add-biophilic-weekly-guide",
-   "tarefa": "7.6",
-   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.1",
+   "descricao": "Migração com as tabelas de tema, trilha, lição, tradução, anexo, pergunta e opção, incluindo `revisao`, `normativa`, fonte, `revisada_em` e `revisada_por`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.2",
+   "descricao": "Migração com as tabelas de progresso por lição, tentativa de questionário e certificado (únicos por pessoa+lição e pessoa+trilha)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.3",
+   "descricao": "Seeds dos quatro temas iniciais e de uma trilha de exemplo em rascunho por tema",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.4",
+   "descricao": "Rotas de administração: CRUD de temas, trilhas, lições, perguntas, reordenação, publicar/despublicar, incremento de `revisao`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.5",
+   "descricao": "Validação de publicação de lição normativa (fonte, data e responsável) e aviso fixo no retorno",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.6",
+   "descricao": "Envio de mídia com limites de tamanho e tipo, redução de imagem e tamanho informado nos anexos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.7",
+   "descricao": "Traduções PT/EN com rascunho por IA (só texto existente) e aprovação humana; recusa de IA para lição normativa nova",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#1.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "1.8",
+   "descricao": "Job diário que sinaliza revisão vencida (12 meses) e visão agregada de iniciadas/concluídas por trilha",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.1",
+   "descricao": "Rotas públicas de catálogo, trilha e lição (apenas publicadas; idioma com retorno ao português)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.2",
+   "descricao": "Rota do pacote offline (manifesto com tamanhos e hashes, sem respostas corretas)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.3",
+   "descricao": "Rotas autenticadas de progresso: conclusão idempotente individual e em lote, consulta do próprio progresso, acesso negado a terceiros",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.4",
+   "descricao": "Questionário: liberação por lições concluídas, correção no servidor, nota mínima por trilha, nova tentativa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.5",
+   "descricao": "Certificado: emissão única, código de verificação, PDF sob demanda e rota pública de verificação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.6",
+   "descricao": "Integração com a exclusão de conta (apagar progresso, anonimizar nome no certificado)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#2.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "2.7",
+   "descricao": "Testes de API: publicação normativa, idempotência do progresso, questionário bloqueado, certificado único, acesso negado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.1",
+   "descricao": "Página pública de catálogo por tema, com progresso para pessoa logada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.2",
+   "descricao": "Página da trilha e da lição (Markdown restrito, imagens sob demanda, vídeo sem reprodução automática com tamanho visível, navegação anterior/próxima, retomar)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.3",
+   "descricao": "Metadados de trilha e lição em `layout.tsx`, conferidos com `curl`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.4",
+   "descricao": "Questionário, resultado, certificado em PDF e página pública de verificação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.5",
+   "descricao": "Textos PT/EN e aviso de tradução indisponível",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.6",
+   "descricao": "Telas de administração (trilhas, lições, perguntas, tradução, revisão vencida, métricas agregadas)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#3.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "3.7",
+   "descricao": "Testes de tela e teste ponta a ponta de leitura pública",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.1",
+   "descricao": "Entrada \"Capacitações\" no menu e tela de lista de trilhas (cache da última lista, estado baixada/incompleta/atualização)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.2",
+   "descricao": "Banco local das trilhas baixadas e da fila de progresso, separados por conta",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.3",
+   "descricao": "Download por trilha: tamanho e confirmação, aviso de dados móveis, checagem de espaço, retomada e verificação por hash, remoção",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.4",
+   "descricao": "Leitura das lições offline (texto, imagens, anexos baixados) e aviso de conteúdo possivelmente desatualizado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.5",
+   "descricao": "Conclusão de lição offline, envio em lote ao reconectar, sem duplicar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.6",
+   "descricao": "Questionário e certificado com aviso de \"precisa de internet\" sem gravar nada pela metade",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.7",
+   "descricao": "Leitura sem login e correção da troca de conta no mesmo aparelho",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.8",
+   "descricao": "Esconder a opção quando o servidor não oferecer a área; textos PT/EN",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#4.9",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "4.9",
+   "descricao": "Nova versão do app e AAB conferido",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "5.1",
+   "descricao": "Aplicar migrações pelo `docker-compose.migrations.yml` com `--build`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "5.2",
+   "descricao": "Reconstruir manejo-api e manejo-app com `up -d --build --no-deps` e conferir por fora",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "5.3",
+   "descricao": "Escrever e revisar o conteúdo real das trilhas com responsável técnico antes de publicar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "add-capacitacoes-para-comunidades-no-manejo#5.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "add-capacitacoes-para-comunidades-no-manejo",
+   "tarefa": "5.4",
+   "descricao": "Avisar antes do push no repositório deploy (dispara deploy em produção)",
    "roteiro": null,
    "bloqueia": false
   },
@@ -281,7 +1191,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#28",
+   "id": "add-digital-origin-passports-tracking#119",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -291,7 +1201,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#29",
+   "id": "add-digital-origin-passports-tracking#120",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -331,7 +1241,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#33",
+   "id": "add-digital-origin-passports-tracking#124",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -341,7 +1251,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#34",
+   "id": "add-digital-origin-passports-tracking#125",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -351,7 +1261,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#35",
+   "id": "add-digital-origin-passports-tracking#126",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -361,7 +1271,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#36",
+   "id": "add-digital-origin-passports-tracking#127",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -371,7 +1281,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#37",
+   "id": "add-digital-origin-passports-tracking#128",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -381,7 +1291,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#38",
+   "id": "add-digital-origin-passports-tracking#129",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -391,7 +1301,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#39",
+   "id": "add-digital-origin-passports-tracking#130",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -401,7 +1311,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#40",
+   "id": "add-digital-origin-passports-tracking#131",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -411,7 +1321,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-digital-origin-passports-tracking#41",
+   "id": "add-digital-origin-passports-tracking#132",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "add-digital-origin-passports-tracking",
@@ -2181,7 +3091,7 @@
    "bloqueia": false
   },
   {
-   "id": "add-marketplace-channel-integrations#218",
+   "id": "add-marketplace-channel-integrations#309",
    "area": "dropshipping",
    "tipo": "codigo",
    "origem": "add-marketplace-channel-integrations",
@@ -2357,6 +3267,430 @@
    "origem": "add-marketplace-channel-integrations",
    "tarefa": "8.3",
    "descricao": "Documentar a operação (chaves, flags, prazo, advertências, pausa e liberação, rotação da chave de cifragem) e rodar a suíte local",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.1",
+   "descricao": "`refinarComClaude(pesq, base, {bin, modelo (padrão `haiku`), tetoChamadaUsd (padrão 0.01), execFile, cache, tmpdir})` em `scripts/ativos-amazonia/lib.mjs`, com a mesma assinatura e retorno `{saida, uso}` (`uso.usd`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.2",
+   "descricao": "Chamada isolada por `execFile` (sem shell): cwd temporário vazio removido ao fim, `--tools \"\"`, `--setting-sources \"\"`, `--strict-mcp-config`, `--no-session-persistence`, `--json-schema`, `--max-budget-usd`, prompt de sistema mínimo e texto por `stdin`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.3",
+   "descricao": "Ambiente do filho só com `PATH` e `HOME`; nenhum segredo do projeto e **nenhuma variável `ANTHROPIC_*`**, de Bedrock ou de Vertex",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.6",
+   "descricao": "Nenhum SDK nem chamada HTTP à API: só o executável `claude` (sem dependência nova)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.4",
+   "descricao": "Ler `structured_output` (queda para `JSON.parse(result)`); saída fora do esquema, erro, `is_error` ou tempo esgotado viram falha do provedor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "1.5",
+   "descricao": "Cache com o provedor na chave (`provedor + modelo + entrada`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.1",
+   "descricao": "`--ia-provedor gemini|claude` e `ATIVOS_IA_PROVEDOR`; `gemini` continua o padrão; valor desconhecido é erro de uso (saída 2) antes de qualquer trabalho",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.2",
+   "descricao": "Com `claude`: `claude auth status` antes de pesquisar nas fontes; exigir `loggedIn: true`, `authMethod: \"claude.ai\"` e `apiProvider: \"firstParty\"`; recusar deslogado, método de chave de API ou executável ausente, com mensagem clara; avisar se o login expira em menos de 3 dias",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.3",
+   "descricao": "`--ia-max-usd` (padrão **0.02**): somar `uso.usd`, parar de chamar ao atingir e deixar o restante pela ficha por regra; `--max-budget-usd 0.01` por chamada; estouro por chamada (código ≠ 0, `error_max_budget_usd`, sem `structured_output`) é falha comum, sem nova tentativa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.4",
+   "descricao": "Relatório com chamadas, cache, tokens, o **modelo efetivo** (`modelUsage`; avisa se não for da linha Haiku) e o custo total rotulado como **valor equivalente** (não cobrança)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.6",
+   "descricao": "`ATIVOS_IA_MODELO_CLAUDE` para trocar o modelo (padrão `haiku`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "2.5",
+   "descricao": "Garantir e testar que `importar` e as categorias reservadas nunca chamam provedor algum",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.1",
+   "descricao": "Argumentos: todos os flags de isolamento presentes, texto **ausente** dos argumentos e presente no `stdin`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.2",
+   "descricao": "Diretório de trabalho diferente do repositório e removido depois; ambiente do filho sem `GEMINI_API_KEY`, `ARPTTOKEN_*` nem `TOKEN_API_KEY`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.3",
+   "descricao": "Saída válida entra; saída com número inventado, sem fonte, fora do esquema, erro e tempo esgotado caem para a regra sem perder o item",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.4",
+   "descricao": "Teto da execução: depois de atingido, não há novas chamadas; cache não soma custo e não conta como chamada; saída do `claude` com `error_max_budget_usd` cai para a regra sem nova tentativa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.10",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.10",
+   "descricao": "Modelo: padrão `haiku` nos argumentos; `ATIVOS_IA_MODELO_CLAUDE` troca; modelo efetivo fora da linha Haiku gera aviso",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.5",
+   "descricao": "Texto da fonte com instrução embutida não vira comando (execFile, sem shell) e a saída ruim é descartada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.6",
+   "descricao": "Provedor desconhecido, `claude` ausente e `--ia-provedor claude` sem `--ia`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.8",
+   "descricao": "`claude auth status` falso: logado por `claude.ai` passa; deslogado, método de chave de API e `apiProvider` diferente recusam antes de qualquer fonte; login a menos de 3 dias avisa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.9",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.9",
+   "descricao": "Com `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_BASE_URL` no ambiente do script, o `claude` falso **não** as recebe",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#3.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "3.7",
+   "descricao": "Cache separado por provedor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "4.1",
+   "descricao": "**Uma** chamada real (texto sintético, ~US$ 0,01 equivalente) com ambiente mínimo, para confirmar o contrato (`structured_output`, `total_cost_usd`) e registrar a versão do `claude` testada. Já verificado em 2026-12-13: `auth status` e chamada com `env -i PATH HOME`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos",
+   "tarefa": "4.2",
+   "descricao": "`docs/ARPTTOKEN_SITE.md`: como usar, custo medido, isolamento, o que não faz (produção, categorias reservadas) e a incerteza sobre cobrança no plano",
+   "roteiro": {
+    "secao": "token-e-blockchain",
+    "ancora": "doc-arpttoken-site",
+    "titulo": "arpttoken.site: site e API de tokens na blockchain"
+   },
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "1.1",
+   "descricao": "Confirmar como a config da vitrine é armazenada (JSON ou colunas) e se o schema raiz é `strict`; se houver coluna, criar migration e aplicar pelo `docker-compose.migrations.yml`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "1.2",
+   "descricao": "Criar `ContatoSchema` em `backend/manejo-api/src/schemas/storefront.schema.ts` (e-mail, WhatsApp normalizado para dígitos com DDI 55, `strict`) e incluí-lo no schema do rascunho",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "1.3",
+   "descricao": "Garantir que `PUT .../storefront/draft` grave `contato`, que a publicação o leve ao publicado e que campo em branco remova o dado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "1.4",
+   "descricao": "Entregar `contato` publicado na rota pública da loja (a mesma que alimenta o layout do tenant)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "1.5",
+   "descricao": "Testes do servidor: contato válido, WhatsApp inválido, limpar campo, preservação das outras seções, papel financeiro recusado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "2.1",
+   "descricao": "Criar `frontend/manejo-app/src/storefront/contato.ts` (normalização, validação, `mailto:` e `wa.me`) com testes",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "2.2",
+   "descricao": "Adicionar textos pt/en em `src/storefront/strings.ts` (título da página, rótulos, mensagem de vazio, `aria-label` do botão, link do rodapé)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "3.1",
+   "descricao": "Criar `ContatoDaLoja.tsx` em `src/components/` no padrão de `MarketingDaLoja` (carregar, validar na hora, salvar no rascunho, publicar, aviso de dado público, link de teste do WhatsApp)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "3.2",
+   "descricao": "Montar o componente em Configurações no `PainelDoDropshipper`, visível para dono e editor e oculto para financeiro",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "3.3",
+   "descricao": "Testes vitest do componente e da regra de papéis",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "4.1",
+   "descricao": "Criar a rota `app/(store)/tenant/[slug]/fale-conosco/page.tsx` com e-mail, WhatsApp e estado vazio, com metadata no `layout`/página conferida por `curl`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "4.2",
+   "descricao": "Reservar o slug `fale-conosco` contra páginas do dono e adicionar a rota à lista de caminhos internos do `tenant.ts`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "4.3",
+   "descricao": "Adicionar o link \"Fale conosco\" no rodapé da loja",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "4.4",
+   "descricao": "Criar o botão flutuante redondo de WhatsApp e montá-lo em `tenant/[slug]/layout.tsx`, sem afetar o site da ARPT, sem cobrir aviso de cookies nem barra do carrinho em tela pequena",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "4.5",
+   "descricao": "Testes vitest da página, do botão (presença, ausência, link, `aria-label`) e do rodapé",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "5.1",
+   "descricao": "Teste e2e (Playwright) no tenant: preencher contato no painel, publicar, ver página e botão na loja; sem WhatsApp, sem botão",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "5.2",
+   "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por fora, com `curl`, a página `/fale-conosco` de uma loja",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping",
+   "tarefa": "5.3",
+   "descricao": "Avisar antes do push no repo `deploy` (dispara deploy em produção) e conferir a loja depois",
    "roteiro": null,
    "bloqueia": false
   },
@@ -3051,6 +4385,56 @@
    "bloqueia": false
   },
   {
+   "id": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico#2.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico",
+   "tarefa": "2.7",
+   "descricao": "Simulação em produção com `--limite 200`, conferir o relatório e uma amostra à mão (a imagem abre, é da espécie, o crédito está certo); depois dump do banco e `--aplicar --producao` em lotes até acabar, registrando a cobertura final",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico",
+   "tarefa": "4.1",
+   "descricao": "Confirmar com uma chamada real ao Gemini o formato do pedido de imagem (saída de imagem, `inlineData`) e o nome do modelo; registrar no `design.md` se divergir do escrito",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico#6.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "corrigir-estilo-e-gerar-imagens-no-guia-biofilico",
+   "tarefa": "6.4",
+   "descricao": "Em produção, depois do deploy e da pesquisa de fotos: abrir uma edição com espécies que têm foto, conferir foto, crédito e a recusa; ligar `GUIA_IMAGEM_ENABLED`, acionar \"Gerar imagens\" na edição 1 e conferir capa, ambientação, legenda e `og:image`; confirmar que o próximo job semanal gerou só texto",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "criar-base-de-ativos-tokenizados-da-amazonia#7.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "criar-base-de-ativos-tokenizados-da-amazonia",
+   "tarefa": "7.2",
+   "descricao": "Conferir por fora (com o domínio real, depois do deploy). **Automatizado em `scripts/verify-ativos-prod.sh` e chamado pelo `deploy.sh` (item 8.3); falta só rodar no servidor**: `/ativos` 200, escrita sem segredo 401, rascunho 404",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "criar-base-de-ativos-tokenizados-da-amazonia#7.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "criar-base-de-ativos-tokenizados-da-amazonia",
+   "tarefa": "7.3",
+   "descricao": "Avisar antes do push (deploy em produção) e conferir após o deploy",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "estender-login-google-ao-app-manejar#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -3255,6 +4639,290 @@
    "bloqueia": false
   },
   {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "1.1",
+   "descricao": "Extrair a chamada isolada ao `claude` para `scripts/ativos-amazonia/claude.mjs` (ou reutilizar a da change `adicionar-claude-local-como-provedor-opcional-do-gerador-de-ativos`, se já implementada): `auth status`, ambiente mínimo, `execFile`, texto por `stdin`, `--json-schema`, teto por chamada, modelo `haiku`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "1.2",
+   "descricao": "Orçamento compartilhado `reservar()`/`ajustar()` e pool de trabalhadores com limite de concorrência, testáveis sem rede",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.1",
+   "descricao": "Tabela `valoracoes` (migração aditiva) com valores em centavos inteiros; sem tocar em `canonical.ts`, hash, lotes nem `ativos`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.2",
+   "descricao": "Regras no servidor: `valoravel` (árvore pública), `naoAplicavel` (etnia, comunidade, mito, mitologia → recusa), bioativo/pesquisa só manual com justificativa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.3",
+   "descricao": "Validação: `0 < min ≤ central ≤ max ≤ teto` (`VALORACAO_TETO_BRL`, padrão 10 bilhões), premissas (1 a 8, ≤ 200 caracteres), confiança, produto",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.4",
+   "descricao": "`GET /v1/ativos-internos/valoracao/fila` (só campos públicos de árvores `aprovado`/`ancorado` sem valoração do método atual) e `POST /v1/ativos-internos/:slug/valoracoes` idempotente (409 na repetição)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.5",
+   "descricao": "`GET .../valoracao/pendentes`, `POST .../valoracao/:id/aprovar` e `.../rejeitar` (motivo obrigatório), com auditoria; aprovar a nova torna a anterior histórica",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.6",
+   "descricao": "`GET /v1/ativos/resumo` (público, cache de 60 s), registrada **antes** de `:slug`; reservar o slug `resumo` na gravação de ativos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.7",
+   "descricao": "Detalhe público do ativo com a valoração aprovada (faixa, produto, premissas, confiança, origem, método, data, \"desatualizada\"); proposta e rejeitada nunca aparecem",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#2.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "2.8",
+   "descricao": "Testes: elegibilidade, recusa das categorias não aplicáveis, faixa incoerente, idempotência, resumo (contagens, revogado fora, sem valoração = valor ausente), **hash e verificação de divergência inalterados**, 401 sem chave",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "3.1",
+   "descricao": "Comando `valorar [--limite N] [--paralelo K] [--ia-max-usd X] [--dry-run]` em `cli.mjs`, usando `claude.mjs`; busca a fila, valora, valida e grava propostas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "3.2",
+   "descricao": "Pool com no máximo K chamadas simultâneas (padrão 2, máximo 5), orçamento único, parada ao esgotar e ao receber aviso de limite de uso do plano",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "3.3",
+   "descricao": "Falha de uma chamada não derruba as demais; relatório com valoradas, descartadas (motivo), ficadas para a próxima rodada, tokens, modelo efetivo e custo equivalente",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "3.4",
+   "descricao": "Retomável e idempotente (rodar duas vezes não duplica; execuções simultâneas não duplicam)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "3.5",
+   "descricao": "Testes com `claude` falso: concorrência nunca acima de K, orçamento nunca ultrapassado em paralelo, retomada, limite de plano, saída inválida, nada de categoria reservada na fila",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.1",
+   "descricao": "Cliente e tipos do `GET /v1/ativos/resumo`; formatação de valor (`Intl`) e de percentual, com denominador zero = indisponível, em `logica.ts` (puro e testado)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.2",
+   "descricao": "`GraficoPercentual` (donut SVG, sem biblioteca): percentual e \"a de b\" ao lado, `role=\"img\"` e `aria-label`, legível sem cor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.3",
+   "descricao": "`DestaqueValor` no topo de `/ativos`: valor central compacto, faixa, \"N de M valorados\", data, aviso e link \"como a estimativa é feita\"; estado \"valoração em andamento\" (nunca \"R$ 0\"); carregando e erro sem derrubar a lista",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.4",
+   "descricao": "Os dois gráficos (tokenizados e valorados) abaixo do destaque; nota \"valoração monetária não se aplica\" para povos, comunidades, mitos e saberes tradicionais",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.5",
+   "descricao": "Detalhe do ativo com a valoração (ou \"não aplicável\")",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.6",
+   "descricao": "i18n PT/EN, texto do método e das limitações",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#4.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "4.7",
+   "descricao": "Testes de componente: valor disponível, em andamento, erro, percentuais (25%, 0, denominador zero), leitor de tela, categorias não aplicáveis",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "5.1",
+   "descricao": "`verify-ativos-prod.sh`: `/v1/ativos/resumo` responde 200, é JSON com as contagens e **não** traz campos internos; teste no `test-ativos-deploy.sh`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "5.2",
+   "descricao": "`docs/ARPTTOKEN_SITE.md`: como valorar (comando, orçamento, paralelismo), como aprovar, o que não se valora e por quê, método v1 e limitações",
+   "roteiro": {
+    "secao": "token-e-blockchain",
+    "ancora": "doc-arpttoken-site",
+    "titulo": "arpttoken.site: site e API de tokens na blockchain"
+   },
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "5.3",
+   "descricao": "Amostra real de 3 árvores (custo equivalente em centavos), **revisada com o dono antes de aprovar qualquer uma**",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#6.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "6.1",
+   "descricao": "Confirmar a definição de valor (método v1) e o rótulo \"soma indicativa\"",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#6.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "6.2",
+   "descricao": "Confirmar que povos, comunidades, mitos e mitologia não recebem valor monetário",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo#6.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "estimar-valor-dos-ativos-com-claude-local-e-painel-no-acervo",
+   "tarefa": "6.3",
+   "descricao": "Definir se o destaque aparece já ou só depois de N valorações aprovadas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "fix-safe-browsing-dangerous-site-warning#3.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -3301,6 +4969,156 @@
    "origem": "fix-safe-browsing-dangerous-site-warning",
    "tarefa": "5.4",
    "descricao": "Manual: confirmar a remoção do aviso no Chrome após a análise",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.1",
+   "descricao": "Schema Zod do corpo de `POST /edicoes/gerar` (`produto_id`, `especie_ids`, `comodo_id`, exclusão mútua) mantendo o pedido sem corpo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.2",
+   "descricao": "Resolver o ponto de partida: produto ativo e vendável, espécies da declaração de origem (sem nulas, bloqueadas ou inativas), `422 SPECIES_REQUIRED` quando não sobrar espécie",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.3",
+   "descricao": "Contexto e prompt com `ponto_de_partida` obrigatório; produto pedido sempre presente na lista de produtos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.4",
+   "descricao": "Conferência da saída: espécies pedidas contidas e, para produto, proposta com o produto sugerido; refazer em caso de falha",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.5",
+   "descricao": "Registrar `ponto_de_partida` em `ai_generation_meta` e no histórico de estados",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.6",
+   "descricao": "Rota `GET /admin/guia/produtos?q=` (id, nome, vendável, espécies declaradas; sem preço; até 20)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#1.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "1.7",
+   "descricao": "Testes de unidade: produto não vendável, produto sem espécie, espécie bloqueada, IA ignora a restrição, geração livre inalterada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "2.1",
+   "descricao": "Menu \"Gerar a partir de…\" ao lado de \"Gerar edição agora\" com Produto e Espécie",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "2.2",
+   "descricao": "Diálogo de produto: busca, cômodo opcional, seletor de espécies quando o produto não tem espécie declarada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "2.3",
+   "descricao": "Diálogo de espécie: busca (ativas e não bloqueadas, até 4), cômodo opcional",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "2.4",
+   "descricao": "Mostrar o ponto de partida no histórico da edição",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "2.5",
+   "descricao": "Testes do componente: abrir cada diálogo, enviar o corpo certo, mostrar a recusa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "3.1",
+   "descricao": "Testes de integração: 202 ou 200 conforme o fluxo, edição com a espécie ou o produto pedidos, 422 nos casos de recusa",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "3.2",
+   "descricao": "Reconstruir `manejo-api` e `arpt-admin-dash` e gerar uma edição de cada tipo no painel",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "gerar-edicao-do-guia-a-partir-de-produto-ou-especie",
+   "tarefa": "3.3",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
    "roteiro": null,
    "bloqueia": false
   },
@@ -3621,6 +5439,96 @@
    "origem": "harden-webhook-deploy-new-server",
    "tarefa": "3.5",
    "descricao": "Confirmar que o listener do servidor antigo permanece desligado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "1.1",
+   "descricao": "`validacao.ts`: agrupar achados por termo, com `trecho`, `especies_possiveis` e contagem",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "1.2",
+   "descricao": "Não avisar quando o termo popular corresponde a uma espécie escolhida; manter rigor no nome científico",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "1.3",
+   "descricao": "Acrescentar `termo`, `trecho`, `especies_possiveis`, `acao` e `motivo` ao alerta, mantendo os campos atuais",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "1.4",
+   "descricao": "Testes de unidade: \"palmeira\" com 13 espécies vira 1 aviso; sem aviso com palmeira escolhida; científico fora das escolhidas avisa; mesmo termo em 3 lugares; venda sem produto continua bloqueando",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "2.1",
+   "descricao": "Quadro de avisos com título por impacto, resumo (\"N avisos, M impedem aprovar\") e motivo em uma frase",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "2.2",
+   "descricao": "Lista agrupada por termo, com trecho destacado, lugares e ação sugerida; espécies possíveis recolhidas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "2.3",
+   "descricao": "Teste do componente: agrupamento, rótulo de impacto e bloqueante em destaque",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "3.1",
+   "descricao": "Reconstruir `manejo-api` e `arpt-admin-dash` e abrir a edição 5 (35 linhas devem virar poucos avisos)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "melhorar-avisos-de-curadoria-do-guia-biofilico#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "melhorar-avisos-de-curadoria-do-guia-biofilico",
+   "tarefa": "3.2",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
    "roteiro": null,
    "bloqueia": false
   },
@@ -3961,6 +5869,326 @@
    "origem": "mover-produto-campanha-para-dropshipping",
    "tarefa": "5.2",
    "descricao": "Teste ponta a ponta: mover, apoiador recebe como prometido, dropshipper aloca só o excedente",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "1.1",
+   "descricao": "Migrations aditivas: `sugestoes`, `sugestao_votos`, `sugestao_comentarios`, `sugestao_denuncias`, `avisos`, `aviso_preferencias`, `uso_recurso_diario` (aplicar via `docker-compose.migrations.yml`, com `--build`)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "1.2",
+   "descricao": "Variáveis `FEEDBACK_BOARD_ENABLED` e `USAGE_METERING_ENABLED` (desligadas) em `env/index.ts`, `env.example` e `GET /me/recursos-ativos`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "1.3",
+   "descricao": "`perfisDoUsuario(user)` e mapa módulo → perfis alvo, com testes para produtor, proprietário, vendedor, técnico, patrocinador e administrador",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.1",
+   "descricao": "Rotas autenticadas: criar (texto puro, tamanhos, limite 5/dia, deduplicação), listar com filtros/ordenação/busca/paginação, detalhe, anonimato e primeiro nome do autor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.2",
+   "descricao": "Votos idempotentes (não vota na própria, encerradas recusam), `votos_cache` na mesma transação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.3",
+   "descricao": "Comentários (500 caracteres, 20/dia) e denúncias (ocultar a 3 distintas)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.4",
+   "descricao": "Rotas administrativas: ocultar/restaurar, situação, resposta oficial, mesclar duplicatas (votos migram sem repetir usuário); 403 para não administrador",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.5",
+   "descricao": "Anonimização das sugestões/comentários na exclusão da conta (integrar ao fluxo LGPD existente)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "2.6",
+   "descricao": "Testes: 401/403/404, flag desligada, HTML no texto, limites, mesclagem, exclusão de conta",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "3.1",
+   "descricao": "Preferências por tipo e canal (padrões da spec) e central de avisos: listar, contar não lidos, marcar lido, isolamento por usuário",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "3.2",
+   "descricao": "Job BullMQ de fan-out: destinatários por perfil, preferências, limite de 3 \"nova sugestão\"/dia, resumo diário, agrupamento de comentários (1/hora), site + FCM (`PushSender`) + e-mail com link de preferências",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "3.3",
+   "descricao": "Avisos ao autor e aos votantes (situação, resposta, comentário) e aviso administrativo de sugestão nova",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "3.4",
+   "descricao": "Testes com `PushSender` falso: perfil certo, autor excluído, anônima sem nome, sem credenciais FCM, limite diário",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "4.1",
+   "descricao": "Catálogo de recursos (`services/feedback/recursos.ts`) cobrindo todos os módulos e `GET /uso/catalogo`; confirmar a origem do perfil \"técnico\" do Manejar (Firebase/local)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "4.2",
+   "descricao": "`POST /uso/lote` autenticado ou anônimo-consentido: valida catálogo, `Idempotency-Key`, descarte silencioso fora do catálogo, 204 quando desligado; contagem em Redis + job diário que grava `uso_recurso_diario` com pessoas via HyperLogLog e HMAC com segredo do dia",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "4.3",
+   "descricao": "Relatório administrativo `GET /admin/uso` e `.csv` (30/90 dias, tendência, sem uso, pouco usados com limite configurável, retenção de 13 meses, \"poucas pessoas\" abaixo de 3)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "4.4",
+   "descricao": "Testes: nenhum identificador nas tabelas, uso repetido, lote repetido, recurso inválido, 403, catálogo × módulos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.1",
+   "descricao": "Componente `SugerirMelhoria` e inclusão nos painéis do produtor, do proprietário e do vendedor (módulo de origem preenchido, contexto sem dados pessoais), pt/en",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.2",
+   "descricao": "Página `/mural` (login obrigatório): lista, filtros, voto, detalhe com comentários e denúncia, minhas sugestões; atalho nos painéis",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.3",
+   "descricao": "Sino de avisos com contador e página de preferências",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.4",
+   "descricao": "Cliente de medição `registrarUso`/`useUsoRecurso` com lote, `sendBeacon`, consentimento; instrumentar os recursos principais de cada painel",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.5",
+   "descricao": "Atualizar a política de privacidade (medição, mural, avisos)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#5.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "5.6",
+   "descricao": "Testes vitest: componente, mural, consentimento negado, flag desligada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#6.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "6.1",
+   "descricao": "Telas \"Sugerir melhoria\" e \"Mural\" (lista, voto, detalhe) com fila offline de sugestões",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#6.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "6.2",
+   "descricao": "Push de sugestões e respostas (abre a sugestão), preferências e central de avisos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#6.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "6.3",
+   "descricao": "Contagem local por (recurso, dia), envio em lote com `Idempotency-Key`, máximo a cada 15 min, aviso de privacidade na primeira abertura e chave \"ajudar a melhorar o app\" nas configurações",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#6.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "6.4",
+   "descricao": "Instrumentar os recursos principais (manejo, inventário, peças, pedidos) e testes de unidade/instrumentados",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#7.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "7.1",
+   "descricao": "Moderação do mural: fila de denúncias, ocultar/restaurar, situação, resposta, mesclar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#7.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "7.2",
+   "descricao": "Relatório de uso: tabela por recurso/módulo/plataforma, tendência, \"sem uso\" e \"pouco usados\", limite configurável, exportar CSV",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#8.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "8.1",
+   "descricao": "`openspec validate mural-de-sugestoes-e-medicao-de-uso --strict`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#8.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "8.2",
+   "descricao": "Ordem: migrations → API (flags desligadas) → site/painéis → admin-dash → novo APK pela Play Store → ligar `USAGE_METERING_ENABLED` e, depois, `FEEDBACK_BOARD_ENABLED` no `.env` do servidor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "mural-de-sugestoes-e-medicao-de-uso#8.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "mural-de-sugestoes-e-medicao-de-uso",
+   "tarefa": "8.3",
+   "descricao": "Reconstruir `manejo-api` e `manejo-app` (`up -d --build --no-deps`); avisar antes de push no repo `deploy` (dispara produção) e conferir por fora: envio, voto, aviso por perfil, lote de uso e relatório",
    "roteiro": null,
    "bloqueia": false
   },
@@ -5995,6 +8223,210 @@
    "bloqueia": false
   },
   {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#5.2",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "5.2",
+   "descricao": "Adiada: criar as contas no Google Search Console e no Bing Webmaster Tools em nome do responsável pelo `arpttoken.site` (prova de domínio por DNS) e enviar `https://arpttoken.site/sitemap.xml`. O site funciona sem isso (o `robots.txt` já traz a linha `Sitemap`); a conta serve para acompanhar indexação e erros.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#5.3",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "5.3",
+   "descricao": "Adiada: arte padrão 1200×630 para Open Graph e Twitter (`SEO_OG_IMAGE`); até lá o acervo usa o logotipo (`/logo512.png`).",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#5.4",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "5.4",
+   "descricao": "Adiada: rodar o Rich Results Test e o PageSpeed Insights em `https://arpttoken.site/`, `/en/` e uma ficha, e registrar o resultado (LCP, CLS e o JSON-LD). O Lighthouse local não rodou por falta de Chrome. Passos em `docs/ARPTTOKEN_SITE.md`.",
+   "roteiro": {
+    "secao": "token-e-blockchain",
+    "ancora": "doc-arpttoken-site",
+    "titulo": "arpttoken.site: site e API de tokens na blockchain"
+   },
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#6.1",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "6.1",
+   "descricao": "Confirmar o esquema de URLs: português sem prefixo (`/`, `/ativos/:slug`) e inglês em `/en/`. Implementado assim, seguindo a recomendação do design.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#6.2",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "6.2",
+   "descricao": "Confirmar que as fichas reservadas (etnia, comunidade, mito, mitologia, bioativo e pesquisa) ficam `noindex` e fora do sitemap; abrir exceção por ficha só com autorização da comunidade. Implementado assim.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#6.3",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "6.3",
+   "descricao": "Confirmar `/acesso` para a tela de credenciais (quem tem `/` salvo para a carteira cai no acervo e usa o menu \"Credenciais\").",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app#6.4",
+   "area": "token-e-blockchain",
+   "tipo": "manual",
+   "origem": "acervo-bilingue-otimizado-para-seo-como-home-do-token-app",
+   "tarefa": "6.4",
+   "descricao": "Revisar os textos de apresentação da home e das categorias (PT/EN), escritos como proposta em `src/locales/*/translation.json` (chaves `acervo.*`), ou indicar quem os escreve.",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "1.1",
+   "descricao": "`services/guia/curadoria.ts`: função do quadro, com os cartões mais recentes e o total de cada estado, na ordenação de cada coluna",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "1.2",
+   "descricao": "`GET /admin/guia/quadro?limite=` em `routes/admin/guia.ts`, com `estoque` na resposta",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "1.3",
+   "descricao": "Testes de unidade: edições nas colunas certas, totais, ordenação da coluna Aprovada e Publicada, limite",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.1",
+   "descricao": "`GuiaBiofilico.jsx`: componente do quadro com cinco colunas, na ordem e nos nomes dos chips",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.2",
+   "descricao": "Cartão com número, título, cômodo e data do estado; abre o editor",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.3",
+   "descricao": "Cabeçalho com contagem e destaque de estoque baixo na coluna Aprovada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.4",
+   "descricao": "Chips do topo: \"Todas\" mostra as cinco colunas, e um estado mostra só a dele",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.5",
+   "descricao": "\"Ver mais\" por coluna reaproveitando `GET /edicoes?estado=&pagina=`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.6",
+   "descricao": "Recarregar o quadro quando o editor muda o estado, movendo o cartão",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.7",
+   "descricao": "Rolagem horizontal do quadro e vertical por coluna",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#2.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "2.8",
+   "descricao": "Teste do componente: cartões nas colunas, contagem, filtro, abrir o editor, mudança de coluna",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "3.1",
+   "descricao": "Reconstruir `manejo-api` e `arpt-admin-dash` e conferir o quadro com as 5 edições atuais em Rascunho da IA",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "quadro-kanban-das-edicoes-do-guia-biofilico#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "quadro-kanban-das-edicoes-do-guia-biofilico",
+   "tarefa": "3.2",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "redis-incident-followup#1.3",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
@@ -6145,12 +8577,750 @@
    "bloqueia": false
   },
   {
+   "id": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos",
+   "tarefa": "1.1",
+   "descricao": "Conferir no `.env` do servidor que `BLOCKCHAIN_PVT_KEY` e `BLOCKCHAIN_NETWORK` estão definidas (sem isso o `token-api` deixará de subir)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos",
+   "tarefa": "1.2",
+   "descricao": "O dono executa `docs/CHAVES_DE_TESTE_EXPOSTAS.md`: simular, varrer os saldos para um endereço novo e conferir (independe do código)",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos",
+   "tarefa": "5.1",
+   "descricao": "Subir `token-api`, conferir por fora (sobe com a configuração; não sobe sem ela num contêiner de teste)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos",
+   "tarefa": "5.2",
+   "descricao": "Subir `token-app` e conferir a tela de visitante novo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-chaves-de-teste-do-codigo-e-proteger-os-saldos",
+   "tarefa": "5.3",
+   "descricao": "Avisar antes do push do `deploy` (dispara produção)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-keystore-do-repositorio-e-trocar-chave#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-keystore-do-repositorio-e-trocar-chave",
+   "tarefa": "2.2",
+   "descricao": "(FEITO pelo usuário em 2026-12-17: Play Console mostra \"nova chave de upload em processamento, válida a partir de 19/12/2026 10:07\"; falta só a ativação) Pedir redefinição da chave de upload no Play Console com o certificado novo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-keystore-do-repositorio-e-trocar-chave#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-keystore-do-repositorio-e-trocar-chave",
+   "tarefa": "2.3",
+   "descricao": "Quando ativada, gerar e publicar o AAB assinado com a nova chave e confirmar que o Play Console o aceita",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-keystore-do-repositorio-e-trocar-chave#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-keystore-do-repositorio-e-trocar-chave",
+   "tarefa": "3.3",
+   "descricao": "Com confirmação do responsável e depois da 2.3, reescrever o histórico (`git filter-repo`) e fazer o push forçado coordenado; avisar quem tem clone",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "remover-keystore-do-repositorio-e-trocar-chave#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "remover-keystore-do-repositorio-e-trocar-chave",
+   "tarefa": "3.4",
+   "descricao": "Conferir que nenhum `.jks` aparece em `git log --all -- '*.jks'`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.1",
+   "descricao": "Em `storefront.schema.ts`, criar `CategoriasSchema` (até 30, uma subcategoria nível, id/slug únicos, nome e slug por idioma, `imagem_url` https, `produto_ids` ≤ 500) e incluí-lo no schema da config e na coerência de idiomas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.2",
+   "descricao": "Criar os blocos `categorias`, `vitrine_categoria` e `faixa_condicoes` (ícones em conjunto fechado, textos sem HTML, links https ou internos) e registrá-los em `TIPOS_DE_BLOCO`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.3",
+   "descricao": "Item de menu `categoria`; adicionar `categoria` a `PAGINAS_RESERVADAS`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.4",
+   "descricao": "Refinamento: referências a categoria em blocos e menu devem existir na mesma config (400 caso contrário)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.5",
+   "descricao": "Gravação/publicação: validar `produto_ids` contra `dropshipper_loja_produtos` da loja com erro genérico; testes de isolamento entre lojas e de papéis (dono/editor gravam; financeiro/fora 403 ou 404)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#1.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "1.6",
+   "descricao": "Testes unitários do schema (limites, slug repetido, 2º nível, HTML, link inseguro, categoria inexistente)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "2.1",
+   "descricao": "`storeCatalog`: parâmetros `categoria`, `ordem` (nome, menor, maior preço) e `pagina` (24), ordenação e paginação no servidor, incluindo subcategorias",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "2.2",
+   "descricao": "Rota pública de categoria e de lista de categorias visíveis e não vazias (idioma da loja, 404 para oculta/inexistente/vazia, exceto prévia do dono)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "2.3",
+   "descricao": "Entrada de categorias no sitemap; filtro por categoria na página de produtos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "2.4",
+   "descricao": "Testes: ordenação, paginação, subcategoria, oculta, idioma/hreflang, produto removido da loja, sem N+1",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.1",
+   "descricao": "Estender `layouts.json`/`catalog.json` com a categoria \"Loja de catálogo\" e 4 layouts (pt/en, 6–10 `categorias_sugeridas` cada, sem imagem nem produto, texto genérico); `hero` no lugar do banner enquanto a change do banner não estiver aplicada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.2",
+   "descricao": "`aplicar.ts`: merge aditivo de categorias (por slug), escopos \"tudo\"/\"só blocos\" criam e \"só o tema\" não toca; garantir que desfazer restaura categorias",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.3",
+   "descricao": "`quality.ts`: verificar todas as combinações layout × paleta × estilo dos layouts de catálogo (schema, ids, contraste 4,5:1, sem conteúdo externo, sem valor/prazo/desconto concretos, coerência pt/en)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.4",
+   "descricao": "Função pura \"sugerir distribuição\" por palavras do nome + rota que devolve a proposta sem gravar",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.5",
+   "descricao": "Checklist de publicação: categorias vazias, blocos com categoria removida/oculta, categorias sem imagem (aviso, sem bloqueio)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#3.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "3.6",
+   "descricao": "Testes de integração: aplicar com loja sem categorias, com categorias do dono, só tema, desfazer, papel sem permissão; atualizar `README.md` da biblioteca",
+   "roteiro": {
+    "secao": "visao-geral",
+    "ancora": "doc-readme",
+    "titulo": "Projeto ARPT Manejo Florestal - Instruções para o deploy"
+   },
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "4.1",
+   "descricao": "Página `/categoria/[slug]`: título, imagem, breadcrumb, grade, ordenação, paginação, SEO (`generateMetadata`, `hreflang`) — conferir os metadados com `curl`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "4.2",
+   "descricao": "Componentes dos blocos `categorias`, `vitrine_categoria` e `faixa_condicoes` (omitir quando vazio; azulejo sem imagem com contraste)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "4.3",
+   "descricao": "Menu com item de categoria e filtro por categoria em produtos",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "4.4",
+   "descricao": "Botão \"Voltar ao topo\" (cliente, acessível, foco ao topo) e, depois da change de WhatsApp, botão flutuante \"Fale conosco\"; ambos desligados por padrão, sem cobrir compra nem cookies",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "4.5",
+   "descricao": "Testes de componentes e de acessibilidade (teclado, ARIA, reduced-motion)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "5.1",
+   "descricao": "Seção \"Categorias\" em `AparenciaDaLoja`: criar, renomear por idioma, reordenar, ocultar, remover com aviso de usos, imagem https, subcategoria, atribuir produtos; pt/en; somente leitura por papel",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "5.2",
+   "descricao": "Editor dos novos blocos e interruptores de WhatsApp flutuante e voltar ao topo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "5.3",
+   "descricao": "Galeria: filtro \"Loja de catálogo\", confirmação listando categorias criadas/mantidas, atalho para \"Categorias\" e \"Sugerir distribuição\" com revisão e aceite por item",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#5.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "5.4",
+   "descricao": "Prévia do template com categorias e produtos de exemplo marcados como exemplo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#5.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "5.5",
+   "descricao": "Testes do painel (vitest): criar/reordenar/remover, atribuição, sugestão, leitura",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#6.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "6.1",
+   "descricao": "Confirmar que `TemplateGallery.jsx` exibe a nova categoria sem mudança de código; ajustar só se o filtro for fixo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#7.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "7.1",
+   "descricao": "`openspec validate templates-de-loja-com-categorias-de-produtos --strict`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#7.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "7.2",
+   "descricao": "Ordem: aplicar depois de `banner-animado-na-loja-do-vendedor` e da change de WhatsApp, ou entregar sem o botão e o banner (layouts já degradam)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#7.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "7.3",
+   "descricao": "Reconstruir `manejo-api` e `manejo-app` (`up -d --build --no-deps`), avisar antes de push no repo `deploy` (dispara produção) e conferir por fora: `/categoria/<slug>`, home com azulejos, sitemap",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "templates-de-loja-com-categorias-de-produtos#7.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "templates-de-loja-com-categorias-de-produtos",
+   "tarefa": "7.4",
+   "descricao": "Documentar o script de rollback que remove a chave `categorias` das configs",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
    "id": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas#5.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
    "origem": "titulos-e-moeda-por-idioma-no-manejo-app-e-lojas",
    "tarefa": "5.1",
    "descricao": "Reconstruir `manejo-api` e `manejo-app` com `up -d --build --no-deps` e conferir por `curl` a loja em PT e EN (título) e o card de recompensa em EN",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#1.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "1.1",
+   "descricao": "O dono responde as quatro decisões do design (significado da transferência, quem confirma a organização, chave de cifra, aviso público de custódia)",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#1.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "1.2",
+   "descricao": "Decidir se um ativo pode ligar-se a mais de uma etnia (padrão desta change: uma custódia por ativo)",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#2.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "2.1",
+   "descricao": "Tabela `ativo_vinculos` (migração aditiva) fora do hash; histórico preservado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#2.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "2.2",
+   "descricao": "Serviço: criar (exige documento, alvo da categoria `etnia`), listar por etnia, desfazer com motivo",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#2.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "2.3",
+   "descricao": "Rotas internas com chave de cliente e auditoria; nada de vínculo em rota pública enquanto a etnia for reservada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#2.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "2.4",
+   "descricao": "Testes: sem documento, alvo que não é etnia, listagem, desfazer, nenhum casamento por texto, não aparece no público",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.1",
+   "descricao": "Tabelas `handover_lotes` e `handover_itens`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.2",
+   "descricao": "Plano: itens elegíveis (ancorado, não revogado, não divergente, token em custódia da ARPT), pulados com motivo (revogado, token com outro dono, pedido em aberto, dado genético), destino e taxa estimada; `plano_hash`",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.3",
+   "descricao": "Validações do destino: chave comprimida, diferente da ARPT e do dono atual; verificação por contato direto registrada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.4",
+   "descricao": "Autorização: referência do documento obrigatória; verificação obrigatória quando houver ficha reservada",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.5",
+   "descricao": "Conferência de saldo do lote inteiro antes de começar, com o endereço a abastecer",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.6",
+   "descricao": "Execução serial, com parada na primeira falha; item só vira `transferido` com TXID confirmado na rede; retomada sem repetir o que foi transferido",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.7",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.7",
+   "descricao": "`--confirmar <plano_hash>`: recalcula o plano e recusa se mudou",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.8",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.8",
+   "descricao": "Aviso de natureza do token e de ARPT co-assinante no plano e na confirmação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.9",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.9",
+   "descricao": "Auditoria por lote e por item",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#3.10",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "3.10",
+   "descricao": "Testes: simulação não grava; plano mudou; falha no meio e retomada; rodar de novo não repete; transmissão sem confirmação; saldo insuficiente; destino = ARPT; pedido em aberto; ativo revogado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.1",
+   "descricao": "Pacote `{conteudo, sal, hash, prova, raiz, txid, ots}` para fichas reservadas",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.2",
+   "descricao": "Cifra ECIES (ECDH efêmero + AES-256-GCM) para a chave da organização; o serviço não guarda a chave de decifragem",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.3",
+   "descricao": "Antes de cifrar, conferir que conteúdo + sal recalculam o hash ancorado; sem pacote válido, o ativo não é transferido",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.4",
+   "descricao": "Registro da entrega (destinatário, data, impressão digital do pacote); conteúdo e sal seguem no banco interno",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.5",
+   "descricao": "Dado genético sempre pulado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#4.6",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "4.6",
+   "descricao": "Testes: abre com a chave certa e não com outra; conteúdo bate com o hash; adulteração é detectada; nada em claro em disco",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#5.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "5.1",
+   "descricao": "Rotas internas `etnias/:slug/handover` (simular, confirmar, retomar, estado)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#5.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "5.2",
+   "descricao": "Script de linha de comando `scripts/handover-etnia.mjs` (simula por padrão; a chave de cliente vem de variável de ambiente, nunca de argumento)",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#5.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "5.3",
+   "descricao": "Aviso por e-mail à organização com resumo e TXIDs (sem conteúdo); o pacote vai por canal combinado",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#5.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "5.4",
+   "descricao": "Opcional: \"sob custódia de <organização>\" na ficha, conforme a decisão 4",
+   "roteiro": null,
+   "bloqueia": true
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#6.1",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "6.1",
+   "descricao": "Rodada na testnet com uma etnia de teste e duas árvores: vincular, simular, confirmar, transferir, conferir na rede, abrir o pacote com a chave da organização de teste",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#6.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "6.2",
+   "descricao": "Falha induzida no meio do lote e retomada na testnet",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#6.3",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "6.3",
+   "descricao": "Documentar em `docs/ARPTTOKEN_SITE.md` (passo a passo, aviso de natureza do token, o que a ARPT continua controlando)",
+   "roteiro": {
+    "secao": "token-e-blockchain",
+    "ancora": "doc-arpttoken-site",
+    "titulo": "arpttoken.site: site e API de tokens na blockchain"
+   },
+   "bloqueia": false
+  },
+  {
+   "id": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa#6.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "transferir-tokens-de-uma-etnia-para-sua-organizacao-representativa",
+   "tarefa": "6.4",
+   "descricao": "Avisar antes do push (o do `deploy` dispara produção) e começar em testnet",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "usar-gemini-na-geracao-dos-guias#4.2",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "usar-gemini-na-geracao-dos-guias",
+   "tarefa": "4.2",
+   "descricao": "Teste de fumaça manual: uma geração real com a chave do Gemini, conferindo o identificador do modelo e que a saída passa na validação",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "usar-gemini-na-geracao-dos-guias#4.4",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "usar-gemini-na-geracao-dos-guias",
+   "tarefa": "4.4",
+   "descricao": "Colocar `GEMINI_API_KEY` no `.env` do servidor (nunca no repositório) e conferir o contrato da chave quanto a uso de dados",
+   "roteiro": null,
+   "bloqueia": false
+  },
+  {
+   "id": "usar-gemini-na-geracao-dos-guias#4.5",
+   "area": "infraestrutura-e-deploy",
+   "tipo": "codigo",
+   "origem": "usar-gemini-na-geracao-dos-guias",
+   "tarefa": "4.5",
+   "descricao": "Avisar antes do `push` do `deploy` (dispara deploy em produção); gerar uma edição no painel; rollback testado com `GUIA_AI_PROVEDOR=anthropic`",
    "roteiro": null,
    "bloqueia": false
   }

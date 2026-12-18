@@ -1,14 +1,14 @@
 {
- "total": 613,
- "manuais": 201,
- "codigo": 412,
+ "total": 928,
+ "manuais": 208,
+ "codigo": 720,
  "porArea": {
   "infraestrutura-e-deploy": {
-   "total": 460,
+   "total": 772,
    "manuais": 135
   },
   "crescimento": {
-   "total": 14,
+   "total": 10,
    "manuais": 6
   },
   "lojas": {
@@ -54,6 +54,10 @@
   "projetos-e-floresta": {
    "total": 1,
    "manuais": 1
+  },
+  "token-e-blockchain": {
+   "total": 7,
+   "manuais": 7
   }
  }
 }
