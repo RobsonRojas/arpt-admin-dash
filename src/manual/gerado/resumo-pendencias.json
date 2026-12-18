@@ -1,10 +1,10 @@
 {
- "total": 928,
+ "total": 926,
  "manuais": 208,
- "codigo": 720,
+ "codigo": 718,
  "porArea": {
   "infraestrutura-e-deploy": {
-   "total": 772,
+   "total": 770,
    "manuais": 135
   },
   "crescimento": {

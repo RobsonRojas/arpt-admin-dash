@@ -4415,26 +4415,6 @@
    "bloqueia": false
   },
   {
-   "id": "criar-base-de-ativos-tokenizados-da-amazonia#7.2",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "criar-base-de-ativos-tokenizados-da-amazonia",
-   "tarefa": "7.2",
-   "descricao": "Conferir por fora (com o domínio real, depois do deploy). **Automatizado em `scripts/verify-ativos-prod.sh` e chamado pelo `deploy.sh` (item 8.3); falta só rodar no servidor**: `/ativos` 200, escrita sem segredo 401, rascunho 404",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
-   "id": "criar-base-de-ativos-tokenizados-da-amazonia#7.3",
-   "area": "infraestrutura-e-deploy",
-   "tipo": "codigo",
-   "origem": "criar-base-de-ativos-tokenizados-da-amazonia",
-   "tarefa": "7.3",
-   "descricao": "Avisar antes do push (deploy em produção) e conferir após o deploy",
-   "roteiro": null,
-   "bloqueia": false
-  },
-  {
    "id": "estender-login-google-ao-app-manejar#1.1",
    "area": "infraestrutura-e-deploy",
    "tipo": "codigo",
