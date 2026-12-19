@@ -140,6 +140,11 @@ export function WoodDeclaration({ id, onBack }) {
                                 <Chip size="small" color="warning" sx={{ mt: 0.5, mr: 1 }} data-testid={`arvore-coordenada-invalida-${a.id}`}
                                     label="Coordenada do inventário fora da faixa de graus (provavelmente UTM): corrija no inventário" />
                             )}
+                            {(a.outras_pecas ?? []).length > 0 && (
+                                <Typography variant="body2" color="text.secondary" data-testid={`arvore-compartilhada-${a.id}`}>
+                                    Usada também em: {a.outras_pecas.map((o) => `${o.nome} (${o.situacao === 'APROVADA' ? 'aprovada' : 'em análise'})`).join(', ')}
+                                </Typography>
+                            )}
                             {(a.inelegivel || a.excluida) && (
                                 <Chip size="small" color="warning" sx={{ mt: 0.5 }} data-testid={`arvore-inelegivel-${a.id}`}
                                     label={a.excluida ? 'Árvore excluída do inventário' : 'Deixou de ser elegível (licença vencida ou tipo incompatível)'} />

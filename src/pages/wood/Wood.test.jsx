@@ -46,6 +46,18 @@ describe('Árvores ligadas à declaração', () => {
         expect(bloco.querySelector('a[href*="openstreetmap"], a[href*="maps"]')).toBeNull();
     });
 
+    it('mostra as outras peças que usam a mesma árvore, sem bloquear nada', async () => {
+        api.get.mockResolvedValue({ data: { ...detalhe(), arvores: [
+            { id: 4, numero: 42, especie: 'Macucu chiador', projeto: 'P', licenca: { licenciado: false }, ponto: null, inelegivel: false, excluida: false,
+                outras_pecas: [{ produto_id: 29, nome: 'Espelho Ybiraete', situacao: 'APROVADA' }, { produto_id: 37, nome: 'Tabua de corte Ybiraete', situacao: 'EM_ANALISE' }] },
+            { id: 5, numero: 43, especie: 'Cumaru', projeto: 'P', licenca: { licenciado: false }, ponto: null, inelegivel: false, excluida: false, outras_pecas: [] },
+        ] } });
+        render(<WoodDeclaration id={7} onBack={() => {}} />);
+        await screen.findByTestId('arvores-da-declaracao');
+        expect(screen.getByTestId('arvore-compartilhada-4')).toHaveTextContent('Usada também em: Espelho Ybiraete (aprovada), Tabua de corte Ybiraete (em análise)');
+        expect(screen.queryByTestId('arvore-compartilhada-5')).toBeNull();
+    });
+
     it('sem árvores, o bloco não aparece', async () => {
         api.get.mockResolvedValue({ data: detalhe() });
         render(<WoodDeclaration id={7} onBack={() => {}} />);
