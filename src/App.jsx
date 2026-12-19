@@ -7,6 +7,7 @@ import { CertificateView } from './pages/CertificateView';
 import { GrowthIndicators } from './pages/GrowthIndicators';
 import { GrowthCampaigns } from './pages/GrowthCampaigns';
 import { Coupons } from './pages/Coupons';
+import { ProductCategories } from './pages/ProductCategories';
 import { Customs } from './pages/Customs';
 import { GuiaBiofilico } from './pages/GuiaBiofilico';
 import { AgenteIA } from './pages/AgenteIA';
@@ -70,6 +71,7 @@ export default function App() {
                   <Route path="growth" element={<GrowthIndicators />} />
                   <Route path="growth-campaigns" element={<GrowthCampaigns />} />
                   <Route path="coupons" element={<Coupons />} />
+                  <Route path="product-categories" element={<ProductCategories />} />
                   <Route path="customs" element={<Customs />} />
                   <Route path="guia-biofilico" element={<GuiaBiofilico />} />
                   <Route path="agente-ia" element={<AgenteIA />} />

@@ -468,6 +468,7 @@
     "/loja",
     "/store-customers",
     "/coupons",
+    "/product-categories",
     "/customs"
    ],
    "specs": [
@@ -852,6 +853,7 @@
   "/loja": "lojas",
   "/store-customers": "lojas",
   "/coupons": "lojas",
+  "/product-categories": "lojas",
   "/customs": "lojas",
   "/dropshipping-admin": "dropshipping",
   "/orders-admin": "dropshipping",

@@ -69,6 +69,7 @@ export const Layout = ({ children }) => {
     { id: 'growth', label: 'Indicadores de crescimento', icon: <AutoGraph />, path: '/growth' },
     { id: 'growth-campaigns', label: 'Campanhas de crescimento', icon: <AutoGraph />, path: '/growth-campaigns' },
     { id: 'coupons', label: 'Cupons de desconto', icon: <LocalOffer />, path: '/coupons' },
+    { id: 'product-categories', label: 'Categorias de produto', icon: <LocalOffer />, path: '/product-categories' },
     { id: 'customs', label: 'Aduana e exportação', icon: <Payment />, path: '/customs' },
     { id: 'guia-biofilico', label: 'Guia biofílico', icon: <Forest />, path: '/guia-biofilico' },
     { id: 'necromassa', label: 'Necromassa', icon: <Forest />, path: '/necromassa' },

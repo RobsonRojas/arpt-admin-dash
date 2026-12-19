@@ -486,6 +486,7 @@
     "/loja",
     "/store-customers",
     "/coupons",
+    "/product-categories",
     "/customs"
    ],
    "specs": [
