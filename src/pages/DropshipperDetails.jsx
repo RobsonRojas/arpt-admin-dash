@@ -375,8 +375,8 @@ export function DropshipperDetails() {
               </Typography>
               <Divider sx={{ mb: 3 }} />
 
-              <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'flex-start' }}>
-                <FormControl size="small" sx={{ minWidth: 300 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 3, alignItems: 'flex-start' }}>
+                <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 300 } }}>
                   <InputLabel>Adicionar Produto</InputLabel>
                   <Select
                     value={selectedProductId}

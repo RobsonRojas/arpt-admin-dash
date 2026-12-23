@@ -174,7 +174,7 @@ export const Layout = ({ children }) => {
               <Logout />
             </IconButton>
           </Tooltip>
-          <Avatar sx={{ bgcolor: 'secondary.main' }}>A</Avatar>
+          <Avatar sx={{ bgcolor: 'secondary.main', display: { xs: 'none', sm: 'flex' } }}>A</Avatar>
         </Toolbar>
       </AppBar>
 
