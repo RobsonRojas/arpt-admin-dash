@@ -96,6 +96,7 @@ export default function Overview() {
             </ListItem>
           ))}
         </List>
+        {status === 'draft' && !checklist.items.find((i) => i.id === 'product').ok && <Alert severity="info" sx={{ mb: 2 }} data-testid="draft-auto-publish">{t('draft_auto_publish')}</Alert>}
         {papel === 'financeiro' ? <Alert severity="info">{t('read_only')}</Alert> : (
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
             <Button variant="contained" onClick={publish} disabled={busy || !canPublish || !checklist.canPublish} data-testid="publish">{t('publish')}</Button>

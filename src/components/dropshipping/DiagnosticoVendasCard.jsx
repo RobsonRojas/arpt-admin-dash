@@ -12,6 +12,7 @@ function Acao({ acao }) {
     return <Button size="small" component={RouterLink} to="/terms-of-use">Abrir Termos de Uso e publicar nova versão</Button>;
   }
   if (acao.tipo === 'ACEITE_EM_NOME') return <Typography variant="caption" color="text.secondary">Use o cartão "Aceite de termos em nome do dropshipper", abaixo.</Typography>;
+  if (acao.tipo === 'REATIVAR') return <Typography variant="caption" color="text.secondary">Use o botão "Reativar loja", em Informações da Loja.</Typography>;
   if (acao.tipo === 'LIGAR_PEDIDOS') return <Typography variant="caption" color="text.secondary">Ligar ORDERS_ENABLED no .env do servidor e reiniciar a API.</Typography>;
   if (acao.tipo === 'AVISAR') return <Typography variant="caption" color="text.secondary">Avisar: {RESPONSAVEL[acao.quem] ?? acao.quem}.</Typography>;
   return null;

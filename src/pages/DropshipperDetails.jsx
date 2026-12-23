@@ -108,7 +108,8 @@ export function DropshipperDetails() {
         produto_id: produto.id,
       });
       setSelectedProductId('');
-      await fetchProducts(store.store_id);
+      await fetchDetails(); // o primeiro produto publica a loja: recarrega o estado e os produtos
+      setDiagChave((k) => k + 1);
     } catch (err) {
       alert('Erro ao alocar produto: ' + (err.response?.data?.error || err.message));
     } finally {
@@ -122,6 +123,7 @@ export function DropshipperDetails() {
       setLoadingProducts(true);
       await api.delete(`/api/v1/admin/dropshipping/stores/${store.store_id}/products/${productId}`);
       await fetchProducts(store.store_id);
+      setDiagChave((k) => k + 1);
     } catch (err) {
       alert('Erro ao remover produto: ' + (err.response?.data?.error || err.message));
     } finally {

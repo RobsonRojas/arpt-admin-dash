@@ -86,3 +86,17 @@ describe('visão geral: endereço da loja', () => {
     expect((await screen.findByTestId('address-inactive')).textContent).toContain('is not live on the internet yet');
   });
 });
+
+/** publicar-loja-do-dropshipper-sem-aprovacao: a loja em rascunho sem produto diz que não há aprovação a esperar. */
+describe('visão geral: loja em rascunho', () => {
+  it('sem produto ativo avisa que a loja vai ao ar sozinha; com produto ou já publicada, não', () => {
+    api.get.mockResolvedValue({ data: {} });
+    ctx.current = painel({ store: { id: 5, nome: 'Acurui', slug: 'acurui', status: 'RASCUNHO' } });
+    montar();
+    expect(screen.getByTestId('draft-auto-publish').textContent).toContain('Não há aprovação');
+    cleanup();
+    ctx.current = painel();
+    montar();
+    expect(screen.queryByTestId('draft-auto-publish')).toBeNull();
+  });
+});

@@ -44,6 +44,14 @@ describe('diagnóstico de vendas da loja', () => {
     expect(screen.getByText('Loja apta a vender (3 produto(s) disponível(is)).')).toBeTruthy();
   });
 
+  it('loja suspensa indica o botão de reativar; rascunho é do dropshipper', async () => {
+    get.mockResolvedValue({ data: base({ vende: false, motivos_loja: [
+      { code: 'STORE_NOT_ACTIVE', mensagem: 'A loja está suspensa pela administração.', responsavel: 'ADMIN', acao: { tipo: 'REATIVAR' }, bloqueia_venda: true },
+    ] }) });
+    mostrar();
+    expect(await screen.findByText(/botão "Reativar loja"/)).toBeTruthy();
+  });
+
   it('tudo em ordem: indica que a loja está apta e não lista motivos', async () => {
     get.mockResolvedValue({ data: base() });
     mostrar();
