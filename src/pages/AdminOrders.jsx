@@ -6,7 +6,7 @@ import {
 import { api } from '../services/api';
 import {
   apiError, beneficiaryLabel, exigePrejuizoDoExtravio, parseLostCost, dateTime, deadlineText, debitTypeLabel, freightBreakdown, freightText, holdReasonLabel, money, needsReverseCost,
-  batchResultText, canConfirmShipped, canReopenPayout, daysShippedText, openDebitTotal, shippedAttention, trackingStatusLabel, parseReverseCost, payoutStatusLabel, reverseLogisticsSplit, slaDelay, slaRate, statusColor, statusLabel, STATUS_LABEL,
+  batchResultText, canConfirmShipped, canPayNow, payNowResultText, canReopenPayout, daysShippedText, openDebitTotal, shippedAttention, trackingStatusLabel, parseReverseCost, payoutStatusLabel, reverseLogisticsSplit, slaDelay, slaRate, statusColor, statusLabel, STATUS_LABEL,
 } from '../utils/orders';
 
 const A = '/api/v1/admin';
@@ -75,6 +75,17 @@ export const AdminOrders = () => {
   const reopenPayout = (r) => {
     if (!window.confirm(`Reabrir o repasse #${r.id} (${money(r.valor)}) de ${beneficiaryLabel(r.beneficiario_tipo)}? Confira antes se a conta de recebimento e o saldo no gateway estão em ordem.`)) return;
     act(`reopen-${r.id}`, () => api.post(`${A}/payouts/${r.id}/reopen`), 'Repasse reaberto: será tentado na próxima execução do job de repasses.');
+  };
+  const payNow = async (o) => {
+    if (!window.confirm(`Repassar AGORA o pedido #${o.id}, sem esperar o prazo de arrependimento? O dinheiro é transferido ao produtor e à loja. Se o cliente devolver depois, o reembolso sai da plataforma e o valor pago vira débito, abatido só de repasses futuros.`)) return;
+    setBusy(`pay-${o.id}`); setNotice(''); setError('');
+    try {
+      const { data } = await api.post(`${A}/orders/${o.id}/payout-now`);
+      const r = payNowResultText(data);
+      // Recarrega ANTES de mostrar o resultado: `load` limpa o erro ao começar.
+      await load();
+      if (r.ok) setNotice(r.text); else setError(r.text);
+    } catch (err) { setError(apiError(err)); } finally { setBusy(null); }
   };
   const deliver = (o) => window.confirm(`Confirmar a entrega do pedido #${o.id}? O prazo de arrependimento começa agora.`)
     && act(`del-${o.id}`, () => api.post(`${A}/orders/${o.id}/deliver`), 'Entrega confirmada.');
@@ -195,6 +206,7 @@ export const AdminOrders = () => {
                     <TableCell align="right">{money(o.valor_margem)}</TableCell>
                     <TableCell align="right">
                       {o.status === 'ENVIADO' && <Button size="small" disabled={busy === `del-${o.id}`} onClick={() => deliver(o)}>Confirmar entrega</Button>}
+                      {canPayNow(o, payouts?.repasses) && <Button size="small" variant="outlined" disabled={busy === `pay-${o.id}`} data-payout-now={o.id} onClick={() => payNow(o)}>Repassar agora</Button>}
                       {o.status === 'ENTREGUE' && <Button size="small" color="error" disabled={busy === `ret-${o.id}`} onClick={() => registerReturn(o)}>Devolução</Button>}
                       {needsReverseCost(o) && <Button size="small" disabled={busy === `rev-${o.id}`} onClick={() => registerReverseCost(o)}>Registrar logística reversa</Button>}
                     </TableCell>

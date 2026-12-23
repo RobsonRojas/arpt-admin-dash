@@ -142,3 +142,32 @@ describe('repasse que falhou', () => {
         expect(window.confirm.mock.calls.at(-1)[0]).toMatch(/Reabrir o repasse #7/);
     });
 });
+
+describe('repasse imediato', () => {
+    const PEDIDO = (id, status) => ({ id, pedido_id: id, status, loja_nome: 'Loja A', valor_total: 5, created_at: '2026-10-01T12:00:00Z' });
+    const comPedidos = (pedidos) => api.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith('/admin/orders') ? pedidos : url.endsWith('/payouts') ? payouts : [] }));
+    const botao = (id) => document.querySelector(`[data-payout-now="${id}"]`);
+
+    it('só aparece em pedido entregue com algo por pagar; confirma, chama a rota e mostra o resultado', async () => {
+        payouts.repasses = [{ id: 1, subpedido_id: 2, beneficiario_tipo: 'PRODUTOR', status: 'LIBERADO', valor: 3 }];
+        comPedidos([PEDIDO(1, 'ENTREGUE'), PEDIDO(2, 'ENTREGUE'), PEDIDO(3, 'ENVIADO')]);
+        api.post.mockResolvedValueOnce({ data: { repasses: [{ beneficiario_tipo: 'PRODUTOR', valor: 3, status: 'LIBERADO' }] } });
+        render(<AdminOrders />);
+        await waitFor(() => expect(botao(1)).toBeTruthy());
+        expect(botao(2)).toBeNull();
+        expect(botao(3)).toBeNull();
+        await userEvent.click(botao(1));
+        await waitFor(() => expect(api.post).toHaveBeenCalledWith(`${A}/orders/1/payout-now`));
+        expect(window.confirm.mock.calls.at(-1)[0]).toMatch(/sem esperar o prazo de arrependimento/);
+        expect(await screen.findByText(/Produtor .*3,00/)).toBeTruthy();
+    });
+
+    it('sem confirmação, nada é enviado', async () => {
+        window.confirm.mockReturnValue(false);
+        comPedidos([PEDIDO(1, 'ENTREGUE')]);
+        render(<AdminOrders />);
+        await waitFor(() => expect(botao(1)).toBeTruthy());
+        await userEvent.click(botao(1));
+        expect(api.post).not.toHaveBeenCalled();
+    });
+});

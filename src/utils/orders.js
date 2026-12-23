@@ -24,6 +24,18 @@ export const statusColor = (s) => STATUS_COLOR[s] ?? 'default';
 export const PAYOUT_STATUS_LABEL = { PENDENTE: 'Pendente', RETIDO: 'Retido', EM_TRANSFERENCIA: 'Em transferência', LIBERADO: 'Liberado', CANCELADO: 'Cancelado', FALHA: 'Falhou' };
 /** Só o repasse em FALHA (limite de tentativas atingido) pode ser reaberto pelo administrador. */
 export const canReopenPayout = (r) => r?.status === 'FALHA';
+/** Repasse imediato: só pedido entregue, sem reembolso e com algo ainda por pagar (sem repasse criado, ou algum não concluído). */
+export const canPayNow = (o, repasses = []) => {
+    if (o?.status !== 'ENTREGUE' || o.reembolso_em) return false;
+    const meus = repasses.filter((r) => r.subpedido_id === o.id && r.beneficiario_tipo !== 'ARPT');
+    return meus.length === 0 || meus.some((r) => r.status !== 'LIBERADO' && r.status !== 'CANCELADO');
+};
+/** Resultado do repasse imediato em uma frase; `ok` só quando tudo foi pago. */
+export const payNowResultText = (data) => {
+    const linhas = data?.repasses ?? [];
+    const texto = linhas.map((r) => `${beneficiaryLabel(r.beneficiario_tipo)} ${money(r.valor)}: ${payoutStatusLabel(r.status)}${r.motivo_retencao ? ` (${holdReasonLabel(r.motivo_retencao)})` : ''}`).join('; ');
+    return { ok: linhas.length > 0 && linhas.every((r) => r.status === 'LIBERADO'), text: texto || 'Nenhum repasse foi feito.' };
+};
 export const payoutStatusColor = (s) => (s === 'FALHA' ? 'error' : s === 'LIBERADO' ? 'success' : s === 'RETIDO' ? 'warning' : 'default');
 export const payoutStatusLabel = (s) => PAYOUT_STATUS_LABEL[s] ?? s ?? '—';
 
