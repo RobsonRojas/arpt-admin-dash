@@ -1,4 +1,4 @@
-import { Chip, Tooltip } from '@mui/material';
+import { Box, Chip, Tooltip } from '@mui/material';
 import { WarningAmber } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { resumo } from '../manual/dados';
@@ -11,9 +11,15 @@ export const AlertaPendencias = () => {
     return (
         <Tooltip title="Ver todas as pendências no manual">
             <Chip
-                icon={<WarningAmber />} color={resumo.manuais ? 'warning' : 'info'} label={rotulo} onClick={() => navigate('/manual/pendencias')}
+                icon={<WarningAmber />} color={resumo.manuais ? 'warning' : 'info'} onClick={() => navigate('/manual/pendencias')}
+                label={(
+                    <>
+                        <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{rotulo}</Box>
+                        <Box component="span" aria-hidden sx={{ display: { xs: 'inline', sm: 'none' } }}>{resumo.total}</Box>
+                    </>
+                )}
                 data-testid="alerta-pendencias" aria-label={`${rotulo}. Abrir pendências no manual`}
-                sx={{ mr: 1, maxWidth: { xs: 130, sm: 'none' }, fontWeight: 600 }}
+                sx={{ mr: 1, fontWeight: 600 }}
             />
         </Tooltip>
     );

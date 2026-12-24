@@ -155,22 +155,22 @@ export const Layout = ({ children }) => {
           boxShadow: 1
         }}
       >
-        <Toolbar>
+        <Toolbar sx={{ px: { xs: 1.5, sm: 3 } }}>
           <IconButton
             color="inherit"
             edge="start"
             onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: 'none' } }}
+            sx={{ mr: { xs: 1, sm: 2 }, display: { sm: 'none' } }}
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1, minWidth: 0, fontSize: { xs: '0.9rem', sm: '1.25rem' } }}>
             {getPageTitle()}
           </Typography>
           <LinkManual />
           <AlertaPendencias />
           <Tooltip title="Sair">
-            <IconButton onClick={handleLogout} color="inherit" sx={{ mr: 1 }}>
+            <IconButton onClick={handleLogout} color="inherit" sx={{ mr: { xs: -1, sm: 1 } }}>
               <Logout />
             </IconButton>
           </Tooltip>
@@ -221,6 +221,7 @@ export const Layout = ({ children }) => {
         component="main"
         sx={{
           flexGrow: 1,
+          minWidth: 0,
           p: 3,
           width: { sm: `calc(100% - ${DRAWER_WIDTH}px)` }
         }}
