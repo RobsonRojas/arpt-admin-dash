@@ -189,6 +189,7 @@ const TIPOS_COMISSAO = [['PLATAFORMA', 'Comissão da plataforma (%)'], ['DROPSHI
 export function CommissionCard() {
   const [data, setData] = useState(null);
   const [form, setForm] = useState({ PLATAFORMA: '', DROPSHIPPER: '' });
+  const [proprias, setProprias] = useState(0); // produtos com comissão própria: não mudam com a global da plataforma
   const [confirmar, setConfirmar] = useState(null); // { tipo, percentual }
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
@@ -199,7 +200,10 @@ export function CommissionCard() {
       setForm({ PLATAFORMA: String(res.data.vigentes.PLATAFORMA.percentual), DROPSHIPPER: String(res.data.vigentes.DROPSHIPPER.percentual) });
     })
     .catch(() => setMessage({ severity: 'error', text: 'Não foi possível carregar as comissões.' }));
-  useEffect(() => { carregar(); }, []);
+  useEffect(() => {
+    carregar();
+    api.get('/api/v1/admin/products/commissions').then((res) => setProprias(Object.keys(res.data?.produtos ?? {}).length)).catch(() => {});
+  }, []);
 
   const pedir = (tipo) => {
     const parsed = parseBrNumber(form[tipo], { min: 0, mensagemCampo: 'a comissão' });
@@ -230,7 +234,7 @@ export function CommissionCard() {
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
       <Typography variant="subtitle1" fontWeight="bold">Comissões do dropshipping</Typography>
       <Typography variant="caption" color="textSecondary" display="block" sx={{ mb: 2 }}>
-        Percentuais globais sobre o preço do produtor, os mesmos para todos os produtos e lojas. Cada alteração cria uma nova versão no histórico e pausa
+        Percentuais globais sobre o preço do produtor, os mesmos para todas as lojas. A da plataforma pode ser substituída por produto, no painel de produtos. Cada alteração cria uma nova versão no histórico e pausa
         todos os produtos em todas as lojas até os donos confirmarem a revisão (3 dias, ou o produto é removido). O bônus de campanha soma à comissão do dropshipper.
       </Typography>
       <Grid container spacing={2} alignItems="center">
@@ -243,6 +247,7 @@ export function CommissionCard() {
           </Grid>
         ))}
       </Grid>
+      {proprias > 0 && <Alert severity="info" sx={{ mt: 2, borderRadius: 2 }}>{proprias} produto(s) com comissão própria: a comissão global da plataforma não vale para eles.</Alert>}
       {message && <Alert severity={message.severity} sx={{ mt: 2, borderRadius: 2 }}>{message.text}</Alert>}
       <Typography variant="subtitle2" sx={{ mt: 3, mb: 1 }}>Histórico</Typography>
       <Box component="table" sx={{ width: '100%', fontSize: 14, borderCollapse: 'collapse' }}>
@@ -262,6 +267,12 @@ export function CommissionCard() {
             A comissão {confirmar ? rotulo(confirmar.tipo).toLowerCase() : ''} passará para {confirmar?.percentual}%. Isto pausa <strong>{data.impacto.alocacoes}</strong> alocação(ões)
             em <strong>{data.impacto.lojas}</strong> loja(s) de dropshippers até cada dono confirmar a revisão. Sem resposta em 3 dias, o produto é removido da loja.
           </Typography>
+          {confirmar?.tipo === 'PLATAFORMA' && (
+            <Typography sx={{ mt: 1 }}>
+              Os produtores com produtos que seguem a comissão global são avisados por e-mail e no app Manejar.
+              {proprias > 0 && ` Os ${proprias} produto(s) com comissão própria não mudam.`}
+            </Typography>
+          )}
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmar(null)} color="inherit">Cancelar</Button>

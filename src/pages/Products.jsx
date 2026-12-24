@@ -16,6 +16,8 @@ import { api } from '../services/api';
 import { usePersistence } from '../hooks/usePersistence';
 import { NEW_PRODUCT_LANGUAGES, buildProductTextAndShipping, draftKey, formFromProduct, languageWarning } from '../utils/productForm';
 import { MODOS, OFFER_DEFAULTS, buildOfferPayload, leadTimeLabel, modoLabel, offerFormFromProduct } from '../utils/offer';
+import { ProductCommissionSection } from '../components/ProductCommissionSection';
+import { acaoDaComissao, comissaoDoServidor, COMISSAO_VAZIA, pct } from '../utils/commission';
 import { DescricaoRica } from '../components/dropshipping/DescricaoProduto';
 
 export const Products = () => {
@@ -28,6 +30,20 @@ export const Products = () => {
     const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
     const handleCloseSnackbar = () => setSnackbar(prev => ({ ...prev, open: false }));
+
+    // Comissão da plataforma: a global e os produtos com comissão própria (`null` enquanto não carregada).
+    const [commissions, setCommissions] = useState(null);
+    const [commission, setCommission] = useState(COMISSAO_VAZIA);
+    const [commissionInfo, setCommissionInfo] = useState({ historico: [], error: '' });
+    const comissaoDe = (row) => {
+        if (!commissions) return null;
+        const propria = commissions.produtos?.[row.id];
+        return propria ? { percent: propria.percent, origem: 'Própria', justificativa: propria.justificativa } : { percent: commissions.global, origem: 'Global' };
+    };
+    const comissaoTexto = (row) => {
+        const c = comissaoDe(row);
+        return c?.percent == null ? '—' : `${pct(c.percent)} (${c.origem.toLowerCase()})`;
+    };
 
     // Acompanhamento do frete (a pendência vem calculada do servidor; aqui só filtra e avisa)
     const [onlyPending, setOnlyPending] = useState(false);
@@ -94,6 +110,7 @@ export const Products = () => {
 
     const fetchProducts = async () => {
         setLoading(true);
+        api.get('/api/v1/admin/products/commissions').then((res) => setCommissions(res.data)).catch(() => setCommissions(null));
         try {
             const response = await api.get('/produtos');
             // The backend returns an array of products
@@ -159,6 +176,15 @@ export const Products = () => {
             };
         }
 
+        // A comissão não entra no rascunho salvo: vem sempre do servidor.
+        setCommission(COMISSAO_VAZIA);
+        setCommissionInfo({ historico: [], error: '' });
+        if (product) {
+            api.get(`/api/v1/admin/products/${product.id}/commission`)
+                .then((res) => { setCommission(comissaoDoServidor(res.data.efetiva)); setCommissionInfo({ historico: res.data.historico || [], error: '' }); })
+                .catch(() => setCommissionInfo({ historico: [], error: 'Não foi possível carregar a comissão deste produto. Ela não será alterada ao salvar.' }));
+        }
+
         setPersistenceKey(key);
         // We set the initial data immediately. 
         // If a draft exists, the usePersistence hook will overwrite this state asynchronously.
@@ -200,6 +226,23 @@ export const Products = () => {
             return;
         }
 
+        const comissao = commissionInfo.error ? { acao: null } : acaoDaComissao(commission);
+        if (comissao.error) {
+            setSnackbar({ open: true, message: comissao.error, severity: 'warning' });
+            return;
+        }
+        // O produto já foi salvo quando isto roda: a falha é informada à parte, sem refazer o cadastro.
+        const salvarComissao = async (id, config) => {
+            if (!comissao.acao) return;
+            try {
+                const url = `/api/v1/admin/products/${id}/commission`;
+                if (comissao.acao === 'put') await api.put(url, comissao.body, config);
+                else await api.delete(url, config);
+            } catch (err) {
+                setSnackbar({ open: true, severity: 'error', message: `Produto salvo, mas a comissão não: ${err.response?.data?.error || err.message}` });
+            }
+        };
+
         try {
             const payload = {
                 ...textAndShipping.payload,
@@ -229,6 +272,7 @@ export const Products = () => {
                 } else {
                     setSnackbar({ open: true, message: 'Produto atualizado com sucesso!', severity: 'success' });
                 }
+                await salvarComissao(editingProduct.id, config);
             } else {
                 const response = await api.post('/produtos', payload, config);
                 await recordAudit({
@@ -244,6 +288,7 @@ export const Products = () => {
                 } else {
                     setSnackbar({ open: true, message: 'Produto criado com sucesso!', severity: 'success' });
                 }
+                await salvarComissao(response.data?.id, config);
             }
 
             await clearDraft(); // Clear draft on success
@@ -319,6 +364,7 @@ export const Products = () => {
                                 <TableRow>
                                     <TableCell>Produto</TableCell>
                                     <TableCell>Preço</TableCell>
+                                    <TableCell>Comissão ARPT</TableCell>
                                     <TableCell>Oferta e prazo</TableCell>
                                     <TableCell>Dados de frete</TableCell>
                                     <TableCell>Status</TableCell>
@@ -344,6 +390,7 @@ export const Products = () => {
                                             </Box>
                                         </TableCell>
                                         <TableCell>R$ {row.preco}</TableCell>
+                                        <TableCell data-testid={`comissao-${row.id}`}>{comissaoTexto(row)}</TableCell>
                                         <TableCell>
                                             <Chip size="small" label={modoLabel(row.modo_oferta)} color={row.modo_oferta === 'PRONTA_ENTREGA' ? 'success' : 'default'} />
                                             <Typography variant="body2" color="textSecondary">{leadTimeLabel(row)}</Typography>
@@ -417,6 +464,8 @@ export const Products = () => {
                                         size="small"
                                     />
                                 </Box>
+
+                                <Typography variant="body2"><strong>Comissão ARPT:</strong> {comissaoTexto(row)}</Typography>
 
                                 {hasPendingShipping(row) && <Alert severity="warning" sx={{ py: 0 }}>Sem dados de frete: {pendingLabels(row.dados_de_frete_pendentes).join(', ')}</Alert>}
 
@@ -698,6 +747,14 @@ export const Products = () => {
                             </Box>
                         )}
 
+                        <ProductCommissionSection
+                            value={commission}
+                            onChange={setCommission}
+                            global={commissions?.global}
+                            historico={commissionInfo.historico}
+                            error={commissionInfo.error}
+                        />
+
                         <FormControlLabel
                             control={
                                 <Switch
@@ -807,6 +864,15 @@ export const Products = () => {
                                     </Box>
                                 </Box>
                             </Grid>
+                            {comissaoDe(viewingProduct) && (
+                                <Grid item xs={12}>
+                                    <Typography variant="subtitle2">Comissão ARPT</Typography>
+                                    <Typography variant="body2">{comissaoTexto(viewingProduct)}</Typography>
+                                    {comissaoDe(viewingProduct).justificativa && (
+                                        <Typography variant="body2" color="textSecondary">Justificativa: {comissaoDe(viewingProduct).justificativa}</Typography>
+                                    )}
+                                </Grid>
+                            )}
                         </Grid>
                     )}
                 </DialogContent>
