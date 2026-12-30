@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, Chip, Paper, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Link, Paper, TextField, Typography } from '@mui/material';
 import { api } from '../../../services/api';
 import { useLang } from '../LangContext';
 import { BASE, usePanel } from '../PanelContext';
-import { buildSeo, buildTracking, trackingStatus, validateSeo, validateTracking } from '../rules';
+import { buildContact, buildSeo, buildTracking, normalizeWhatsapp, trackingStatus, validateContact, validateSeo, validateTracking } from '../rules';
 import { fieldErrors } from '../errors';
 
 /** Marketing e SEO: IDs de rastreio (validados na hora, nada é salvo com formato errado) e SEO padrão da loja. */
@@ -11,13 +11,14 @@ export default function Marketing() {
   const { t, err } = useLang();
   const { store, config, access, reload, notify } = usePanel();
   const draft = config?.rascunho ?? {};
-  const [track, setTrack] = useState({}); const [seo, setSeo] = useState({}); const [touched, setTouched] = useState(false);
+  const [track, setTrack] = useState({}); const [seo, setSeo] = useState({}); const [contact, setContact] = useState({}); const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false); const [serverErrors, setServerErrors] = useState({});
   const editable = access === 'edit';
-  useEffect(() => { setTrack({ ...(draft.tracking ?? {}) }); setSeo({ ...(draft.seo ?? {}) }); }, [config]);
+  useEffect(() => { setTrack({ ...(draft.tracking ?? {}) }); setSeo({ ...(draft.seo ?? {}) }); setContact({ ...(draft.contato ?? {}) }); }, [config]);
 
-  const trackErrors = validateTracking(track); const seoErrors = validateSeo(seo);
-  const hasError = Object.keys(trackErrors).length + Object.keys(seoErrors).length > 0;
+  const trackErrors = validateTracking(track); const seoErrors = validateSeo(seo); const contactErrors = validateContact(contact);
+  const hasError = Object.keys(trackErrors).length + Object.keys(seoErrors).length + Object.keys(contactErrors).length > 0;
+  const waNumber = contact.whatsapp?.trim() ? normalizeWhatsapp(contact.whatsapp) : null;
   const active = trackingStatus(track);
 
   const save = async () => {
@@ -25,7 +26,7 @@ export default function Marketing() {
     if (hasError) return;
     setBusy(true); setServerErrors({});
     try {
-      await api.put(`${BASE(store.id)}/storefront/draft`, { tracking: buildTracking(track), seo: buildSeo(seo, draft.seo) });
+      await api.put(`${BASE(store.id)}/storefront/draft`, { tracking: buildTracking(track), seo: buildSeo(seo, draft.seo), contato: buildContact(contact) });
       notify('success', t('saved_draft')); await reload();
     } catch (e) { setServerErrors(fieldErrors(e)); notify('error', err(e)); } finally { setBusy(false); }
   };
@@ -52,6 +53,18 @@ export default function Marketing() {
         {field(seo, setSeo, 'titulo', seoErrors, t('seo_title'))}
         {field(seo, setSeo, 'descricao', seoErrors, t('seo_description'), { props: { multiline: true, minRows: 2 } })}
         {field(seo, setSeo, 'imagem_og_url', seoErrors, t('og_image'))}
+      </Paper>
+      <Paper sx={{ p: 2, display: 'grid', gap: 2 }} data-testid="contact-card">
+        <Typography variant="h6">{t('contact')}</Typography>
+        <Alert severity="info" data-testid="contact-note">{t('contact_note')}</Alert>
+        {field(contact, setContact, 'email', contactErrors, t('contact_email'), { help: t('contact_email_help') })}
+        {field(contact, setContact, 'whatsapp', contactErrors, t('contact_whatsapp'), { help: t('contact_whatsapp_help') })}
+        {waNumber && (
+          <Typography variant="body2" data-testid="contact-test">
+            {t('contact_number')} +{waNumber}{' '}
+            <Link href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer">{t('contact_test')}</Link>
+          </Typography>
+        )}
       </Paper>
       {Object.keys(serverErrors).length > 0 && <Typography color="error" variant="body2">{Object.values(serverErrors).join(' · ')}</Typography>}
       {editable ? <Box><Button variant="contained" onClick={save} disabled={busy || hasError} data-testid="save-marketing">{t('save')}</Button></Box> : <Typography variant="body2" color="text.secondary">{t('read_only')}</Typography>}

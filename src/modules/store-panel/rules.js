@@ -57,6 +57,31 @@ export function validateSeo(values) {
   return errors;
 }
 
+// ───────── contato da loja (adicionar-fale-conosco-e-whatsapp-na-loja-dropshipping): a mesma regra do servidor ─────────
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+/** WhatsApp só com dígitos e DDI: aceita máscara; 10 ou 11 dígitos ganham o DDI 55; 12 a 15 passam como estão. Inválido => `null`. */
+export function normalizeWhatsapp(raw) {
+  if (typeof raw !== 'string') return null;
+  const t = raw.trim();
+  if (!/^[0-9+()\s.-]{1,32}$/.test(t)) return null;
+  const d = t.replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) return `55${d}`;
+  return d.length >= 12 && d.length <= 15 ? d : null;
+}
+/** Em branco é válido (remove o dado). */
+export function validateContact(values) {
+  const errors = {};
+  const email = clean(values?.email);
+  if (email && (email.length > 160 || !EMAIL_RE.test(email))) errors.email = 'err_contact_email';
+  const wa = clean(values?.whatsapp);
+  if (wa && normalizeWhatsapp(wa) === null) errors.whatsapp = 'err_contact_whatsapp';
+  return errors;
+}
+/** Corpo da seção `contato`: campo em branco vai vazio e o servidor remove o dado. */
+export function buildContact(values) {
+  return { email: clean(values?.email), whatsapp: clean(values?.whatsapp) };
+}
+
 /** Imagem https com extensão permitida (a mesma regra do servidor; svg fica de fora de propósito). */
 export function isImageUrl(v) {
   try { const u = new URL(v); return u.protocol === 'https:' && /\.(png|jpe?g|webp|gif|avif)$/i.test(u.pathname); } catch { return false; }
