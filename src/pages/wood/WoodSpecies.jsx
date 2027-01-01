@@ -4,6 +4,7 @@ import { api } from '../../services/api';
 import { BASE, SITUACAO_ESPECIE, mensagemErro } from '../../utils/wood';
 import { ReasonDialog } from './ReasonDialog';
 import { EspeciePicker } from './EspeciePicker';
+import { RiscoChip, RiscoDetalhe } from './Risco';
 import { DesmarcarAmazoniaDialog, LoteAmazoniaDialog, MarcarAmazoniaDialog } from './AmazoniaDialogs';
 
 const VAZIA = { nome_cientifico: '', nome_principal_pt: '', nome_principal_en: '', nomes_populares: [''], descricao_pt: '', descricao_en: '', foto_url: '', foto_autor: '', foto_licenca: '', foto_fonte_url: '', foto_conferida: false, situacao: 'PERMITIDA', nota_exportacao: '', motivo_bloqueio: '', ativo: true };
@@ -49,6 +50,7 @@ export function SpeciesForm({ inicial, onSaved, onClose }) {
             <DialogContent>
                 <Stack spacing={2} sx={{ mt: 1 }}>
                     {erro && <Alert severity="error">{erro}</Alert>}
+                    <RiscoDetalhe risco={inicial?.risco} />
                     {confirmaBloqueio && <Alert severity="warning">{AVISO_BLOQUEIO} Clique em "Confirmar bloqueio" para seguir.</Alert>}
                     <TextField label="Nome científico" value={f.nome_cientifico} onChange={set('nome_cientifico')} />
                     <TextField label="Nome principal (pt)" value={f.nome_principal_pt} onChange={set('nome_principal_pt')} />
@@ -178,7 +180,7 @@ export function WoodSpecies() {
                                 <TableCell>{e.nome_principal_pt}{!e.ativo && <Chip size="small" label="inativa" sx={{ ml: 1 }} />}</TableCell>
                                 <TableCell><i>{e.nome_cientifico}</i></TableCell>
                                 <TableCell>{(e.nomes_populares ?? []).join(', ')}</TableCell>
-                                <TableCell><Chip size="small" color={e.situacao === 'BLOQUEADA' ? 'error' : e.situacao === 'EXIGE_CITES' ? 'warning' : 'default'} label={SITUACAO_ESPECIE[e.situacao]} /></TableCell>
+                                <TableCell><Chip size="small" color={e.situacao === 'BLOQUEADA' ? 'error' : e.situacao === 'EXIGE_CITES' ? 'warning' : 'default'} label={SITUACAO_ESPECIE[e.situacao]} /><RiscoChip nivel={e.risco?.nivel} sx={{ ml: 0.5 }} /></TableCell>
                                 <TableCell data-testid={`amazonia-${e.id}`}>
                                     {e.ocorre_amazonia
                                         ? <Box><Chip size="small" color="success" label="da Amazônia" /><Typography variant="caption" display="block" color="text.secondary" title={e.amazonia_fonte}>{e.amazonia_fonte}</Typography></Box>

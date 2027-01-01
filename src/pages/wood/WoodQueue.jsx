@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, FormControl, FormControlLabel, InputLabel, MenuItem, Select, Stack, Switch, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { api } from '../../services/api';
 import { BASE, TIPO_ORIGEM, formatarData, mensagemErro } from '../../utils/wood';
+import { RiscoChip } from './Risco';
 
 /** Fila de análise: declarações e documentos em análise, da mais antiga para a mais nova. */
 export function WoodQueue({ onOpen }) {
@@ -62,6 +63,7 @@ export function WoodQueue({ onOpen }) {
                                     <TableCell>{i.produtor}</TableCell>
                                     <TableCell>{i.tipo_origem ? TIPO_ORIGEM[i.tipo_origem] : '—'}</TableCell>
                                     <TableCell>
+                                        <RiscoChip nivel={i.risco} sx={{ mr: 0.5 }} />
                                         {i.sem_comprovante_fiscal && <Chip size="small" color="warning" label="Sem comprovante fiscal" sx={{ mr: 0.5 }} />}
                                         {i.especie_a_confirmar && <Chip size="small" color="error" label="Espécie a confirmar" />}
                                     </TableCell>

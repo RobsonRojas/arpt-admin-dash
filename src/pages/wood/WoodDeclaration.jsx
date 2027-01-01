@@ -6,6 +6,7 @@ import { DocumentDecision } from './DocumentDecision';
 import { FileViewer } from './FileViewer';
 import { ReasonDialog } from './ReasonDialog';
 import { EspeciePicker } from './EspeciePicker';
+import { RiscoChip, RiscoDetalhe } from './Risco';
 
 const Historico = ({ itens }) => (
     <Box>
@@ -60,6 +61,9 @@ export function WoodDeclaration({ id, onBack }) {
 
     const decl = d?.declaracao;
     const aConfirmar = !!decl && (decl.especie_a_confirmar || d.especies.some((e) => !e.especie_id));
+    // Madeira proibida (declarada ou escolhida agora pelo administrador) só se aprova com justificativa escrita.
+    const proibida = !!decl && [...d.especies, ...escolhidas].some((e) => e.risco?.nivel === 'PROIBIDA');
+    const pedeJustificativa = !!decl && (decl.sem_comprovante_fiscal || proibida);
     if (erro && !d) return <Alert severity="error">{erro}</Alert>;
     if (!d) return <CircularProgress size={22} />;
 
@@ -72,7 +76,8 @@ export function WoodDeclaration({ id, onBack }) {
         setAviso(null);
         if (aConfirmar && escolhidas.length === 0) { setErro('Escolha a espécie antes de aprovar: o produtor marcou "não tenho certeza".'); return; }
         if (decl.sem_comprovante_fiscal && justificativa.trim().length < 10) { setErro('Reaproveitamento sem comprovante fiscal exige a justificativa da aprovação (mínimo 10 caracteres).'); return; }
-        enviar({ decisao: 'APROVAR', ...(aConfirmar ? { especie_ids: escolhidas.map((e) => e.id) } : {}), ...(decl.sem_comprovante_fiscal ? { justificativa: justificativa.trim() } : {}) }, 'Declaração aprovada. O produtor foi avisado.');
+        if (proibida && justificativa.trim().length < 10) { setErro('Madeira proibida só se aprova com justificativa escrita (mínimo 10 caracteres).'); return; }
+        enviar({ decisao: 'APROVAR', ...(aConfirmar ? { especie_ids: escolhidas.map((e) => e.id) } : {}), ...(pedeJustificativa ? { justificativa: justificativa.trim() } : {}) }, 'Declaração aprovada. O produtor foi avisado.');
     };
     const verHistorico = async () => {
         try { setHistoricoProduto((await api.get(`${BASE}/products/${decl.produto_id}/audit`)).data.historico); } catch (e) { setErro(mensagemErro(e)); }
@@ -113,12 +118,16 @@ export function WoodDeclaration({ id, onBack }) {
             <Paper sx={{ p: 2, mb: 2 }}>
                 <Typography variant="subtitle1">Espécies</Typography>
                 {d.especies.map((e, i) => (
-                    <Typography key={i} variant="body2">{e.especie_id ? <>{e.nome} (<i>{e.nome_cientifico}</i>) · {e.situacao}</> : 'Não sei a espécie (a confirmar)'}</Typography>
+                    <Box key={i}>
+                        <Typography variant="body2">{e.especie_id ? <>{e.nome} (<i>{e.nome_cientifico}</i>) · {e.situacao}</> : 'Não sei a espécie (a confirmar)'}</Typography>
+                        <RiscoDetalhe risco={e.risco} />
+                    </Box>
                 ))}
                 {aConfirmar && emAnalise && (
                     <Box sx={{ mt: 1 }}>
                         <Typography variant="body2" color="error">Defina a espécie antes de aprovar:</Typography>
                         <EspeciePicker multiple semBloqueadas label="Espécie" value={escolhidas} onChange={setEscolhidas} sx={{ mt: 1, maxWidth: 520 }} />
+                        {escolhidas.map((e) => <RiscoDetalhe key={e.id} risco={e.risco} />)}
                     </Box>
                 )}
             </Paper>
@@ -131,6 +140,7 @@ export function WoodDeclaration({ id, onBack }) {
                             <Typography variant="body2">
                                 <b>Árvore nº {a.numero}</b> · {a.especie}{a.nome_cientifico ? <> (<i>{a.nome_cientifico}</i>)</> : null} · projeto {a.projeto ?? '—'}
                                 {a.classificacao ? ` · ${a.classificacao}` : ''}
+                                <RiscoChip nivel={a.risco?.nivel} sx={{ ml: 1 }} />
                             </Typography>
                             <Typography variant="body2" color="text.secondary">
                                 Licença: {a.licenca?.licenciado ? `nº ${a.licenca.numero ?? '—'}, validade ${a.licenca.validade ?? 'sem validade'}` : 'projeto sem o selo Licenciado'}
@@ -190,8 +200,8 @@ export function WoodDeclaration({ id, onBack }) {
             {emAnalise && (
                 <Paper sx={{ p: 2 }}>
                     <Typography variant="subtitle1">Decisão</Typography>
-                    {decl.sem_comprovante_fiscal && (
-                        <TextField fullWidth multiline minRows={2} sx={{ my: 1 }} label="Justificativa da aprovação (reaproveitamento sem comprovante fiscal)" value={justificativa} onChange={(e) => setJustificativa(e.target.value)} inputProps={{ maxLength: 1000 }} />
+                    {pedeJustificativa && (
+                        <TextField fullWidth multiline minRows={2} sx={{ my: 1 }} label={`Justificativa da aprovação (${proibida ? 'madeira proibida' : 'reaproveitamento sem comprovante fiscal'})`} value={justificativa} onChange={(e) => setJustificativa(e.target.value)} inputProps={{ maxLength: 1000 }} />
                     )}
                     <Stack direction="row" spacing={1}>
                         <Button variant="contained" color="success" onClick={aprovar}>Aprovar</Button>

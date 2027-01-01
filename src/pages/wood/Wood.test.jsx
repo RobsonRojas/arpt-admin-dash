@@ -67,6 +67,20 @@ describe('Árvores ligadas à declaração', () => {
 });
 
 describe('Decisão da declaração', () => {
+    it('madeira proibida: mostra o aviso, não aprova sem justificativa e envia o texto', async () => {
+        const risco = { nivel: 'PROIBIDA', genero_apenas: false, aviso_pt: 'Madeira proibida. Norma: Decreto de teste.', regras: [{ fonte_url: 'https://exemplo.gov.br', conferida_em: '2027-01-01' }] };
+        api.get.mockResolvedValue({ data: detalhe({}, [{ especie_id: 1, nome: 'Andiroba', nome_cientifico: 'Carapa guianensis', situacao: 'PERMITIDA', risco }]) });
+        render(<WoodDeclaration id={7} onBack={() => {}} />);
+        await screen.findByText(/Norma: Decreto de teste/);
+        await userEvent.click(screen.getByRole('button', { name: 'Aprovar' }));
+        await screen.findByText(/só se aprova com justificativa escrita/);
+        expect(api.post).not.toHaveBeenCalled();
+        api.post.mockResolvedValue({ data: {} });
+        await userEvent.type(screen.getByLabelText(/Justificativa da aprovação \(madeira proibida\)/), 'Conferido no órgão ambiental.');
+        await userEvent.click(screen.getByRole('button', { name: 'Aprovar' }));
+        await waitFor(() => expect(api.post).toHaveBeenCalledWith('/api/v1/admin/wood/declarations/7/decision', { decisao: 'APROVAR', justificativa: 'Conferido no órgão ambiental.' }));
+    });
+
     it('recusar exige motivo: sem texto não chama a API', async () => {
         api.get.mockResolvedValue({ data: detalhe() });
         render(<WoodDeclaration id={7} onBack={() => {}} />);
