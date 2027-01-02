@@ -8,9 +8,10 @@ export function RiscoChip({ nivel, sx }) {
     return <Chip size="small" color={NIVEIS[nivel][1]} label={NIVEIS[nivel][0]} sx={sx} />;
 }
 
-/** Aviso com as normas e os links das fontes. */
+/** Aviso ao produtor e, só no painel, as normas (com as notas de conferência) e os links das fontes. */
 export function RiscoDetalhe({ risco }) {
     if (!risco) return null;
+    const normas = [...new Set(risco.regras.filter((r) => r.norma).map((r) => (r.uf ? `${r.norma} (${r.uf})` : r.norma)))];
     const fontes = [...new Map(risco.regras.map((r) => [r.fonte_url, r])).values()];
     return (
         <Box sx={{ my: 0.5 }}>
@@ -18,6 +19,7 @@ export function RiscoDetalhe({ risco }) {
             <Typography variant="caption">
                 {risco.aviso_pt}{fontes.map((r) => <span key={r.fonte_url}> <a href={r.fonte_url} target="_blank" rel="noreferrer">fonte ({r.conferida_em})</a></span>)}
             </Typography>
+            {normas.length > 0 && <Typography variant="caption" display="block" color="text.secondary">Normas: {normas.join('; ')}</Typography>}
         </Box>
     );
 }
